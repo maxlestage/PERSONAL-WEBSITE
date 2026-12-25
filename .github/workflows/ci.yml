@@ -76,11 +76,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { browser: chrome, os: ubuntu-latest }
-          - { browser: firefox, os: ubuntu-latest }
-          - { browser: safari, os: macos-latest }
-    runs-on: ${{ matrix.os }}
+        # Les machines macOS sont rares : Safari tourne sur les pull requests et avant la
+        # publication (appel par pages.yml), sans doublon sur le push de la même branche.
+        browser: ${{ fromJSON((github.event_name == 'pull_request' || github.workflow != 'CI') && '["chrome","firefox","safari"]' || '["chrome","firefox"]') }}
+    runs-on: ${{ matrix.browser == 'safari' && 'macos-latest' || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:

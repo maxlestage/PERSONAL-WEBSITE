@@ -129,6 +129,13 @@ impl Browser {
         let body = json!({ "using": "css selector", "value": selector });
         let found = self.post("/element", body).await;
         let id = found[ELEMENT].as_str().unwrap();
+        // ChromeDriver n'attend pas la fin du défilement doux du site : sans ceci, il
+        // clique alors que l'élément est encore hors de l'écran.
+        let body = json!({
+            "script": "arguments[0].scrollIntoView({ behavior: 'instant', block: 'center' });",
+            "args": [found],
+        });
+        self.post("/execute/sync", body).await;
         self.post(&format!("/element/{id}/click"), json!({})).await;
     }
 

@@ -99,15 +99,15 @@ Ces points se vérifient à la main avant d'affirmer la conformité WCAG 2.2 AA.
 
 ## Publication
 
-`.github/workflows/ci.yml` vérifie chaque push et chaque pull request.
-`.github/workflows/pages.yml` rejoue ces vérifications, puis publie depuis `main`
-uniquement.
+`.github/workflows/ci.yml` vérifie chaque push et chaque pull request. Safari, qui demande
+une machine macOS, est testé sur les pull requests et avant la publication.
+`.github/workflows/pages.yml` rejoue ces vérifications, puis publie depuis la branche par
+défaut uniquement (`master` aujourd'hui, `main` si elle la remplace).
 
 Réglages du dépôt GitHub :
 
-1. créer la branche `main` et la choisir comme branche par défaut ;
-2. dans **Settings → Pages**, choisir **GitHub Actions** comme source ;
-3. si Paquets ou ses dépendances sont privés, ajouter le secret `REPOS_TOKEN`, un jeton
+1. dans **Settings → Pages**, choisir **GitHub Actions** comme source ;
+2. si Paquets ou ses dépendances sont privés, ajouter le secret `REPOS_TOKEN`, un jeton
    GitHub en lecture seule sur ces dépôts.
 
 `Cargo.lock` doit être versionné pour verrouiller les dépendances. La CI joint à ses
