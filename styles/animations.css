@@ -1,0 +1,30 @@
+/* Des transitions courtes, seulement si le visiteur les accepte. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  a,
+  button,
+  .card {
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+
+  .card:has(.card-title a):hover {
+    transform: translateY(-2px);
+  }
+
+  .mobile-nav:popover-open {
+    animation: menu-in 0.16s ease-out;
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+}

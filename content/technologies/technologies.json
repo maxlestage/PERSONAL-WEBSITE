@@ -1,0 +1,27 @@
+[
+  {
+    "id": "languages",
+    "title": { "fr": "Langages", "en": "Languages", "es": "Lenguajes" },
+    "items": ["Rust", "RYTHME", "SQL", "HTML", "CSS"]
+  },
+  {
+    "id": "frameworks",
+    "title": { "fr": "Frameworks et bibliothèques", "en": "Frameworks and libraries", "es": "Frameworks y bibliotecas" },
+    "items": ["Paquets", "Active", "Vitesse", "Securite", "memoire-orm"]
+  },
+  {
+    "id": "databases",
+    "title": { "fr": "Bases de données", "en": "Databases", "es": "Bases de datos" },
+    "items": ["Nuage DB", "SQLite", "PostgreSQL", "MySQL", "Redis", "MongoDB"]
+  },
+  {
+    "id": "systems",
+    "title": { "fr": "Systèmes et compilation", "en": "Systems and compilation", "es": "Sistemas y compilación" },
+    "items": ["Linux", "WebAssembly", "Compilers", "SSA", "Codegen"]
+  },
+  {
+    "id": "tools",
+    "title": { "fr": "Outils", "en": "Tools", "es": "Herramientas" },
+    "items": ["Cargo", "FERRO", "Git", "GitHub Actions", "Docker"]
+  }
+]

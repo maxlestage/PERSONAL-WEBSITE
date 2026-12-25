@@ -1,0 +1,53 @@
+{
+  "slug": "paquets",
+  "name": "PAQUETS",
+  "tagline": "Rust full-stack",
+  "category": "framework",
+  "status": "active",
+  "technologies": ["Rust", "WebAssembly"],
+  "order": 2,
+  "featured": true,
+  "logo": "paquets.svg",
+  "repository": "https://github.com/maxlestage/Paquets",
+  "website": "https://paquets.onrender.com/",
+  "documentation": "https://paquets.onrender.com/fr/docs/",
+  "related": ["ferro", "ryvex", "rythme"],
+  "translations": {
+    "fr": {
+      "description": "Framework full-stack Rust réunissant serveur, sécurité, base de données et interface.",
+      "tags": ["Framework", "Full-stack", "WebAssembly"],
+      "story": [
+        "Une application web en Rust demande souvent d'assembler soi-même un serveur, une sécurité, un accès aux données et une interface. Paquets part de l'idée inverse : une crate, un import, une App.",
+        "Quatre bibliothèques utilisables seules forment le framework. Ce portfolio en est une application : ses pages sont rendues par Paquets au moment de la génération, puis publiées en fichiers statiques."
+      ],
+      "problem": "Réunir serveur, sécurité, données et interface sans configuration, en gardant des pages HTML complètes et peu de code dans le navigateur.",
+      "goals": ["Écrire une application web complète avec un seul import.", "Protéger chaque application par défaut.", "N'envoyer au navigateur que le code des parties interactives."],
+      "architecture": ["Vitesse : serveur HTTP, routes et middlewares.", "Securite : pare-feu applicatif, limitation de débit, CSRF et en-têtes.", "memoire-orm : accès typé aux bases de données.", "Active : composants, rendu serveur et îlots WebAssembly."],
+      "features": ["Pages rendues par le serveur, avec leurs balises SEO", "API REST à partir d'un modèle", "Îlots interactifs en WebAssembly", "Applications installables", "Client de test en mémoire"]
+    },
+    "en": {
+      "description": "Full-stack Rust framework bringing together server, security, database and interface.",
+      "tags": ["Framework", "Full-stack", "WebAssembly"],
+      "story": [
+        "A web application in Rust often means assembling a server, security, data access and an interface yourself. Paquets starts from the opposite idea: one crate, one import, one App.",
+        "Four libraries, each usable on its own, form the framework. This portfolio is one of its applications: its pages are rendered by Paquets at build time, then published as static files."
+      ],
+      "problem": "Bringing server, security, data and interface together without configuration, while keeping complete HTML pages and little code in the browser.",
+      "goals": ["Write a complete web application with a single import.", "Protect every application by default.", "Send the browser only the code of the interactive parts."],
+      "architecture": ["Vitesse: HTTP server, routes and middleware.", "Securite: application firewall, rate limiting, CSRF and headers.", "memoire-orm: typed database access.", "Active: components, server rendering and WebAssembly islands."],
+      "features": ["Server-rendered pages with their SEO tags", "REST API from a model", "Interactive WebAssembly islands", "Installable applications", "In-memory test client"]
+    },
+    "es": {
+      "description": "Framework full-stack en Rust que reúne servidor, seguridad, base de datos e interfaz.",
+      "tags": ["Framework", "Full-stack", "WebAssembly"],
+      "story": [
+        "Una aplicación web en Rust suele exigir montar uno mismo el servidor, la seguridad, el acceso a los datos y la interfaz. Paquets parte de la idea contraria: una crate, un import, una App.",
+        "Cuatro bibliotecas, cada una utilizable por separado, forman el framework. Este portfolio es una de sus aplicaciones: Paquets genera sus páginas durante la compilación y se publican como archivos estáticos."
+      ],
+      "problem": "Reunir servidor, seguridad, datos e interfaz sin configuración, conservando páginas HTML completas y poco código en el navegador.",
+      "goals": ["Escribir una aplicación web completa con un solo import.", "Proteger cada aplicación por defecto.", "Enviar al navegador solo el código de las partes interactivas."],
+      "architecture": ["Vitesse: servidor HTTP, rutas y middlewares.", "Securite: cortafuegos de aplicación, límite de peticiones, CSRF y cabeceras.", "memoire-orm: acceso tipado a las bases de datos.", "Active: componentes, renderizado en servidor e islas WebAssembly."],
+      "features": ["Páginas generadas en el servidor con sus etiquetas SEO", "API REST a partir de un modelo", "Islas interactivas en WebAssembly", "Aplicaciones instalables", "Cliente de pruebas en memoria"]
+    }
+  }
+}

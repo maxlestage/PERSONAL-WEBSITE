@@ -1,0 +1,65 @@
+{
+  "name": "Maxime Lestage",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/maxlestage" }
+  ],
+  "translations": {
+    "fr": {
+      "role": "Ingénieur R&D",
+      "intro": [
+        "Je conçois des langages, des compilateurs et des outils logiciels indépendants.",
+        "Mon travail se concentre sur Rust et sur les fondations du logiciel : ce qui compile, assemble, sécurise et déploie un programme."
+      ],
+      "approach": [
+        "Je pars du problème et je descends jusqu'à la couche qui le cause. Construire soi-même une fondation est une façon exigeante de la comprendre.",
+        "Chaque projet garde un rôle précis et peut exister seul. Ensemble, ils forment un écosystème."
+      ],
+      "philosophy": [
+        "Un bon outil est simple à utiliser, même quand ce qu'il fait ne l'est pas. La sécurité et la clarté font partie de la conception, pas des finitions."
+      ],
+      "goals": [
+        "Construire une chaîne d'outils indépendante, du langage au déploiement.",
+        "Documenter les choix techniques, y compris leurs limites.",
+        "Montrer des projets concrets et leur code."
+      ]
+    },
+    "en": {
+      "role": "R&D engineer",
+      "intro": [
+        "I design independent languages, compilers and software tools.",
+        "My work focuses on Rust and on the foundations of software: what compiles, assembles, secures and deploys a program."
+      ],
+      "approach": [
+        "I start from the problem and go down to the layer that causes it. Building a foundation yourself is a demanding way to understand it.",
+        "Each project keeps a precise role and can exist on its own. Together, they form an ecosystem."
+      ],
+      "philosophy": [
+        "A good tool is simple to use, even when what it does is not. Security and clarity are part of the design, not of the finishing touches."
+      ],
+      "goals": [
+        "Build an independent toolchain, from language to deployment.",
+        "Document technical choices, including their limits.",
+        "Show concrete projects and their code."
+      ]
+    },
+    "es": {
+      "role": "Ingeniero de I+D",
+      "intro": [
+        "Diseño lenguajes, compiladores y herramientas de software independientes.",
+        "Mi trabajo se centra en Rust y en los cimientos del software: lo que compila, ensambla, protege y despliega un programa."
+      ],
+      "approach": [
+        "Parto del problema y bajo hasta la capa que lo causa. Construir uno mismo un cimiento es una forma exigente de comprenderlo.",
+        "Cada proyecto conserva un papel preciso y puede existir por sí solo. Juntos forman un ecosistema."
+      ],
+      "philosophy": [
+        "Una buena herramienta es sencilla de usar, aunque lo que hace no lo sea. La seguridad y la claridad forman parte del diseño, no de los acabados."
+      ],
+      "goals": [
+        "Construir una cadena de herramientas independiente, del lenguaje al despliegue.",
+        "Documentar las decisiones técnicas, incluidos sus límites.",
+        "Mostrar proyectos concretos y su código."
+      ]
+    }
+  }
+}

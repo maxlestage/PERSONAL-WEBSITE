@@ -1,0 +1,24 @@
+{
+  "published": "2026-12-01",
+  "related": ["comprendre-ssa"],
+  "translations": {
+    "fr": {
+      "title": "Un portfolio statique rendu par un framework serveur",
+      "description": "Comment ce site utilise Paquets à la génération, puis se passe de serveur.",
+      "category": "Architecture",
+      "tags": ["Paquets", "Rust", "GitHub Pages"]
+    },
+    "en": {
+      "title": "A static portfolio rendered by a server framework",
+      "description": "How this site uses Paquets at build time, then does without a server.",
+      "category": "Architecture",
+      "tags": ["Paquets", "Rust", "GitHub Pages"]
+    },
+    "es": {
+      "title": "Un portfolio estático generado por un framework de servidor",
+      "description": "Cómo este sitio usa Paquets durante la generación y luego prescinde del servidor.",
+      "category": "Arquitectura",
+      "tags": ["Paquets", "Rust", "GitHub Pages"]
+    }
+  }
+}

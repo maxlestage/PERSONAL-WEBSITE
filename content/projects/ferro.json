@@ -1,0 +1,50 @@
+{
+  "slug": "ferro",
+  "name": "FERRO",
+  "tagline": "Package manager",
+  "category": "package-manager",
+  "status": "development",
+  "technologies": ["Rust"],
+  "order": 3,
+  "featured": true,
+  "logo": "ferro.svg",
+  "related": ["ryvex", "rythme", "paquets"],
+  "translations": {
+    "fr": {
+      "description": "Gestionnaire de paquets natif et indépendant en Rust.",
+      "tags": ["Package manager", "Build", "Registry"],
+      "story": [
+        "Un écosystème logiciel ne tient que si ses éléments peuvent être retrouvés, assemblés et reconstruits. C'est le rôle d'un gestionnaire de paquets.",
+        "FERRO traite cette question comme un projet à part entière, natif et indépendant, plutôt que comme un script ajouté autour d'un autre outil."
+      ],
+      "problem": "Partager et construire des logiciels sans lier leur distribution à un outil conçu pour un autre écosystème.",
+      "goals": ["Fournir un gestionnaire de paquets natif, écrit en Rust.", "Rester indépendant des autres gestionnaires."],
+      "architecture": ["Une partie gestion des paquets.", "Une partie construction.", "Une partie registre."],
+      "features": ["Gestion des paquets", "Construction", "Registre"]
+    },
+    "en": {
+      "description": "Native, independent package manager in Rust.",
+      "tags": ["Package manager", "Build", "Registry"],
+      "story": [
+        "A software ecosystem only holds together if its parts can be found, assembled and rebuilt. That is the job of a package manager.",
+        "FERRO treats this question as a project in its own right, native and independent, rather than as a script added around another tool."
+      ],
+      "problem": "Sharing and building software without tying its distribution to a tool designed for another ecosystem.",
+      "goals": ["Provide a native package manager written in Rust.", "Stay independent from other package managers."],
+      "architecture": ["A package management part.", "A build part.", "A registry part."],
+      "features": ["Package management", "Build", "Registry"]
+    },
+    "es": {
+      "description": "Gestor de paquetes nativo e independiente en Rust.",
+      "tags": ["Gestor de paquetes", "Build", "Registro"],
+      "story": [
+        "Un ecosistema de software solo se sostiene si sus elementos se pueden encontrar, ensamblar y reconstruir. Ese es el papel de un gestor de paquetes.",
+        "FERRO trata esta cuestión como un proyecto propio, nativo e independiente, y no como un script añadido alrededor de otra herramienta."
+      ],
+      "problem": "Compartir y construir software sin atar su distribución a una herramienta diseñada para otro ecosistema.",
+      "goals": ["Ofrecer un gestor de paquetes nativo escrito en Rust.", "Mantenerse independiente de otros gestores."],
+      "architecture": ["Una parte de gestión de paquetes.", "Una parte de construcción.", "Una parte de registro."],
+      "features": ["Gestión de paquetes", "Construcción", "Registro"]
+    }
+  }
+}

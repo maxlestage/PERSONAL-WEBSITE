@@ -1,0 +1,6 @@
+/target
+/dist
+/dist.report.json
+/pkg
+.env
+.DS_Store

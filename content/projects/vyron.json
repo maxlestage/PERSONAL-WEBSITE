@@ -1,0 +1,50 @@
+{
+  "slug": "vyron",
+  "name": "VYRON",
+  "tagline": "Development environment",
+  "category": "developer-tools",
+  "status": "development",
+  "technologies": ["IDE"],
+  "order": 5,
+  "featured": true,
+  "logo": "vyron.svg",
+  "related": ["rythme", "hostrix"],
+  "translations": {
+    "fr": {
+      "description": "Environnement de développement logiciel nouvelle génération.",
+      "tags": ["IDE", "Outils de développement"],
+      "story": [
+        "L'environnement de développement est l'outil que l'on regarde toute la journée. Il influence la façon de lire, d'écrire et de comprendre un programme.",
+        "VYRON est l'occasion de repenser cet outil dans son ensemble, à côté des langages et des plateformes du même univers."
+      ],
+      "problem": "Disposer d'un environnement de travail pensé avec les outils qu'il accompagne, et non ajouté après eux.",
+      "goals": ["Concevoir un environnement de développement de nouvelle génération."],
+      "architecture": ["Un environnement intégré réunissant les outils de développement."],
+      "features": ["Environnement de développement intégré", "Outils de développement"]
+    },
+    "en": {
+      "description": "Next-generation software development environment.",
+      "tags": ["IDE", "Developer tools"],
+      "story": [
+        "The development environment is the tool you look at all day. It shapes how a program is read, written and understood.",
+        "VYRON is a chance to rethink that tool as a whole, alongside the languages and platforms of the same universe."
+      ],
+      "problem": "Having a workspace designed together with the tools it supports, rather than added after them.",
+      "goals": ["Design a next-generation development environment."],
+      "architecture": ["An integrated environment bringing development tools together."],
+      "features": ["Integrated development environment", "Developer tools"]
+    },
+    "es": {
+      "description": "Entorno de desarrollo de software de nueva generación.",
+      "tags": ["IDE", "Herramientas de desarrollo"],
+      "story": [
+        "El entorno de desarrollo es la herramienta que miramos todo el día. Influye en la forma de leer, escribir y comprender un programa.",
+        "VYRON es la ocasión de repensar esa herramienta en su conjunto, junto a los lenguajes y plataformas del mismo universo."
+      ],
+      "problem": "Disponer de un entorno de trabajo pensado junto con las herramientas que acompaña, y no añadido después.",
+      "goals": ["Diseñar un entorno de desarrollo de nueva generación."],
+      "architecture": ["Un entorno integrado que reúne las herramientas de desarrollo."],
+      "features": ["Entorno de desarrollo integrado", "Herramientas de desarrollo"]
+    }
+  }
+}
