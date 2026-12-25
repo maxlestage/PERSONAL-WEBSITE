@@ -41,8 +41,8 @@ pub fn project_details(ctx: &Ctx<'_>, slug: &str) -> Option<Element> {
         .iter()
         .filter_map(|slug| ctx.content.project(slug))
         .collect();
-    let related = (!related.is_empty())
-        .then(|| block(t.related_projects, project_grid(ctx, related, "h3")));
+    let related =
+        (!related.is_empty()).then(|| block(t.related_projects, project_grid(ctx, related, "h3")));
 
     Some(
         el("article")
@@ -100,10 +100,7 @@ fn facts(ctx: &Ctx<'_>, project: &Project) -> Element {
                 .attr("data-status", project.status.key())
                 .text(status_name(t, project.status)),
         ),
-        row(
-            t.category,
-            span().text(category_name(t, project.category)),
-        ),
+        row(t.category, span().text(category_name(t, project.category))),
         row(t.updated, updated),
         row(
             t.sections[3],

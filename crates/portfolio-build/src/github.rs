@@ -45,8 +45,8 @@ pub async fn load(
     };
     if refresh {
         update(content, &mut known, warnings).await;
-        let json = serde_json::to_string_pretty(&known)
-            .map_err(|e| Error::content(CACHE, e.to_string()))?;
+        let failed = |e: serde_json::Error| Error::content(CACHE, e.to_string());
+        let json = serde_json::to_string_pretty(&known).map_err(failed)?;
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent).map_err(|e| Error::io(parent, e))?;
         }
@@ -94,7 +94,7 @@ async fn update(content: &Content, known: &mut Repositories, warnings: &mut Vec<
         .links
         .iter()
         .find_map(|link| link.url.strip_prefix(GITHUB));
-    let token = std::env::var("GITHUB_TOKEN").ok().filter(|t| !t.is_empty());
+    let token = std::env::var("GITHUB_TOKEN").unwrap_or_default();
     for project in &content.projects {
         let Some(name) = full_name(project, owner) else {
             continue;
@@ -102,8 +102,8 @@ async fn update(content: &Content, known: &mut Repositories, warnings: &mut Vec<
         let mut request = client
             .get(format!("https://api.github.com/repos/{name}"))
             .header("accept", "application/vnd.github+json");
-        if let Some(token) = &token {
-            request = request.bearer_auth(token);
+        if !token.is_empty() {
+            request = request.bearer_auth(&token);
         }
         let response = match request.send().await {
             Ok(response) => response,

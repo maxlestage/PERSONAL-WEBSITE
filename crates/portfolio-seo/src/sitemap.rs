@@ -15,9 +15,8 @@ pub fn path(locale: Locale) -> String {
 
 /// `sitemap.xml` : l'index des sitemaps de chaque langue.
 pub fn index(site: &SiteConfig) -> String {
-    let mut xml = format!(
-        "{HEADER}<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
-    );
+    let mut xml =
+        format!("{HEADER}<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
     for locale in Locale::ALL {
         let url = escape(&site.absolute(&path(locale)));
         xml.push_str(&format!("<sitemap><loc>{url}</loc></sitemap>\n"));

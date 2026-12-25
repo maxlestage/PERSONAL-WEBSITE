@@ -339,7 +339,10 @@ mod tests {
     fn raw_html_is_shown_as_text() {
         for markdown in ["<script>alert(1)</script>", "a <img src=x onerror=y> b"] {
             let html = html(markdown);
-            assert!(!html.contains("<script") && !html.contains("<img"), "{html}");
+            assert!(
+                !html.contains("<script") && !html.contains("<img"),
+                "{html}"
+            );
             assert!(html.contains("&lt;"), "{html}");
         }
     }

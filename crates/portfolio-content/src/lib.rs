@@ -159,10 +159,8 @@ pub(crate) fn check_text(file: &str, field: &str, text: &str) -> Result<()> {
         return Err(Error::content(file, format!("{field} est vide")));
     }
     if text.chars().any(char::is_control) {
-        return Err(Error::content(
-            file,
-            format!("{field} contient un caractère de contrôle"),
-        ));
+        let reason = format!("{field} contient un caractère de contrôle");
+        return Err(Error::content(file, reason));
     }
     let tag = text.split('<').skip(1).any(|rest| {
         rest.starts_with(|c: char| c.is_ascii_alphabetic() || matches!(c, '/' | '!' | '?'))
@@ -265,7 +263,13 @@ mod tests {
         for date in ["2024-02-29", "2025-12-31"] {
             assert!(is_valid_date(date), "{date}");
         }
-        for date in ["2025-02-29", "2025-13-01", "2025-1-01", "25-01-01", "2025-04-31"] {
+        for date in [
+            "2025-02-29",
+            "2025-13-01",
+            "2025-1-01",
+            "25-01-01",
+            "2025-04-31",
+        ] {
             assert!(!is_valid_date(date), "{date}");
         }
     }
@@ -292,6 +296,9 @@ mod tests {
 
     #[test]
     fn escapes_attributes() {
-        assert_eq!(escape("<a b=\"c\">'&"), "&lt;a b=&quot;c&quot;&gt;&#39;&amp;");
+        assert_eq!(
+            escape("<a b=\"c\">'&"),
+            "&lt;a b=&quot;c&quot;&gt;&#39;&amp;"
+        );
     }
 }

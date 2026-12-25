@@ -82,6 +82,9 @@ mod tests {
         assert_eq!(fr.matches("<item>").count(), 1);
         assert!(fr.contains("<title>R&amp;D</title>"));
         assert!(fr.contains("/PERSONAL-WEBSITE/fr/journal/note/"));
-        assert_eq!(rss(&site, &content, Locale::Es).matches("<item>").count(), 0);
+        assert_eq!(
+            rss(&site, &content, Locale::Es).matches("<item>").count(),
+            0
+        );
     }
 }

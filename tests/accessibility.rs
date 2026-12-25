@@ -93,10 +93,15 @@ fn the_brand_colors_are_those_requested() {
 
 #[test]
 fn focus_and_reduced_motion_are_styled() {
-    let css: String = ["global.css", "layout.css", "components.css", "animations.css"]
-        .into_iter()
-        .map(style)
-        .collect();
+    let css: String = [
+        "global.css",
+        "layout.css",
+        "components.css",
+        "animations.css",
+    ]
+    .into_iter()
+    .map(style)
+    .collect();
     assert!(css.contains(":focus-visible"));
     assert!(css.contains("prefers-reduced-motion"));
 }

@@ -85,7 +85,10 @@ mod tests {
         let content = content();
         let route = Route::Section(Section::About);
         assert_eq!(alternates(&content, &route).len(), 4);
-        assert_eq!(canonical_path(&content, &route, Locale::Es), "/es/sobre-mi/");
+        assert_eq!(
+            canonical_path(&content, &route, Locale::Es),
+            "/es/sobre-mi/"
+        );
         assert_eq!(indexable_routes(&content).len(), 11);
     }
 }

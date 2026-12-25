@@ -78,12 +78,8 @@ impl Route {
         match self {
             Route::Section(Section::Home) => format!("/{lang}/"),
             Route::Section(section) => format!("/{lang}/{}/", section.slug(locale)),
-            Route::Project(slug) => {
-                format!("/{lang}/{}/{slug}/", Section::Projects.slug(locale))
-            }
-            Route::Article(slug) => {
-                format!("/{lang}/{}/{slug}/", Section::Journal.slug(locale))
-            }
+            Route::Project(slug) => format!("/{lang}/{}/{slug}/", Section::Projects.slug(locale)),
+            Route::Article(slug) => format!("/{lang}/{}/{slug}/", Section::Journal.slug(locale)),
             Route::Offline => format!("/{lang}/{}/", offline_slug(locale)),
             Route::NotFound => format!("/{lang}/{NOT_FOUND}/"),
         }

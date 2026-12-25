@@ -275,7 +275,9 @@ async fn offline(browser: &Browser, preview: &mut Preview) {
         .visit(&format!("{url}/fr/informations-legales/"))
         .await;
     browser
-        .wait(&format!("document.querySelector('h1').textContent === {title}"))
+        .wait(&format!(
+            "document.querySelector('h1').textContent === {title}"
+        ))
         .await;
 }
 

@@ -34,7 +34,7 @@ pub struct Report {
 pub fn weights(out: &Path) -> Result<Weights> {
     let mut weights = Weights::default();
     for (name, path) in files(out)? {
-        let kind = name.rsplit_once('.').map_or("", |(_, extension)| extension);
+        let kind = name.rsplit_once('.').map_or("", |(_, end)| end);
         if !matches!(kind, "css" | "js" | "wasm" | "html") || name == "sw.js" {
             continue;
         }

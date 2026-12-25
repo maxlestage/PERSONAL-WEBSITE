@@ -127,10 +127,10 @@ fn about(ctx: &Ctx<'_>) -> Option<Element> {
             .child(
                 div()
                     .attr("lang", shown.code())
-                    .child(p().class("eyebrow").text(format!(
-                        "{} · {}",
-                        ctx.content.profile.name, text.role
-                    )))
+                    .child(
+                        p().class("eyebrow")
+                            .text(format!("{} · {}", ctx.content.profile.name, text.role)),
+                    )
                     .child(paragraphs(&text.intro)),
             )
             .child(part(t.approach, paragraphs(&text.approach)))

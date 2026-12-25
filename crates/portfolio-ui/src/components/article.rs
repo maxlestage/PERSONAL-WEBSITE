@@ -51,8 +51,8 @@ pub fn article_content(ctx: &Ctx<'_>, slug: &str) -> Option<Element> {
         .iter()
         .filter_map(|slug| ctx.content.article(slug))
         .collect();
-    let related = (!related.is_empty())
-        .then(|| block(t.related_articles, article_grid(ctx, related, "h3")));
+    let related =
+        (!related.is_empty()).then(|| block(t.related_articles, article_grid(ctx, related, "h3")));
 
     Some(
         el("article")

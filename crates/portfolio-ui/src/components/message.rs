@@ -15,12 +15,7 @@ pub fn offline_page(ctx: &Ctx<'_>) -> Element {
     message(ctx, "offline", ctx.t().offline_title, ctx.t().offline_text)
 }
 
-fn message(
-    ctx: &Ctx<'_>,
-    code: &'static str,
-    title: &'static str,
-    text: &'static str,
-) -> Element {
+fn message(ctx: &Ctx<'_>, code: &'static str, title: &'static str, text: &'static str) -> Element {
     div()
         .class("container message")
         .child(p().class("eyebrow").attr("aria-hidden", "true").text(code))
