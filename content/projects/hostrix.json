@@ -1,0 +1,50 @@
+{
+  "slug": "hostrix",
+  "name": "HOSTRIX",
+  "tagline": "Deployment platform",
+  "category": "platform",
+  "status": "development",
+  "technologies": ["Cloud", "DevOps"],
+  "order": 4,
+  "featured": true,
+  "logo": "hostrix.svg",
+  "related": ["paquets", "vyron"],
+  "translations": {
+    "fr": {
+      "description": "Plateforme indépendante de déploiement et d'hébergement logiciel.",
+      "tags": ["Cloud", "DevOps", "Infrastructure"],
+      "story": [
+        "Un logiciel n'est vraiment terminé que lorsqu'il fonctionne ailleurs que sur la machine de son auteur. HOSTRIX s'intéresse à cette dernière étape.",
+        "Le projet réunit déploiement et hébergement dans une même plateforme, avec l'indépendance comme point de départ."
+      ],
+      "problem": "Passer du code à un service en ligne sans dépendre entièrement d'une plateforme tierce.",
+      "goals": ["Déployer des logiciels.", "Les héberger sur une plateforme indépendante."],
+      "architecture": ["Une partie déploiement.", "Une partie hébergement et infrastructure."],
+      "features": ["Déploiement logiciel", "Hébergement logiciel"]
+    },
+    "en": {
+      "description": "Independent platform for deploying and hosting software.",
+      "tags": ["Cloud", "DevOps", "Infrastructure"],
+      "story": [
+        "Software is only really finished once it runs somewhere other than its author's machine. HOSTRIX is about that last step.",
+        "The project brings deployment and hosting together in one platform, with independence as its starting point."
+      ],
+      "problem": "Going from code to an online service without depending entirely on a third-party platform.",
+      "goals": ["Deploy software.", "Host it on an independent platform."],
+      "architecture": ["A deployment part.", "A hosting and infrastructure part."],
+      "features": ["Software deployment", "Software hosting"]
+    },
+    "es": {
+      "description": "Plataforma independiente de despliegue y alojamiento de software.",
+      "tags": ["Cloud", "DevOps", "Infraestructura"],
+      "story": [
+        "Un software solo está realmente terminado cuando funciona fuera de la máquina de su autor. HOSTRIX se ocupa de esa última etapa.",
+        "El proyecto reúne despliegue y alojamiento en una misma plataforma, con la independencia como punto de partida."
+      ],
+      "problem": "Pasar del código a un servicio en línea sin depender por completo de una plataforma de terceros.",
+      "goals": ["Desplegar software.", "Alojarlo en una plataforma independiente."],
+      "architecture": ["Una parte de despliegue.", "Una parte de alojamiento e infraestructura."],
+      "features": ["Despliegue de software", "Alojamiento de software"]
+    }
+  }
+}

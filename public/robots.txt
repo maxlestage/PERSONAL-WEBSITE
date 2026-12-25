@@ -1,0 +1,3 @@
+# La version publiée est produite par portfolio-seo, avec l'adresse du sitemap.
+User-agent: *
+Allow: /

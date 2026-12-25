@@ -1,1 +1,121 @@
-# PERSONAL-WEBSITE
+# MAXIME LESTAGE
+
+Le portfolio de Maxime Lestage, ingénieur R&D, prévu à l'adresse
+<https://maxlestage.github.io/PERSONAL-WEBSITE/>.
+
+Un site statique en français, anglais et espagnol, écrit en Rust.
+[Paquets](https://github.com/maxlestage/Paquets) rend les pages pendant la génération ;
+GitHub Pages ne sert ensuite que des fichiers.
+
+## Organisation
+
+| Dossier | Rôle |
+| --- | --- |
+| `crates/portfolio-core` | Configuration, chemin de base et routes |
+| `crates/portfolio-content` | Lecture et validation des contenus |
+| `crates/portfolio-i18n` | Textes de l'interface |
+| `crates/portfolio-ui` | Composants, pages et îlots WebAssembly |
+| `crates/portfolio-seo` | Métadonnées, JSON-LD, sitemaps et RSS |
+| `crates/portfolio-build` | Générateur statique et validation |
+| `src/main.rs` | Aperçu local |
+| `content/` | Projets, articles, profil et technologies |
+| `assets/`, `public/`, `styles/` | Images, fichiers publics et feuilles de style |
+| `data/github.json` | Dernières données GitHub valides |
+| `tests/` | Tests d'intégration et scénarios navigateur |
+
+Paquets est une dépendance externe : son code n'est ni copié ni modifié ici, et sa
+licence s'applique.
+
+## Commandes
+
+Il faut Rust stable ; `rust-toolchain.toml` ajoute la cible WebAssembly.
+
+    # Les îlots, dans target/wasm-pkg
+    bash scripts/build-wasm.sh
+
+    # L'aperçu : http://127.0.0.1:3000/PERSONAL-WEBSITE/ (PORT change le port)
+    cargo run
+
+    # Vérifier sans toucher à dist/
+    cargo run -p portfolio-build -- --check
+
+    # Générer dist/ et le rapport dist.report.json
+    cargo run -p portfolio-build -- --output dist
+
+Autres options du générateur :
+
+- `--base-path /NOM/` : le chemin de publication, `/PERSONAL-WEBSITE/` par défaut ;
+- `--origin https://…` : le domaine de publication ;
+- `--refresh-github` : actualise `data/github.json`. En cas d'échec, les dernières
+  données valides sont conservées. `GITHUB_TOKEN` est facultatif et n'est jamais publié.
+
+La génération échoue si une page obligatoire manque, si un lien interne est cassé, si un
+contenu est invalide ou si le CSS ou le JavaScript dépasse son poids maximal.
+
+## Ajouter un contenu
+
+**Un projet** : créer `content/projects/<slug>.json` sur le modèle de `ryvex.json` et son
+logo SVG dans `assets/logos/`. Le champ `status` vaut `prototype`, `development`,
+`active`, `maintenance` ou `archived`. `featured` et `order` règlent la mise en avant.
+Les captures vont dans `assets/images/` et se déclarent dans `images`, avec leurs
+dimensions et leur texte alternatif.
+
+**Un article** : créer `content/articles/<slug>/` avec `meta.json` et un fichier `fr.md`,
+`en.md` ou `es.md` par langue. Chaque langue de `meta.json` doit avoir son texte.
+
+**Le profil et le parcours** : modifier `content/profile/profile.json` et
+`content/profile/timeline.json`. Le champ facultatif `email` du profil affiche une
+adresse publique sur la page Contact.
+
+Une traduction absente est signalée sur la page. Les tests exigent toutefois les trois
+langues pour les contenus publiés. `tests/content.rs` et `tests/static_export.rs`
+vérifient aussi la liste des projets : les mettre à jour en ajoutant un projet.
+
+N'indiquer que des informations vérifiables, sans statistique ni performance inventée.
+
+## Tests
+
+    cargo fmt --all -- --check
+    cargo clippy --workspace --all-targets -- -D warnings
+    cargo test --workspace
+    cargo audit
+
+Les scénarios navigateur demandent les îlots et un pilote WebDriver sur le port 4444 :
+
+    chromedriver --port=4444 &
+    BROWSER=chrome cargo test --test browser -- --ignored
+
+`BROWSER` accepte aussi `firefox` et `safari` (macOS). `scripts/lighthouse.sh` mesure
+l'aperçu avec Lighthouse ; Node.js ne sert qu'à cet outil, pas au site.
+
+La CI teste Chrome, Firefox et un écran de téléphone émulé par Chrome.
+`.github/workflows/safari.yml` rejoue les scénarios dans Safari sous macOS. Rien de cela
+ne couvre :
+
+- Safari sur un iPhone réel et Chrome sur un appareil Android réel ;
+- les lecteurs d'écran VoiceOver et NVDA ;
+- l'INP, qui se mesure avec de vrais visiteurs.
+
+Ces points se vérifient à la main avant d'affirmer la conformité WCAG 2.2 AA.
+
+## Publication
+
+`.github/workflows/ci.yml` vérifie chaque push et chaque pull request.
+`.github/workflows/safari.yml` teste Safari à chaque arrivée sur la branche par défaut,
+chaque lundi et à la demande. Il ne bloque pas la publication : GitHub n'a pas toujours de
+machine macOS libre et annule alors le test, qu'il suffit de relancer.
+`.github/workflows/pages.yml` rejoue les vérifications de `ci.yml`, puis publie depuis la
+branche par défaut uniquement (`master` aujourd'hui, `main` si elle la remplace).
+
+Réglages du dépôt GitHub :
+
+1. dans **Settings → Pages**, choisir **GitHub Actions** comme source ;
+2. si Paquets ou ses dépendances sont privés, ajouter le secret `REPOS_TOKEN`, un jeton
+   GitHub en lecture seule sur ces dépôts.
+
+`Cargo.lock` doit être versionné pour verrouiller les dépendances. La CI joint à ses
+rapports celui qu'elle a utilisé.
+
+## Licence
+
+Voir [LICENSE](LICENSE).

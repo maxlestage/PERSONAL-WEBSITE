@@ -1,0 +1,24 @@
+{
+  "published": "2026-12-01",
+  "related": ["portfolio-statique-rust"],
+  "translations": {
+    "fr": {
+      "title": "Comprendre la forme SSA",
+      "description": "Pourquoi un compilateur donne un nouveau nom à chaque valeur, et ce que cela simplifie.",
+      "category": "Compilation",
+      "tags": ["SSA", "Compilateur", "Rust"]
+    },
+    "en": {
+      "title": "Understanding SSA form",
+      "description": "Why a compiler gives each value a new name, and what that makes simpler.",
+      "category": "Compilation",
+      "tags": ["SSA", "Compiler", "Rust"]
+    },
+    "es": {
+      "title": "Comprender la forma SSA",
+      "description": "Por qué un compilador da un nombre nuevo a cada valor, y qué simplifica con ello.",
+      "category": "Compilación",
+      "tags": ["SSA", "Compilador", "Rust"]
+    }
+  }
+}

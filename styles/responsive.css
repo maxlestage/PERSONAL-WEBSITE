@@ -1,0 +1,70 @@
+/* Mobile d'abord : les adaptations aux écrans étroits, puis plus larges. */
+@media (max-width: 27rem) {
+  .container {
+    padding-inline: 1rem;
+  }
+
+  .header-row {
+    gap: 0.35rem;
+  }
+
+  .header-tools {
+    gap: 0.15rem;
+  }
+
+  .brand-last {
+    display: none;
+  }
+
+  .site-footer .brand {
+    letter-spacing: 0.03em;
+  }
+
+  .languages a {
+    min-width: 1.75rem;
+  }
+
+  .menu-button {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .container {
+    padding-inline: 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .desktop-nav {
+    display: block;
+  }
+
+  .menu-button {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .button,
+  .map-node[aria-pressed="true"] {
+    border-color: ButtonText;
+  }
+}
+
+@media print {
+  .site-header,
+  .mobile-nav,
+  .back-to-top,
+  .site-footer {
+    display: none;
+  }
+}

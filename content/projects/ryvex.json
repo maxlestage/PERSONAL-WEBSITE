@@ -1,0 +1,50 @@
+{
+  "slug": "ryvex",
+  "name": "RYVEX",
+  "tagline": "Compiler infrastructure",
+  "category": "compiler",
+  "status": "development",
+  "technologies": ["Rust", "SSA", "Codegen"],
+  "order": 1,
+  "featured": true,
+  "logo": "ryvex.svg",
+  "related": ["rythme", "ferro", "paquets"],
+  "translations": {
+    "fr": {
+      "description": "Infrastructure de compilation native en Rust, alternative ambitieuse à LLVM.",
+      "tags": ["Compilateur", "SSA", "Codegen", "Optimisation"],
+      "story": [
+        "Un langage a besoin d'un chemin fiable entre son code source et le processeur. La réponse habituelle est de s'appuyer sur LLVM. RYVEX explore l'autre voie : écrire cette infrastructure en Rust.",
+        "Le projet s'attaque à la partie la moins visible d'un compilateur, celle qui représente le programme, le transforme sans en changer le sens, puis produit du code natif."
+      ],
+      "problem": "Dépendre d'une grande infrastructure externe limite ce qu'un langage indépendant peut comprendre, adapter et maîtriser dans sa propre chaîne de compilation.",
+      "goals": ["Proposer une infrastructure de compilation native en Rust.", "Offrir une alternative à LLVM pour des langages indépendants."],
+      "architecture": ["Une représentation intermédiaire en forme SSA, où chaque valeur est définie une seule fois.", "Une étape d'optimisation qui travaille sur cette représentation.", "Une étape de génération de code natif."],
+      "features": ["Représentation SSA", "Optimisation", "Génération de code"]
+    },
+    "en": {
+      "description": "Native compiler infrastructure in Rust, an ambitious alternative to LLVM.",
+      "tags": ["Compiler", "SSA", "Codegen", "Optimization"],
+      "story": [
+        "A language needs a reliable path from its source code to the processor. The usual answer is to build on LLVM. RYVEX explores the other way: writing that infrastructure in Rust.",
+        "The project takes on the least visible part of a compiler, the one that represents the program, transforms it without changing its meaning, then produces native code."
+      ],
+      "problem": "Depending on a large external infrastructure limits what an independent language can understand, adapt and control in its own toolchain.",
+      "goals": ["Provide a native compiler infrastructure in Rust.", "Offer independent languages an alternative to LLVM."],
+      "architecture": ["An intermediate representation in SSA form, where each value is defined exactly once.", "An optimization stage working on that representation.", "A native code generation stage."],
+      "features": ["SSA representation", "Optimization", "Code generation"]
+    },
+    "es": {
+      "description": "Infraestructura de compilación nativa en Rust, una alternativa ambiciosa a LLVM.",
+      "tags": ["Compilador", "SSA", "Codegen", "Optimización"],
+      "story": [
+        "Un lenguaje necesita un camino fiable entre su código fuente y el procesador. La respuesta habitual es apoyarse en LLVM. RYVEX explora la otra vía: escribir esa infraestructura en Rust.",
+        "El proyecto aborda la parte menos visible de un compilador, la que representa el programa, lo transforma sin cambiar su significado y produce código nativo."
+      ],
+      "problem": "Depender de una gran infraestructura externa limita lo que un lenguaje independiente puede comprender, adaptar y controlar en su propia cadena de compilación.",
+      "goals": ["Proponer una infraestructura de compilación nativa en Rust.", "Ofrecer una alternativa a LLVM para lenguajes independientes."],
+      "architecture": ["Una representación intermedia en forma SSA, donde cada valor se define una sola vez.", "Una etapa de optimización que trabaja sobre esa representación.", "Una etapa de generación de código nativo."],
+      "features": ["Representación SSA", "Optimización", "Generación de código"]
+    }
+  }
+}

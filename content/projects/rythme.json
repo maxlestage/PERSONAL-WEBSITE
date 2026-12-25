@@ -1,0 +1,50 @@
+{
+  "slug": "rythme",
+  "name": "RYTHME",
+  "tagline": "Programming language",
+  "category": "language",
+  "status": "development",
+  "technologies": ["Compilers", "Toolchain"],
+  "order": 6,
+  "featured": true,
+  "logo": "rythme.svg",
+  "related": ["ryvex", "ferro", "vyron"],
+  "translations": {
+    "fr": {
+      "description": "Langage de programmation conçu pour son propre écosystème logiciel.",
+      "tags": ["Langage", "Compilateur", "Toolchain"],
+      "story": [
+        "Créer un langage oblige à répondre à toutes les questions qu'un langage existant a déjà tranchées : ce qu'il permet, ce qu'il refuse et ce qu'il rend évident.",
+        "RYTHME n'est pas pensé seul. Il est conçu avec son compilateur et ses outils, pour un écosystème logiciel qui lui est propre."
+      ],
+      "problem": "Faire évoluer ensemble un langage, son compilateur et ses outils, sans hériter des contraintes d'un autre écosystème.",
+      "goals": ["Concevoir un langage de programmation indépendant.", "Construire le langage et ses outils comme un ensemble cohérent."],
+      "architecture": ["Le langage.", "Son compilateur.", "Sa chaîne d'outils."],
+      "features": ["Langage de programmation", "Compilateur", "Chaîne d'outils"]
+    },
+    "en": {
+      "description": "Programming language designed for its own software ecosystem.",
+      "tags": ["Language", "Compiler", "Toolchain"],
+      "story": [
+        "Creating a language means answering every question an existing language has already settled: what it allows, what it refuses and what it makes obvious.",
+        "RYTHME is not designed alone. It is conceived with its compiler and its tools, for a software ecosystem of its own."
+      ],
+      "problem": "Evolving a language, its compiler and its tools together, without inheriting the constraints of another ecosystem.",
+      "goals": ["Design an independent programming language.", "Build the language and its tools as a coherent whole."],
+      "architecture": ["The language.", "Its compiler.", "Its toolchain."],
+      "features": ["Programming language", "Compiler", "Toolchain"]
+    },
+    "es": {
+      "description": "Lenguaje de programación diseñado para su propio ecosistema de software.",
+      "tags": ["Lenguaje", "Compilador", "Toolchain"],
+      "story": [
+        "Crear un lenguaje obliga a responder a todas las preguntas que un lenguaje existente ya ha resuelto: qué permite, qué rechaza y qué hace evidente.",
+        "RYTHME no está pensado de forma aislada. Se concibe con su compilador y sus herramientas, para un ecosistema de software propio."
+      ],
+      "problem": "Hacer evolucionar juntos un lenguaje, su compilador y sus herramientas, sin heredar las limitaciones de otro ecosistema.",
+      "goals": ["Diseñar un lenguaje de programación independiente.", "Construir el lenguaje y sus herramientas como un conjunto coherente."],
+      "architecture": ["El lenguaje.", "Su compilador.", "Su cadena de herramientas."],
+      "features": ["Lenguaje de programación", "Compilador", "Cadena de herramientas"]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[package]
+name = "portfolio-seo"
+description = "Référencement du portfolio : métadonnées, JSON-LD, sitemaps et flux."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license-file.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+paquets.workspace = true
+portfolio-content.workspace = true
+portfolio-core.workspace = true
+portfolio-i18n.workspace = true
+serde_json.workspace = true
