@@ -15,6 +15,8 @@ fn the_site_is_published_from_the_default_branch() {
     // L'adresse publique est contrôlée après la publication.
     let position = |step: &str| workflow.find(&format!("- name: {step}\n")).unwrap();
     assert!(position("Deploy") < position("Check the published site"));
+    // L'accueil à la racine d'abord : c'est l'adresse que l'on ouvre.
+    assert!(workflow.contains("for path in \"\" fr/ en/ es/ "));
 }
 
 #[test]
