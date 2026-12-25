@@ -88,8 +88,9 @@ Les scénarios navigateur demandent les îlots et un pilote WebDriver sur le por
 `BROWSER` accepte aussi `firefox` et `safari` (macOS). `scripts/lighthouse.sh` mesure
 l'aperçu avec Lighthouse ; Node.js ne sert qu'à cet outil, pas au site.
 
-La CI est configurée pour Chrome et Firefox sous Linux, Safari sous macOS et un écran de
-téléphone émulé par Chrome. Elle ne couvre pas :
+La CI teste Chrome, Firefox et un écran de téléphone émulé par Chrome.
+`.github/workflows/safari.yml` rejoue les scénarios dans Safari sous macOS. Rien de cela
+ne couvre :
 
 - Safari sur un iPhone réel et Chrome sur un appareil Android réel ;
 - les lecteurs d'écran VoiceOver et NVDA ;
@@ -99,10 +100,12 @@ Ces points se vérifient à la main avant d'affirmer la conformité WCAG 2.2 AA.
 
 ## Publication
 
-`.github/workflows/ci.yml` vérifie chaque push et chaque pull request. Safari, qui demande
-une machine macOS, est testé sur les pull requests et avant la publication.
-`.github/workflows/pages.yml` rejoue ces vérifications, puis publie depuis la branche par
-défaut uniquement (`master` aujourd'hui, `main` si elle la remplace).
+`.github/workflows/ci.yml` vérifie chaque push et chaque pull request.
+`.github/workflows/safari.yml` teste Safari à chaque arrivée sur la branche par défaut,
+chaque lundi et à la demande. Il ne bloque pas la publication : GitHub n'a pas toujours de
+machine macOS libre et annule alors le test, qu'il suffit de relancer.
+`.github/workflows/pages.yml` rejoue les vérifications de `ci.yml`, puis publie depuis la
+branche par défaut uniquement (`master` aujourd'hui, `main` si elle la remplace).
 
 Réglages du dépôt GitHub :
 

@@ -18,12 +18,20 @@ fn the_site_is_published_from_the_default_branch() {
 }
 
 #[test]
-fn safari_is_tested_on_pull_requests_and_before_publishing() {
-    let path = project_root().join(".github/workflows/ci.yml");
-    let workflow = std::fs::read_to_string(path).unwrap();
-    assert!(workflow.contains("name: CI\n"));
-    assert!(workflow.contains("  push:\n  pull_request:\n  workflow_call:\n"));
-    let condition = "github.event_name == 'pull_request' || github.workflow != 'CI'";
-    assert!(workflow.contains(condition));
-    assert!(workflow.contains(r#"'["chrome","firefox","safari"]'"#));
+fn a_missing_mac_does_not_block_the_publication() {
+    let read = |name: &str| {
+        let path = project_root().join(".github/workflows").join(name);
+        std::fs::read_to_string(path).unwrap()
+    };
+    for name in ["ci.yml", "pages.yml"] {
+        assert!(!read(name).contains("macos-"), "{name}");
+    }
+    let ci = read("ci.yml");
+    assert!(ci.contains("  push:\n  pull_request:\n  workflow_call:\n"));
+    assert!(ci.contains("browser: [chrome, firefox]"));
+    // Safari reste testé, à part.
+    let safari = read("safari.yml");
+    assert!(safari.contains("branches: [master, main]"));
+    assert!(safari.contains("runs-on: macos-latest"));
+    assert!(safari.contains("BROWSER=safari cargo test --test browser"));
 }

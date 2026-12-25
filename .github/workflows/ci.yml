@@ -76,10 +76,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Les machines macOS sont rares : Safari tourne sur les pull requests et avant la
-        # publication (appel par pages.yml), sans doublon sur le push de la même branche.
-        browser: ${{ fromJSON((github.event_name == 'pull_request' || github.workflow != 'CI') && '["chrome","firefox","safari"]' || '["chrome","firefox"]') }}
-    runs-on: ${{ matrix.browser == 'safari' && 'macos-latest' || 'ubuntu-latest' }}
+        # Safari a son propre workflow, safari.yml : GitHub n'a pas toujours de machine
+        # macOS libre, et cette attente ne doit pas bloquer la publication.
+        browser: [chrome, firefox]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -100,7 +100,6 @@ jobs:
           case "$BROWSER" in
             chrome) "${CHROMEWEBDRIVER:-/usr/bin}/chromedriver" --port=4444 & ;;
             firefox) "${GECKOWEBDRIVER:-/usr/bin}/geckodriver" --port 4444 & ;;
-            safari) sudo safaridriver --enable; safaridriver -p 4444 & ;;
           esac
           curl -s --retry 20 --retry-delay 1 --retry-connrefused http://127.0.0.1:4444/status
           cargo test --test browser -- --ignored --nocapture 2>&1 | tee "reports/$BROWSER.txt"
