@@ -113,7 +113,10 @@ async fn update(content: &Content, known: &mut Repositories, warnings: &mut Vec<
             }
         };
         let status = response.status();
-        if matches!(status, StatusCode::FORBIDDEN | StatusCode::TOO_MANY_REQUESTS) {
+        if matches!(
+            status,
+            StatusCode::FORBIDDEN | StatusCode::TOO_MANY_REQUESTS
+        ) {
             warnings.push(format!("GitHub refuse d'autres requêtes ({status})"));
             return;
         }
