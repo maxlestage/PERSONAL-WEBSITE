@@ -6,20 +6,6 @@
     scroll-behavior: smooth;
   }
 
-  /* D'une page à l'autre, l'en-tête reste en place et le contenu se fond. */
-  @view-transition {
-    navigation: auto;
-  }
-
-  .site-header {
-    view-transition-name: header;
-  }
-
-  /* Sans ceci, la transition avale les clics d'un visiteur pressé. */
-  ::view-transition {
-    pointer-events: none;
-  }
-
   a,
   button,
   .card,

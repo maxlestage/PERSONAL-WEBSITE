@@ -388,7 +388,7 @@ fn styles(css: &[u8], from: usize, end: usize) -> u8 {
     rule(count(css, from, end, b"{") == count(css, from, end, b"}"), b"le CSS a une accolade de trop\n")
         + rule(has(css, from, end, b"prefers-reduced-motion"), b"le mouvement ne peut pas etre refuse\n")
         + rule(has(css, from, end, b"animation-timeline"), b"rien ne suit le defilement\n")
-        + rule(has(css, from, end, b"@view-transition"), b"pas de transition entre les pages\n")
+        + rule(!has(css, from, end, b"@view-transition"), b"une transition entre pages retient les clics dans Firefox\n")
         + rule(has(css, from, end, b"@keyframes rise"), b"les parties ne sont pas animees\n")
         + rule(!has(css, from, end, b"infinite"), b"une animation tourne en boucle\n")
         + rule(!has(css, from, end, b"counter(phase"), b"le parcours est encore numerote\n")

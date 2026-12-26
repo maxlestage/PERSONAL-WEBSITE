@@ -71,7 +71,7 @@ refuse "le mot etape est encore la" $career 's/<\/main>/<p>Deux étapes.<\/p><\/
 refuse "le CSS a une accolade de trop" site.css '1s/^/}/'
 refuse "le mouvement ne peut pas etre refuse" site.css 's/prefers-reduced-motion/x/g'
 refuse "rien ne suit le defilement" site.css 's/animation-timeline/x/g'
-refuse "pas de transition entre les pages" site.css 's/@view-transition/x/g'
+refuse "une transition entre pages retient les clics" site.css '1s/^/@view-transition{navigation:auto}/'
 refuse "les parties ne sont pas animees" site.css 's/@keyframes rise/x/g'
 refuse "une animation tourne en boucle" site.css '1s/^/a{animation:x infinite}/'
 refuse "le parcours est encore numerote" site.css '1s/^/a{content:counter(phase)}/'
