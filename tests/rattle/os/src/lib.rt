@@ -1,0 +1,32 @@
+//! Les deux appels système du vérificateur.
+//!
+//! Rattle réserve `#[system_call]` à ses crates de plateforme : `core`, `os`, `alloc` et
+//! `std`. Compiler `std` avec le compilateur de référence demande 17 Go de mémoire ; ce
+//! petit crate prend donc le nom et le rôle de `os`, avec le strict nécessaire.
+
+#[system_call = "read"]
+unsafe fn raw_read(file: u32, buffer: *mut u8, size: usize) -> isize;
+
+#[system_call = "write"]
+unsafe fn raw_write(file: u32, bytes: *const u8, size: usize) -> isize;
+
+/// Remplit `buffer` depuis l'entrée standard, jusqu'à la fin ou jusqu'à ce qu'il soit
+/// plein. Rend le nombre d'octets lus.
+pub fn read_all(buffer: &mut [u8]) -> usize {
+    let capacity = buffer.len();
+    let start = buffer.as_mut_ptr();
+    let mut size = 0;
+    while size < capacity {
+        let got = unsafe { raw_read(0, start.add(size), capacity - size) };
+        if got <= 0 {
+            return size;
+        }
+        size += got as usize;
+    }
+    size
+}
+
+/// Écrit sur la sortie standard.
+pub fn say(message: &[u8]) {
+    unsafe { raw_write(1, message.as_ptr(), message.len()) };
+}

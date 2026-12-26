@@ -4,16 +4,12 @@
 //! genre, la liste des fichiers publiés (un par ligne), un octet nul, puis le contenu.
 //! Il écrit une ligne par règle enfreinte et rend leur nombre.
 //!
-//! Il n'utilise que `core`. Rattle ne contrôle ni les indices ni les dépassements à
+//! Il n'utilise que `core` et le petit crate `os` voisin. Rattle ne contrôle ni les indices ni les dépassements à
 //! l'exécution : toute lecture passe par `at` et toute écriture est gardée.
 
+use os::{read_all, say};
+
 const CAPACITY: usize = 524288;
-
-#[system_call = "read"]
-unsafe fn raw_read(file: u32, buffer: *mut u8, size: usize) -> isize;
-
-#[system_call = "write"]
-unsafe fn raw_write(file: u32, bytes: *const u8, size: usize) -> isize;
 
 // ---- Octets
 
@@ -326,10 +322,6 @@ fn has_parts(page: &[u8], from: usize, end: usize, list: &[u8]) -> bool {
 
 // ---- Règles
 
-fn say(message: &[u8]) {
-    unsafe { raw_write(1, message.as_ptr(), message.len()) };
-}
-
 /// Annonce une règle enfreinte, et la compte.
 fn rule(respected: bool, message: &[u8]) -> u8 {
     if respected {
@@ -430,21 +422,6 @@ fn judge(input: &[u8], files: usize, end: usize, text: &mut [u8]) -> u8 {
         failures += no_steps(text, size);
     }
     failures
-}
-
-/// Lit toute l'entrée, ou s'arrête quand le tampon est plein.
-fn read_all(buffer: &mut [u8]) -> usize {
-    let capacity = buffer.len();
-    let start = buffer.as_mut_ptr();
-    let mut size = 0;
-    while size < capacity {
-        let got = unsafe { raw_read(0, start.add(size), capacity - size) };
-        if got <= 0 {
-            return size;
-        }
-        size += got as usize;
-    }
-    size
 }
 
 fn main() -> u8 {

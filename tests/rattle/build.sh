@@ -23,15 +23,18 @@ if [ ! -x "$rattle/build/cargo/release/antt" ]; then
     build_antt --config profile.release.lto=false --config profile.release.codegen-units=16')
 fi
 
-# stage0.sh reprend ce qui est dans WORK : ce qui dépend de la source est à refaire.
-sum=$(sha256sum "$here/src/main.rt" | cut -d ' ' -f 1)
-if [ "$(cat "$target/source" 2> /dev/null)" != "$sum" ]; then
-  rm -rf "$target/work"
-  echo "$sum" > "$target/source"
+# stage0.sh reprend ce qui est dans WORK. Si une source change, seul ce qui vient de
+# `core` reste valable.
+sum=$(cat "$here/src/main.rt" "$here/os/src/lib.rt" | sha256sum | cut -d ' ' -f 1)
+if [ -d "$target/work" ] && [ "$(cat "$target/source" 2> /dev/null)" != "$sum" ]; then
+  find "$target/work" -type f ! -name '*_core*' ! -name 'core.*' ! -name Lib.antt -delete
+  sed -i '/_core$/!d' "$target/work/src/Lib.antt"
 fi
+echo "$sum" > "$target/source"
 cat > "$target/crates" <<END
 core $rattle/library/core/src/lib.rt
-verificateur $here/src/main.rt
+os $here/os/src/lib.rt
+verificateur $here/src/main.rt os
 END
 ANTT=$rattle/build/cargo/release/antt JOBS=${JOBS:-3} WORK=$target/work \
   "$rattle/reference/stage0/stage0.sh" --unproved "$target/crates" "$target/verificateur"

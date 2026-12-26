@@ -15,6 +15,11 @@
     view-transition-name: header;
   }
 
+  /* Sans ceci, la transition avale les clics d'un visiteur pressé. */
+  ::view-transition {
+    pointer-events: none;
+  }
+
   a,
   button,
   .card,
