@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    outputs:
+      worker: ${{ steps.site.outputs.worker }}
     env:
       # Les dépôts de l'écosystème peuvent être privés : Cargo les lit avec ce secret.
       REPOS_TOKEN: ${{ secrets.REPOS_TOKEN }}
@@ -68,6 +70,11 @@ jobs:
       - name: Disable Jekyll
         run: touch dist/.nojekyll
 
+      # sw.js contient l'empreinte de tout l'export : il identifie cette version du site.
+      - name: Identify this version
+        id: site
+        run: echo "worker=$(sha256sum < dist/sw.js | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
@@ -91,6 +98,7 @@ jobs:
       - name: Check the published site
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          WORKER: ${{ needs.build.outputs.worker }}
         run: |
           # "" est l'accueil à la racine, l'adresse que l'on donne aux visiteurs.
           for path in "" fr/ en/ es/ fr/projets/ryvex/ en/projects/ryvex/ es/proyectos/ryvex/ \
@@ -100,3 +108,14 @@ jobs:
             echo "/$path : en ligne"
           done
           curl -sSf "${PAGE_URL%/}/fr/" | grep LESTAGE > /dev/null
+          # Répondre ne suffit pas : ce doit être la version que l'on vient de construire.
+          for attempt in $(seq 20); do
+            online=$(curl -sSf "${PAGE_URL%/}/sw.js?run=$GITHUB_RUN_ID-$attempt" | sha256sum | cut -d ' ' -f 1)
+            if [ "$online" = "$WORKER" ]; then
+              echo "Le site en ligne est à jour."
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "::error::Le site en ligne n'est pas la version qui vient d'être construite."
+          exit 1
