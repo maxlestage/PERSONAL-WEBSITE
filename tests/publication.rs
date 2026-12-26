@@ -17,6 +17,21 @@ fn the_site_is_published_from_the_default_branch() {
     assert!(position("Deploy") < position("Check the published site"));
     // L'accueil à la racine d'abord : c'est l'adresse que l'on ouvre.
     assert!(workflow.contains("for path in \"\" fr/ en/ es/ "));
+    // La version en ligne est comparée à celle qui vient d'être construite.
+    assert!(workflow.contains("worker: ${{ steps.site.outputs.worker }}"));
+    assert!(workflow.contains("WORKER: ${{ needs.build.outputs.worker }}"));
+    assert!(workflow.contains("if [ \"$online\" = \"$WORKER\" ]"));
+}
+
+#[test]
+fn a_new_publication_is_visible_at_once() {
+    let path = project_root().join("public/sw.js");
+    let worker = std::fs::read_to_string(path).unwrap();
+    // Sans « no-cache », le navigateur peut garder une ancienne page dix minutes.
+    assert!(worker.contains("cache: \"no-cache\""));
+    assert!(worker.contains("await download(event, cache, latest)"));
+    // Les caches des versions précédentes sont supprimés.
+    assert!(worker.contains("caches.delete(name)"));
 }
 
 #[test]

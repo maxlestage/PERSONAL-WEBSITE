@@ -52,8 +52,8 @@ self.addEventListener("fetch", (event) => {
   );
 });
 
-async function download(event, cache) {
-  const response = await fetch(event.request);
+async function download(event, cache, request = event.request) {
+  const response = await fetch(request);
   if (response.status === 200 && !response.redirected) {
     event.waitUntil(cache.put(event.request, response.clone()));
   }
@@ -67,8 +67,14 @@ async function cacheFirst(event) {
 
 async function networkFirst(event, url) {
   const cache = await caches.open(CACHE);
+  // GitHub Pages laisse le navigateur garder une page dix minutes. « no-cache » lui
+  // fait demander s'il y a plus récent : une publication se voit tout de suite.
+  const latest = new Request(event.request.url, {
+    cache: "no-cache",
+    redirect: event.request.redirect,
+  });
   try {
-    return await download(event, cache);
+    return await download(event, cache, latest);
   } catch (error) {
     const saved = await cache.match(event.request);
     if (saved) {
