@@ -1,0 +1,50 @@
+{
+  "slug": "luma",
+  "name": "LUMA",
+  "tagline": "Professional photo editor",
+  "category": "application",
+  "status": "development",
+  "technologies": ["Rust", "wgpu", "RAW"],
+  "order": 15,
+  "featured": false,
+  "logo": "luma.svg",
+  "related": ["paquets"],
+  "translations": {
+    "fr": {
+      "description": "Éditeur photo professionnel en Rust : RAW, couleur, masques et photothèque, sans IA.",
+      "tags": ["Photo", "RAW", "Couleur"],
+      "story": [
+        "LUMA développe des photos RAW avec un moteur écrit en Rust, sans modifier les originaux : les réglages sont enregistrés à côté de chaque image.",
+        "macOS, iPhone et iPad viennent d'abord, puis Linux et d'autres systèmes sur le même moteur. Le projet est en développement."
+      ],
+      "problem": "Développer ses photos avec précision, dans un outil réactif qui laisse les originaux intacts.",
+      "goals": ["Offrir un développement complet, panneau par panneau.", "Partager un seul moteur entre plusieurs systèmes."],
+      "architecture": ["Une lecture des fichiers RAW et un dématriçage.", "Un pipeline non destructif en couleur 32 bits flottants.", "Un rendu sur processeur ou sur carte graphique."],
+      "features": ["Courbes, couleur et masques", "Photothèque locale", "Panoramas et empilements", "Livres et planches contact"]
+    },
+    "en": {
+      "description": "Professional photo editor in Rust: RAW, color, masks and photo library, without AI.",
+      "tags": ["Photo", "RAW", "Color"],
+      "story": [
+        "LUMA develops RAW photos with an engine written in Rust, without changing the originals: the settings are saved next to each image.",
+        "macOS, iPhone and iPad come first, then Linux and other systems on the same engine. The project is in development."
+      ],
+      "problem": "Developing your photos precisely, in a responsive tool that leaves the originals intact.",
+      "goals": ["Offer complete development, panel by panel.", "Share a single engine between several systems."],
+      "architecture": ["RAW file reading and demosaicing.", "A non-destructive pipeline in 32-bit floating-point color.", "Rendering on the processor or on the graphics card."],
+      "features": ["Curves, color and masks", "Local photo library", "Panoramas and stacks", "Books and contact sheets"]
+    },
+    "es": {
+      "description": "Editor de fotos profesional en Rust: RAW, color, máscaras y fototeca, sin IA.",
+      "tags": ["Foto", "RAW", "Color"],
+      "story": [
+        "LUMA revela fotos RAW con un motor escrito en Rust, sin modificar los originales: los ajustes se guardan junto a cada imagen.",
+        "macOS, iPhone y iPad son los primeros, seguidos de Linux y otros sistemas con el mismo motor. El proyecto está en desarrollo."
+      ],
+      "problem": "Revelar las fotos con precisión, en una herramienta ágil que deja intactos los originales.",
+      "goals": ["Ofrecer un revelado completo, panel por panel.", "Compartir un solo motor entre varios sistemas."],
+      "architecture": ["Lectura de archivos RAW e interpolación cromática.", "Un proceso no destructivo en color de 32 bits en coma flotante.", "Representación en el procesador o en la tarjeta gráfica."],
+      "features": ["Curvas, color y máscaras", "Fototeca local", "Panoramas y apilados", "Libros y hojas de contacto"]
+    }
+  }
+}

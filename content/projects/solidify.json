@@ -1,0 +1,53 @@
+{
+  "slug": "solidify",
+  "name": "Solidify",
+  "tagline": "TypeScript to Rust",
+  "category": "compiler",
+  "status": "active",
+  "technologies": ["Rust", "TypeScript", "WebAssembly"],
+  "order": 18,
+  "featured": false,
+  "logo": "solidify.svg",
+  "repository": "https://github.com/maxlestage/Solidify",
+  "website": "https://maxlestage.github.io/Solidify/",
+  "documentation": "https://maxlestage.github.io/Solidify/fr/docs/",
+  "related": ["ferroswift", "paquets"],
+  "translations": {
+    "fr": {
+      "description": "Transpileur qui transforme un programme TypeScript ou JavaScript en Rust lisible.",
+      "tags": ["Transpileur", "TypeScript", "Rust"],
+      "story": [
+        "Solidify lit un programme TypeScript, fichiers importés compris, et écrit le Rust que l'on aurait écrit à la main : structures, énumérations, Option, Result et emprunts.",
+        "Le résultat est un programme Rust ordinaire, sans machine virtuelle ni ramasse-miettes. L'outil s'essaie dans le navigateur ou avec npx."
+      ],
+      "problem": "Passer d'un programme TypeScript à du Rust sans tout réécrire à la main.",
+      "goals": ["Produire un Rust que l'on peut lire et reprendre.", "Conserver la sortie du programme d'origine."],
+      "architecture": ["Un analyseur écrit à la main pour le TypeScript moderne.", "Une inférence de types par unification.", "Une génération qui choisit entre emprunt, déplacement et clone."],
+      "features": ["Programmes de plusieurs fichiers", "Erreurs situées à la ligne et à la colonne", "Bibliothèque Rust et commande npx", "Bac à sable utilisable hors ligne"]
+    },
+    "en": {
+      "description": "Transpiler that turns a TypeScript or JavaScript program into readable Rust.",
+      "tags": ["Transpiler", "TypeScript", "Rust"],
+      "story": [
+        "Solidify reads a TypeScript program, imported files included, and writes the Rust you would have written by hand: structs, enums, Option, Result and borrows.",
+        "The result is an ordinary Rust program, with no virtual machine or garbage collector. The tool can be tried in the browser or with npx."
+      ],
+      "problem": "Moving from a TypeScript program to Rust without rewriting everything by hand.",
+      "goals": ["Produce Rust that can be read and taken further.", "Keep the output of the original program."],
+      "architecture": ["A hand-written parser for modern TypeScript.", "Type inference by unification.", "Generation that chooses between borrowing, moving and cloning."],
+      "features": ["Programs made of several files", "Errors located by line and column", "Rust library and npx command", "Playground usable offline"]
+    },
+    "es": {
+      "description": "Transpilador que convierte un programa TypeScript o JavaScript en Rust legible.",
+      "tags": ["Transpilador", "TypeScript", "Rust"],
+      "story": [
+        "Solidify lee un programa TypeScript, archivos importados incluidos, y escribe el Rust que se habría escrito a mano: estructuras, enumeraciones, Option, Result y préstamos.",
+        "El resultado es un programa Rust corriente, sin máquina virtual ni recolector de basura. La herramienta se prueba en el navegador o con npx."
+      ],
+      "problem": "Pasar de un programa TypeScript a Rust sin reescribirlo todo a mano.",
+      "goals": ["Producir un Rust que se pueda leer y continuar.", "Conservar la salida del programa original."],
+      "architecture": ["Un analizador escrito a mano para el TypeScript moderno.", "Una inferencia de tipos por unificación.", "Una generación que elige entre préstamo, movimiento y clon."],
+      "features": ["Programas de varios archivos", "Errores localizados por línea y columna", "Biblioteca Rust y comando npx", "Entorno de pruebas utilizable sin conexión"]
+    }
+  }
+}

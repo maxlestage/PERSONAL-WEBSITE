@@ -6,7 +6,7 @@ use portfolio_core::{Route, Section};
 use crate::cards::category_name;
 use crate::layout::Ctx;
 
-/// La devise, l'accroche, les deux accès principaux et la bande des projets.
+/// La devise, l'accroche, les deux accès principaux et la bande des projets mis en avant.
 pub fn hero_section(ctx: &Ctx<'_>) -> Element {
     let t = ctx.t();
     let line = |text: &'static str| {
@@ -36,6 +36,7 @@ pub fn hero_section(ctx: &Ctx<'_>) -> Element {
         .content
         .projects
         .iter()
+        .filter(|project| project.featured)
         .map(|project| {
             let category = category_name(t, project.category);
             let link = a()

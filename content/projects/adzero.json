@@ -1,0 +1,52 @@
+{
+  "slug": "adzero",
+  "name": "ADZERO",
+  "tagline": "Ad reduction engine",
+  "category": "security",
+  "status": "development",
+  "technologies": ["Rust", "DNS", "Kotlin", "Swift"],
+  "order": 19,
+  "featured": false,
+  "logo": "adzero.svg",
+  "repository": "https://github.com/maxlestage/ADZERO",
+  "website": "https://maxlestage.github.io/ADZERO/",
+  "related": [],
+  "translations": {
+    "fr": {
+      "description": "Moteur Rust qui réduit les publicités sur mobile, télévision et réseau local.",
+      "tags": ["Publicité", "DNS", "Vie privée"],
+      "story": [
+        "ADZERO réunit un moteur commun en Rust, des applications pour iPhone, iPad et Android, et une passerelle Linux qui filtre les requêtes DNS du réseau.",
+        "Le projet dit clairement ses limites : il ne contourne aucun DRM, ne déchiffre aucun flux et n'enregistre pas les programmes regardés. Une compatibilité n'est annoncée qu'après un test documenté."
+      ],
+      "problem": "Voir moins de publicités sans installer un outil opaque ni contourner les protections d'une plateforme.",
+      "goals": ["Bloquer seulement ce qu'une méthode autorisée permet.", "Garder les données sur le réseau local."],
+      "architecture": ["Un moteur Rust partagé avec Kotlin et Swift.", "Une passerelle DNS et son API locale.", "Un centre de contrôle web installable."],
+      "features": ["Listes de filtrage mises à jour et réversibles", "Listes blanches par domaine et par appareil", "Pause temporaire", "Historique et correction des faux positifs"]
+    },
+    "en": {
+      "description": "Rust engine that reduces advertising on mobile, television and the local network.",
+      "tags": ["Advertising", "DNS", "Privacy"],
+      "story": [
+        "ADZERO brings together a shared engine in Rust, applications for iPhone, iPad and Android, and a Linux gateway that filters the DNS queries of the network.",
+        "The project states its limits clearly: it bypasses no DRM, decrypts no stream and does not record what is watched. Compatibility is only announced after a documented test."
+      ],
+      "problem": "Seeing fewer ads without installing an opaque tool or bypassing the protections of a platform.",
+      "goals": ["Block only what an authorized method allows.", "Keep data on the local network."],
+      "architecture": ["A Rust engine shared with Kotlin and Swift.", "A DNS gateway and its local API.", "An installable web control center."],
+      "features": ["Filter lists that update and roll back", "Allow lists by domain and by device", "Temporary pause", "History and correction of false positives"]
+    },
+    "es": {
+      "description": "Motor Rust que reduce la publicidad en móvil, televisión y red local.",
+      "tags": ["Publicidad", "DNS", "Privacidad"],
+      "story": [
+        "ADZERO reúne un motor común en Rust, aplicaciones para iPhone, iPad y Android, y una pasarela Linux que filtra las consultas DNS de la red.",
+        "El proyecto expone claramente sus límites: no elude ningún DRM, no descifra ningún flujo y no registra los programas vistos. Una compatibilidad solo se anuncia tras una prueba documentada."
+      ],
+      "problem": "Ver menos anuncios sin instalar una herramienta opaca ni eludir las protecciones de una plataforma.",
+      "goals": ["Bloquear solo lo que permite un método autorizado.", "Mantener los datos en la red local."],
+      "architecture": ["Un motor Rust compartido con Kotlin y Swift.", "Una pasarela DNS y su API local.", "Un centro de control web instalable."],
+      "features": ["Listas de filtrado actualizadas y reversibles", "Listas blancas por dominio y por dispositivo", "Pausa temporal", "Historial y corrección de falsos positivos"]
+    }
+  }
+}

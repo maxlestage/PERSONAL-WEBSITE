@@ -1,0 +1,52 @@
+{
+  "slug": "mxtorrent",
+  "name": "mxTorrent",
+  "tagline": "BitTorrent client in the browser",
+  "category": "application",
+  "status": "active",
+  "technologies": ["Rust", "WebAssembly", "WebRTC"],
+  "order": 20,
+  "featured": false,
+  "logo": "mxtorrent.svg",
+  "repository": "https://github.com/maxlestage/mxTorrent",
+  "website": "https://maxlestage.github.io/mxTorrent/",
+  "related": ["brocolis"],
+  "translations": {
+    "fr": {
+      "description": "Client BitTorrent en Rust qui fonctionne directement dans le navigateur.",
+      "tags": ["Pair à pair", "WebRTC", "PWA"],
+      "story": [
+        "mxTorrent est un client complet compilé en WebAssembly : il s'ouvre dans un onglet, sur ordinateur comme sur téléphone, et peut s'installer comme une application.",
+        "Les données passent directement d'un navigateur à l'autre. Pour joindre les clients classiques, une passerelle chiffrée par Brocolis fait le lien avec le reste du réseau."
+      ],
+      "problem": "Échanger de gros fichiers entre appareils sans installer de logiciel.",
+      "goals": ["Parler le vrai protocole BitTorrent depuis un onglet.", "Chiffrer les échanges entre navigateurs et avec la passerelle."],
+      "architecture": ["Un moteur sans entrée-sortie, testé par des essaims simulés.", "Une interface egui reliée à WebRTC et à WebSocket.", "Un tracker et une passerelle vers le réseau TCP et UDP."],
+      "features": ["Liens magnet et fichiers .torrent", "Partage immédiat par lien ou QR code", "Aperçu des fichiers reçus", "Installable et utilisable hors ligne"]
+    },
+    "en": {
+      "description": "BitTorrent client in Rust that runs directly in the browser.",
+      "tags": ["Peer-to-peer", "WebRTC", "PWA"],
+      "story": [
+        "mxTorrent is a complete client compiled to WebAssembly: it opens in a tab, on a computer or a phone, and can be installed as an application.",
+        "Data goes directly from one browser to another. To reach conventional clients, a gateway encrypted by Brocolis connects to the rest of the network."
+      ],
+      "problem": "Exchanging large files between devices without installing software.",
+      "goals": ["Speak the real BitTorrent protocol from a tab.", "Encrypt exchanges between browsers and with the gateway."],
+      "architecture": ["An engine without input or output, tested with simulated swarms.", "An egui interface connected to WebRTC and WebSocket.", "A tracker and a gateway to the TCP and UDP network."],
+      "features": ["Magnet links and .torrent files", "Immediate sharing by link or QR code", "Preview of received files", "Installable and usable offline"]
+    },
+    "es": {
+      "description": "Cliente BitTorrent en Rust que funciona directamente en el navegador.",
+      "tags": ["Entre pares", "WebRTC", "PWA"],
+      "story": [
+        "mxTorrent es un cliente completo compilado a WebAssembly: se abre en una pestaña, en ordenador o en teléfono, y puede instalarse como una aplicación.",
+        "Los datos pasan directamente de un navegador a otro. Para llegar a los clientes clásicos, una pasarela cifrada por Brocolis enlaza con el resto de la red."
+      ],
+      "problem": "Intercambiar archivos grandes entre dispositivos sin instalar software.",
+      "goals": ["Hablar el verdadero protocolo BitTorrent desde una pestaña.", "Cifrar los intercambios entre navegadores y con la pasarela."],
+      "architecture": ["Un motor sin entrada ni salida, probado con enjambres simulados.", "Una interfaz egui conectada a WebRTC y WebSocket.", "Un tracker y una pasarela hacia la red TCP y UDP."],
+      "features": ["Enlaces magnet y archivos .torrent", "Uso compartido inmediato por enlace o código QR", "Vista previa de los archivos recibidos", "Instalable y utilizable sin conexión"]
+    }
+  }
+}

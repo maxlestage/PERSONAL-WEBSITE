@@ -1,0 +1,53 @@
+{
+  "slug": "orchestra",
+  "name": "ORCHESTRA",
+  "tagline": "Declarative deployment language",
+  "category": "developer-tools",
+  "status": "active",
+  "technologies": ["Rust", "Docker", "Kubernetes"],
+  "order": 13,
+  "featured": false,
+  "logo": "orchestra.svg",
+  "repository": "https://github.com/maxlestage/ORCHESTRA",
+  "website": "https://maxlestage.github.io/ORCHESTRA/",
+  "documentation": "https://maxlestage.github.io/ORCHESTRA/guide",
+  "related": ["paquets", "hostrix", "runix"],
+  "translations": {
+    "fr": {
+      "description": "Langage déclaratif compilé en Dockerfile, docker-compose et manifestes Kubernetes.",
+      "tags": ["DevOps", "Conteneurs", "Langage déclaratif"],
+      "story": [
+        "Décrire un déploiement demande souvent de répéter la même information dans plusieurs formats. ORCHESTRA part d'un seul fichier : une ligne suffit pour un service, et le compilateur en déduit le reste.",
+        "On nomme les technologies utilisées, par exemple Rust, nginx et PostgreSQL, et le compilateur produit les fichiers attendus. Une faute de frappe est située à la bonne ligne, avec une correction proposée."
+      ],
+      "problem": "Éviter d'écrire et de maintenir à la main des fichiers Docker, Compose et Kubernetes qui disent la même chose.",
+      "goals": ["Décrire un service en le nommant.", "Signaler les erreurs avant le déploiement."],
+      "architecture": ["Un compilateur du format .drc écrit en Rust.", "Des générateurs pour Docker, Compose et Kubernetes.", "Un bac à sable où le compilateur tourne en WebAssembly."],
+      "features": ["Ports, volumes et dépendances déduits", "Rust, Go, Node.js, Python, Java et PHP", "Vingt recettes commentées", "Guide et bac à sable en ligne"]
+    },
+    "en": {
+      "description": "Declarative language compiled to Dockerfile, docker-compose and Kubernetes manifests.",
+      "tags": ["DevOps", "Containers", "Declarative language"],
+      "story": [
+        "Describing a deployment often means repeating the same information in several formats. ORCHESTRA starts from a single file: one line is enough for a service, and the compiler works out the rest.",
+        "You name the technologies you use, for example Rust, nginx and PostgreSQL, and the compiler produces the expected files. A typo is reported on the right line, with a suggested fix."
+      ],
+      "problem": "Avoiding writing and maintaining by hand Docker, Compose and Kubernetes files that say the same thing.",
+      "goals": ["Describe a service by naming it.", "Report errors before deployment."],
+      "architecture": ["A compiler for the .drc format, written in Rust.", "Generators for Docker, Compose and Kubernetes.", "A playground where the compiler runs as WebAssembly."],
+      "features": ["Inferred ports, volumes and dependencies", "Rust, Go, Node.js, Python, Java and PHP", "Twenty annotated recipes", "Online guide and playground"]
+    },
+    "es": {
+      "description": "Lenguaje declarativo compilado a Dockerfile, docker-compose y manifiestos de Kubernetes.",
+      "tags": ["DevOps", "Contenedores", "Lenguaje declarativo"],
+      "story": [
+        "Describir un despliegue suele exigir repetir la misma información en varios formatos. ORCHESTRA parte de un solo archivo: una línea basta para un servicio, y el compilador deduce el resto.",
+        "Se nombran las tecnologías utilizadas, por ejemplo Rust, nginx y PostgreSQL, y el compilador produce los archivos esperados. Una errata se señala en la línea correcta, con una corrección propuesta."
+      ],
+      "problem": "Evitar escribir y mantener a mano archivos de Docker, Compose y Kubernetes que dicen lo mismo.",
+      "goals": ["Describir un servicio nombrándolo.", "Señalar los errores antes del despliegue."],
+      "architecture": ["Un compilador del formato .drc escrito en Rust.", "Generadores para Docker, Compose y Kubernetes.", "Un entorno de pruebas donde el compilador funciona en WebAssembly."],
+      "features": ["Puertos, volúmenes y dependencias deducidos", "Rust, Go, Node.js, Python, Java y PHP", "Veinte recetas comentadas", "Guía y entorno de pruebas en línea"]
+    }
+  }
+}

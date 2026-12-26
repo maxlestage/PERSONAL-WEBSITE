@@ -1,8 +1,8 @@
 //! Le contenu de l'accueil, sous la présentation principale.
 
 use paquets::prelude::*;
-use portfolio_content::{Project, Step};
-use portfolio_core::{Route, Section};
+use portfolio_content::Step;
+use portfolio_core::Section;
 use portfolio_i18n::Locale;
 
 use super::cv::cv_details;
@@ -23,9 +23,6 @@ const TECHNOLOGIES: [&str; 6] = [
     "Linux",
     "Compilers",
 ];
-
-/// Le nombre de projets en cartes. Les autres suivent dans un tableau.
-const SELECTED: usize = 4;
 
 /// Le nombre de postes et d'articles repris sur l'accueil.
 const RECENT: usize = 3;
@@ -181,35 +178,17 @@ fn step_line(ctx: &Ctx<'_>, step: &Step) -> String {
     format!("{role} · {} · {period}", step.organization)
 }
 
-/// Les premiers projets du catalogue, déjà classé par mise en avant.
+/// Les projets mis en avant, en cartes.
 fn selected_projects(ctx: &Ctx<'_>) -> Element {
-    let selection = ctx.content.projects.iter().take(SELECTED);
+    let selection = ctx.content.projects.iter().filter(|p| p.featured);
     let link = more(ctx, Section::Projects, ctx.t().all_projects);
     with_more(project_grid(ctx, selection, "h3"), link)
 }
 
-/// Tous les autres projets, chacun avec sa description et son lien.
+/// Tous les autres projets, en cartes eux aussi.
 fn other_projects(ctx: &Ctx<'_>) -> Element {
-    let rows: Vec<Element> = ctx
-        .content
-        .projects
-        .iter()
-        .skip(SELECTED)
-        .filter_map(|project| project_row(ctx, project))
-        .collect();
-    el("dl").class("facts").children(rows)
-}
-
-fn project_row(ctx: &Ctx<'_>, project: &Project) -> Option<Element> {
-    let (shown, text) = project.translations.best(ctx.locale)?;
-    let link = a()
-        .href(ctx.link(&Route::Project(project.slug.clone())))
-        .text(project.name.clone());
-    let description = el("dd")
-        .attr("lang", shown.code())
-        .text(text.description.clone());
-    let term = el("dt").child(link);
-    Some(div().child(term).child(description))
+    let others = ctx.content.projects.iter().filter(|p| !p.featured);
+    project_grid(ctx, others, "h3")
 }
 
 /// Les derniers postes, sans leur détail.

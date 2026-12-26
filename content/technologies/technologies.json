@@ -22,7 +22,7 @@
   {
     "id": "databases",
     "title": { "fr": "Bases de données", "en": "Databases", "es": "Bases de datos" },
-    "items": ["SQLite", "PostgreSQL", "MySQL", "Redis", "MongoDB"]
+    "items": ["Nuage DB", "SQLite", "PostgreSQL", "MySQL", "Redis", "MongoDB"]
   },
   {
     "id": "systems",

@@ -1,0 +1,50 @@
+{
+  "slug": "seriously",
+  "name": "Seriously",
+  "tagline": "Dating and friendship app",
+  "category": "application",
+  "status": "development",
+  "technologies": ["Rust", "SwiftUI", "Kotlin"],
+  "order": 16,
+  "featured": false,
+  "logo": "seriously.svg",
+  "related": ["paquets", "nuage"],
+  "translations": {
+    "fr": {
+      "description": "Application française de rencontres et d'amitié, avec des profils vérifiés.",
+      "tags": ["Rencontres", "Amitié", "Mobile"],
+      "story": [
+        "Seriously sépare clairement deux intentions, la rencontre et l'amitié, pour que chacun sache ce que l'autre cherche. Les affinités guident les propositions.",
+        "Les applications iOS et Android sont natives, et le serveur est écrit en Rust avec Paquets. L'interface existe en français, en anglais et en espagnol."
+      ],
+      "problem": "Rencontrer des personnes réelles, avec une intention claire dès le départ.",
+      "goals": ["Séparer les modes rencontre et amitié.", "Vérifier les profils."],
+      "architecture": ["Un serveur en Rust, bâti sur Paquets et Nuage DB.", "Une application iOS en SwiftUI et une application Android en Kotlin.", "Une messagerie en temps réel par WebSocket."],
+      "features": ["Profils vérifiés", "Affinités", "Messagerie en temps réel", "Trois langues"]
+    },
+    "en": {
+      "description": "French dating and friendship application, with verified profiles.",
+      "tags": ["Dating", "Friendship", "Mobile"],
+      "story": [
+        "Seriously clearly separates two intentions, dating and friendship, so that everyone knows what the other is looking for. Affinities guide the suggestions.",
+        "The iOS and Android applications are native, and the server is written in Rust with Paquets. The interface exists in French, English and Spanish."
+      ],
+      "problem": "Meeting real people, with a clear intention from the start.",
+      "goals": ["Separate the dating and friendship modes.", "Verify profiles."],
+      "architecture": ["A Rust server, built on Paquets and Nuage DB.", "An iOS application in SwiftUI and an Android application in Kotlin.", "Real-time messaging over WebSocket."],
+      "features": ["Verified profiles", "Affinities", "Real-time messaging", "Three languages"]
+    },
+    "es": {
+      "description": "Aplicación francesa de citas y amistad, con perfiles verificados.",
+      "tags": ["Citas", "Amistad", "Móvil"],
+      "story": [
+        "Seriously separa claramente dos intenciones, las citas y la amistad, para que cada persona sepa lo que busca la otra. Las afinidades guían las propuestas.",
+        "Las aplicaciones iOS y Android son nativas, y el servidor está escrito en Rust con Paquets. La interfaz existe en francés, inglés y español."
+      ],
+      "problem": "Conocer a personas reales, con una intención clara desde el principio.",
+      "goals": ["Separar los modos citas y amistad.", "Verificar los perfiles."],
+      "architecture": ["Un servidor en Rust, construido sobre Paquets y Nuage DB.", "Una aplicación iOS en SwiftUI y una aplicación Android en Kotlin.", "Una mensajería en tiempo real por WebSocket."],
+      "features": ["Perfiles verificados", "Afinidades", "Mensajería en tiempo real", "Tres idiomas"]
+    }
+  }
+}

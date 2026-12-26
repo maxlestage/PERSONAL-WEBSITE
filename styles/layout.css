@@ -420,6 +420,15 @@
   font-size: 0.9rem;
 }
 
+.footer-projects {
+  columns: 2;
+  column-gap: 20px;
+}
+
+.footer-projects li {
+  break-inside: avoid;
+}
+
 .footer-title {
   margin-bottom: 10px;
   color: var(--footer-accent);

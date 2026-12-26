@@ -1,5 +1,5 @@
 //! Ce qui aide à se repérer : l'accueil complet, le pied de page, la page suivante, et
-//! ce que le site choisit de taire.
+//! tous les projets.
 
 mod common;
 
@@ -8,24 +8,6 @@ use portfolio_build::project_root;
 use portfolio_content::Content;
 use portfolio_core::{Route, Section, SiteConfig};
 use portfolio_i18n::Locale;
-
-/// Les projets dont le site ne parle pas.
-const HIDDEN: [&str; 14] = [
-    "runix",
-    "brocoli",
-    "keyforge",
-    "nuage",
-    "facile",
-    "wisq",
-    "orchestra",
-    "arteon",
-    "luma",
-    "seriously",
-    "ferroswift",
-    "solidify",
-    "adzero",
-    "mxtorrent",
-];
 
 fn links(tags: &[Tag]) -> Vec<&str> {
     tags.iter()
@@ -80,24 +62,21 @@ async fn nobody_gets_lost() {
             .map(|tag| tag.attribute("id").unwrap())
             .collect();
         assert_eq!(parts.len(), 11);
+        // L'accueil présente chaque projet, en carte ou en ligne.
+        let html = read(&Route::Section(Section::Home).path(locale));
+        let main = html.split_once("<footer").unwrap().0;
+        for project in &content.projects {
+            let text = project.translations.exact(locale).unwrap();
+            let name = format!(">{}</a>", project.name);
+            assert!(main.contains(&name), "{}", project.name);
+            // Les apostrophes sont écrites en entités.
+            let first = text.description.split('\'').next().unwrap();
+            assert!(main.contains(first), "{}", project.name);
+        }
         for id in parts {
             let anchor = format!("#{id}");
             assert!(links(&home).contains(&anchor.as_str()), "{anchor}");
         }
-    }
-}
-
-/// Le nom d'un projet à taire, écrit en entier dans un contenu publié.
-#[test]
-fn some_projects_are_never_mentioned() {
-    let content = Content::load(&project_root().join("content")).unwrap();
-    let mut texts = format!("{:?} {:?}", content.projects, content.technologies);
-    for article in &content.articles {
-        texts.push_str(&format!("{article:?}"));
-    }
-    let texts = texts.to_lowercase();
-    for word in texts.split(|c: char| !c.is_alphanumeric()) {
-        assert!(!HIDDEN.contains(&word), "{word}");
     }
 }
 

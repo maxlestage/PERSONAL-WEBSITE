@@ -218,7 +218,9 @@ async fn navigation(browser: &Browser, url: &str) {
 }
 
 async fn islands(browser: &Browser, url: &str) {
-    const ALL: &str = "ryvex paquets ferro hostrix vyron rythme";
+    const ALL: &str = "ryvex paquets ferro hostrix vyron rythme runix brocolis keyforge nuage \
+                       facile wisq orchestra arteon luma seriously ferroswift solidify adzero \
+                       mxtorrent";
     browser.visit(&format!("{url}/fr/projets/")).await;
     // Le compteur n'est réécrit qu'une fois l'index JSON chargé : le tri le révèle.
     for _ in 0..50 {
@@ -226,12 +228,17 @@ async fn islands(browser: &Browser, url: &str) {
         let first = browser
             .run("return document.querySelector('#project-list > *').id;")
             .await;
-        if first == "project-ferro" {
+        if first == "project-adzero" {
             break;
         }
         sleep(STEP);
     }
-    shown(browser, "ferro hostrix paquets rythme ryvex vyron").await;
+    shown(
+        browser,
+        "adzero arteon brocolis facile ferro ferroswift hostrix keyforge luma mxtorrent nuage \
+         orchestra paquets runix rythme ryvex seriously solidify vyron wisq",
+    )
+    .await;
     filter(browser, "sort", "featured").await;
     shown(browser, ALL).await;
     filter(browser, "query", "ry").await;
@@ -240,15 +247,17 @@ async fn islands(browser: &Browser, url: &str) {
     shown(browser, "rythme").await;
     filter(browser, "query", "").await;
     filter(browser, "category", "").await;
+    filter(browser, "category", "framework").await;
     filter(browser, "status", "active").await;
-    shown(browser, "paquets").await;
+    shown(browser, "paquets facile").await;
+    filter(browser, "category", "").await;
     filter(browser, "status", "archived").await;
     browser
         .wait("!document.getElementById('catalog-empty').hidden")
         .await;
     filter(browser, "status", "").await;
     filter(browser, "technology", "WebAssembly").await;
-    shown(browser, "paquets").await;
+    shown(browser, "paquets nuage facile arteon solidify mxtorrent").await;
 
     browser.visit(&format!("{url}/fr/ecosysteme/")).await;
     browser

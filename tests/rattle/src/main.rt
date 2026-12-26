@@ -331,10 +331,17 @@ fn rule(respected: bool, message: &[u8]) -> u8 {
     1
 }
 
-/// Les projets dont le site ne parle pas.
-fn silence(text: &[u8], end: usize) -> u8 {
-    let hidden = b"runix brocoli brocolis keyforge nuage nuages facile wisq orchestra arteon luma seriously seriouly ferroswift solidify adzero mxtorrent";
-    rule(!has_word(text, end, hidden), b"un projet a taire est cite\n")
+/// Si les vingt projets sont nommés entre `from` et `end`, chacun dans son lien.
+fn has_projects(page: &[u8], from: usize, end: usize) -> bool {
+    let first = b"RYVEX PAQUETS FERRO HOSTRIX VYRON RYTHME RUNIX Brocolis KeyForge Nuage";
+    let last = b"Facile wisq ORCHESTRA ARTEON LUMA Seriously FerroSwift Solidify ADZERO mxTorrent";
+    has_labels(page, from, end, first) && has_labels(page, from, end, last)
+}
+
+/// Le contenu présente tous les projets, sans compter le pied de page.
+fn projects(page: &[u8], from: usize, end: usize) -> u8 {
+    let stop = find(page, from, end, b"<footer");
+    rule(has_projects(page, from, stop), b"un projet n'est pas presente\n")
 }
 
 fn structure(page: &[u8], from: usize, end: usize) -> u8 {
@@ -352,17 +359,17 @@ fn links(input: &[u8], files: usize, end: usize) -> u8 {
         + rule(are_links_good(input, files, end, b" src=\""), b"une ressource manque\n")
 }
 
-/// Le nom, le plan complet, les six projets et les trois langues dans le pied de page.
+/// Le nom, le plan complet, les vingt projets et les trois langues dans le pied de page.
 fn foot(page: &[u8], from: usize, end: usize) -> u8 {
     let start = find(page, from, end, b"<footer");
     let stop = find(page, start, end, b"</footer");
     rule(opened(page, from, end, b"footer") == 1, b"il faut un seul pied de page\n")
         + rule(has(page, start, stop, b"Maxime Nathan Lestage"), b"le pied de page n'a pas le nom\n")
         + rule(
-            has_labels(page, start, stop, b"RYVEX PAQUETS FERRO HOSTRIX VYRON RYTHME FR EN ES"),
+            has_projects(page, start, stop) && has_labels(page, start, stop, b"FR EN ES"),
             b"le pied de page n'a pas tous les projets et les langues\n",
         )
-        + rule(count(page, start, stop, b"<a ") >= 25, b"le pied de page n'a pas tous ses liens\n")
+        + rule(count(page, start, stop, b"<a ") >= 40, b"le pied de page n'a pas tous ses liens\n")
 }
 
 fn home(page: &[u8], from: usize, end: usize) -> u8 {
@@ -395,7 +402,7 @@ fn styles(css: &[u8], from: usize, end: usize) -> u8 {
         + rule(!has(css, from, end, b"counter(step"), b"les projets sont encore numerotes\n")
 }
 
-/// Les genres : A accueil, P projet, C parcours, S autre page, M message, R racine,
+/// Les genres : A accueil, L liste des projets, P projet, C parcours, S autre page, M message, R racine,
 /// D données et Z feuille de style.
 fn judge(input: &[u8], files: usize, end: usize, text: &mut [u8]) -> u8 {
     let kind = at(input, 0);
@@ -404,19 +411,21 @@ fn judge(input: &[u8], files: usize, end: usize, text: &mut [u8]) -> u8 {
         return styles(input, from, end);
     }
     let size = visible(input, from, end, text);
-    let mut failures = silence(text, size);
     if kind == 68 {
-        return failures;
+        return rule(size > 2, b"un fichier de donnees est vide\n");
     }
-    failures += structure(input, from, end) + links(input, files, end);
+    let mut failures = structure(input, from, end) + links(input, files, end);
     if kind == 82 {
         return failures;
     }
     failures += foot(input, from, end);
     if kind == 65 {
-        failures += home(input, from, end);
+        failures += home(input, from, end) + projects(input, from, end);
     } else if kind != 77 {
         failures += guide(input, from, end);
+    }
+    if kind == 76 {
+        failures += projects(input, from, end);
     }
     if kind == 80 || kind == 67 {
         failures += no_steps(text, size);

@@ -1,0 +1,52 @@
+{
+  "slug": "brocolis",
+  "name": "Brocolis",
+  "tagline": "Selective encryption proxy",
+  "category": "security",
+  "status": "active",
+  "technologies": ["Rust", "Tokio", "Cryptography"],
+  "order": 8,
+  "featured": false,
+  "logo": "brocolis.svg",
+  "repository": "https://github.com/maxlestage/brocolis",
+  "website": "https://brocolis-xuvg.onrender.com/",
+  "related": ["mxtorrent", "keyforge"],
+  "translations": {
+    "fr": {
+      "description": "Proxy MITM en Rust qui chiffre seulement ce que vous choisissez dans le trafic HTTP et HTTPS.",
+      "tags": ["Proxy", "Chiffrement", "Post-quantique"],
+      "story": [
+        "Écrire sur un réseau social ou un forum, c'est confier son texte à un service. Brocolis se place entre le client et le serveur, et chiffre au passage les seules données désignées.",
+        "Le destinataire qui possède la clé lit le message ; le service, lui, ne voit que du texte chiffré. Le même protocole protège aussi mxTorrent et KeyForge."
+      ],
+      "problem": "Garder un échange confidentiel sur un service qui n'a pas été conçu pour cela, sans en changer.",
+      "goals": ["Chiffrer une partie choisie du trafic, de façon transparente.", "Partager les clés entre contacts en sécurité."],
+      "architecture": ["Un proxy bâti sur hyper et Tokio.", "Une terminaison TLS locale, avec un certificat signé à la volée.", "Un protocole de messages hybride, X25519 et ML-KEM-768."],
+      "features": ["Chiffrement AES-256 du texte ciblé", "Une clé neuve par message entre contacts appairés", "Commande en ligne et application de bureau", "macOS, Linux et Windows"]
+    },
+    "en": {
+      "description": "MITM proxy in Rust that encrypts only what you choose in HTTP and HTTPS traffic.",
+      "tags": ["Proxy", "Encryption", "Post-quantum"],
+      "story": [
+        "Writing on a social network or a forum means handing your text to a service. Brocolis sits between the client and the server, and encrypts only the data you point out on the way.",
+        "A recipient who holds the key reads the message; the service only sees encrypted text. The same protocol also protects mxTorrent and KeyForge."
+      ],
+      "problem": "Keeping an exchange private on a service that was not designed for it, without leaving that service.",
+      "goals": ["Encrypt a chosen part of the traffic, transparently.", "Share keys between contacts safely."],
+      "architecture": ["A proxy built on hyper and Tokio.", "Local TLS termination, with a certificate signed on the fly.", "A hybrid message protocol, X25519 and ML-KEM-768."],
+      "features": ["AES-256 encryption of the selected text", "A new key per message between paired contacts", "Command line and desktop application", "macOS, Linux and Windows"]
+    },
+    "es": {
+      "description": "Proxy MITM en Rust que cifra solo lo que usted elige en el tráfico HTTP y HTTPS.",
+      "tags": ["Proxy", "Cifrado", "Poscuántico"],
+      "story": [
+        "Escribir en una red social o en un foro es confiar el texto a un servicio. Brocolis se sitúa entre el cliente y el servidor, y cifra a su paso solo los datos señalados.",
+        "El destinatario que tiene la clave lee el mensaje; el servicio solo ve texto cifrado. El mismo protocolo protege también mxTorrent y KeyForge."
+      ],
+      "problem": "Mantener la confidencialidad de un intercambio en un servicio que no fue diseñado para ello, sin abandonarlo.",
+      "goals": ["Cifrar una parte elegida del tráfico, de forma transparente.", "Compartir las claves entre contactos con seguridad."],
+      "architecture": ["Un proxy construido sobre hyper y Tokio.", "Una terminación TLS local, con un certificado firmado al vuelo.", "Un protocolo de mensajes híbrido, X25519 y ML-KEM-768."],
+      "features": ["Cifrado AES-256 del texto elegido", "Una clave nueva por mensaje entre contactos emparejados", "Línea de comandos y aplicación de escritorio", "macOS, Linux y Windows"]
+    }
+  }
+}

@@ -59,7 +59,8 @@ pub fn site_footer(ctx: &Ctx<'_>) -> Element {
         }
         li().child(link)
     });
-    let projects = column(ctx.section_name(Section::Projects)).child(ul().children(projects));
+    let projects = column(ctx.section_name(Section::Projects))
+        .child(ul().class("footer-projects").children(projects));
     let links = div()
         .child(p().class("footer-title").text(contact))
         .child(social_links(ctx))

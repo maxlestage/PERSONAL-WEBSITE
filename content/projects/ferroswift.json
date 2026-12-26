@@ -1,0 +1,52 @@
+{
+  "slug": "ferroswift",
+  "name": "FerroSwift",
+  "tagline": "Rust to Swift and SwiftUI",
+  "category": "compiler",
+  "status": "active",
+  "technologies": ["Rust", "Swift", "SwiftUI"],
+  "order": 17,
+  "featured": false,
+  "logo": "ferroswift.svg",
+  "repository": "https://github.com/maxlestage/FerroSwift",
+  "website": "https://maxlestage.github.io/FerroSwift/",
+  "related": ["solidify", "paquets"],
+  "translations": {
+    "fr": {
+      "description": "Transpileur qui traduit du Rust en Swift idiomatique, vues SwiftUI comprises.",
+      "tags": ["Transpileur", "Swift", "SwiftUI"],
+      "story": [
+        "FerroSwift permet d'écrire la logique et les vues d'une application Apple en Rust, puis d'ouvrir le résultat dans Xcode. Le code reste vérifié par rustc et testé avec cargo test.",
+        "Le Swift produit ressemble à celui que l'on écrirait à la main. Ce qui ne peut pas être traduit est signalé avec le fichier, la ligne et la colonne."
+      ],
+      "problem": "Créer une application Apple sans quitter Rust ni ses outils.",
+      "goals": ["Produire un Swift lisible, sans moteur d'exécution ajouté.", "Garder le même comportement des deux côtés."],
+      "architecture": ["Un crate Rust qui décrit les vues SwiftUI.", "Un transpileur, un fichier Swift par fichier Rust.", "Des tests qui comparent les sorties de rustc et de swiftc."],
+      "features": ["État, liaisons et vues SwiftUI", "Traduction à chaque enregistrement", "Diagnostics situés", "Bac à sable dans le navigateur"]
+    },
+    "en": {
+      "description": "Transpiler that turns Rust into idiomatic Swift, SwiftUI views included.",
+      "tags": ["Transpiler", "Swift", "SwiftUI"],
+      "story": [
+        "FerroSwift lets you write the logic and views of an Apple application in Rust, then open the result in Xcode. The code is still checked by rustc and tested with cargo test.",
+        "The Swift it produces looks like what you would write by hand. Anything that cannot be translated is reported with its file, line and column."
+      ],
+      "problem": "Creating an Apple application without leaving Rust or its tools.",
+      "goals": ["Produce readable Swift, with no added runtime.", "Keep the same behavior on both sides."],
+      "architecture": ["A Rust crate describing SwiftUI views.", "A transpiler, one Swift file per Rust file.", "Tests comparing the output of rustc and swiftc."],
+      "features": ["SwiftUI state, bindings and views", "Translation on every save", "Located diagnostics", "Playground in the browser"]
+    },
+    "es": {
+      "description": "Transpilador que traduce Rust a Swift idiomático, vistas SwiftUI incluidas.",
+      "tags": ["Transpilador", "Swift", "SwiftUI"],
+      "story": [
+        "FerroSwift permite escribir la lógica y las vistas de una aplicación Apple en Rust y abrir después el resultado en Xcode. El código sigue verificado por rustc y probado con cargo test.",
+        "El Swift producido se parece al que se escribiría a mano. Lo que no se puede traducir se señala con el archivo, la línea y la columna."
+      ],
+      "problem": "Crear una aplicación Apple sin salir de Rust ni de sus herramientas.",
+      "goals": ["Producir un Swift legible, sin motor de ejecución añadido.", "Mantener el mismo comportamiento en ambos lados."],
+      "architecture": ["Un crate Rust que describe las vistas SwiftUI.", "Un transpilador, un archivo Swift por archivo Rust.", "Pruebas que comparan las salidas de rustc y swiftc."],
+      "features": ["Estado, enlaces y vistas SwiftUI", "Traducción en cada guardado", "Diagnósticos localizados", "Entorno de pruebas en el navegador"]
+    }
+  }
+}

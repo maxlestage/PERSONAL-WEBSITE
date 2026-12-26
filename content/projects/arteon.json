@@ -1,0 +1,52 @@
+{
+  "slug": "arteon",
+  "name": "ARTEON",
+  "tagline": "Virtual 3D museum",
+  "category": "application",
+  "status": "active",
+  "technologies": ["Rust", "WebAssembly", "WebGL"],
+  "order": 14,
+  "featured": false,
+  "logo": "arteon.svg",
+  "repository": "https://github.com/maxlestage/ARTEON",
+  "website": "https://arteon-a0yh.onrender.com/",
+  "related": ["paquets"],
+  "translations": {
+    "fr": {
+      "description": "Musée virtuel en 3D, écrit en Rust et visité dans le navigateur.",
+      "tags": ["3D", "Culture", "WebGL"],
+      "story": [
+        "ARTEON est un musée qui n'existe pas. Chaque exposition occupe un bâtiment dessiné sur plan, souvent inspiré d'un vrai musée, avec ses toiles aux murs et ses sculptures scannées sur leurs socles.",
+        "On s'y promène librement ou en suivant la visite guidée. Les œuvres exposées sont dans le domaine public ; celles qui sont encore protégées sont seulement racontées."
+      ],
+      "problem": "Faire visiter une exposition à distance, avec de l'espace et des proportions, sans rien installer.",
+      "goals": ["Rendre une visite possible sur ordinateur comme sur téléphone.", "Ajouter une exposition sans écrire de code."],
+      "architecture": ["Un serveur et des pages rendus par Paquets.", "Des scènes 3D compilées en WebAssembly et rendues en WebGL 2.", "Un fichier et un dossier d'images par exposition."],
+      "features": ["Visite guidée ou libre", "Plan et liste des œuvres", "Notice et biographie devant chaque œuvre", "Éditeur pour déplacer les œuvres"]
+    },
+    "en": {
+      "description": "Virtual 3D museum, written in Rust and visited in the browser.",
+      "tags": ["3D", "Culture", "WebGL"],
+      "story": [
+        "ARTEON is a museum that does not exist. Each exhibition occupies a building drawn from a plan, often inspired by a real museum, with its paintings on the walls and its scanned sculptures on their plinths.",
+        "You walk around freely or follow the guided tour. The works on display are in the public domain; those still protected are only described."
+      ],
+      "problem": "Letting people visit an exhibition remotely, with space and proportions, without installing anything.",
+      "goals": ["Make a visit possible on a computer and on a phone.", "Add an exhibition without writing code."],
+      "architecture": ["A server and pages rendered by Paquets.", "3D scenes compiled to WebAssembly and rendered with WebGL 2.", "One file and one image folder per exhibition."],
+      "features": ["Guided or free visit", "Floor plan and list of works", "Notes and biography in front of each work", "Editor to move the works"]
+    },
+    "es": {
+      "description": "Museo virtual en 3D, escrito en Rust y visitado en el navegador.",
+      "tags": ["3D", "Cultura", "WebGL"],
+      "story": [
+        "ARTEON es un museo que no existe. Cada exposición ocupa un edificio dibujado sobre plano, a menudo inspirado en un museo real, con sus cuadros en las paredes y sus esculturas escaneadas en los pedestales.",
+        "Se recorre libremente o siguiendo la visita guiada. Las obras expuestas son de dominio público; las que siguen protegidas solo se cuentan."
+      ],
+      "problem": "Permitir visitar una exposición a distancia, con espacio y proporciones, sin instalar nada.",
+      "goals": ["Hacer posible la visita en ordenador y en teléfono.", "Añadir una exposición sin escribir código."],
+      "architecture": ["Un servidor y páginas generadas por Paquets.", "Escenas 3D compiladas a WebAssembly y representadas con WebGL 2.", "Un archivo y una carpeta de imágenes por exposición."],
+      "features": ["Visita guiada o libre", "Plano y lista de obras", "Ficha y biografía ante cada obra", "Editor para mover las obras"]
+    }
+  }
+}

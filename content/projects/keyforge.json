@@ -1,0 +1,52 @@
+{
+  "slug": "keyforge",
+  "name": "KeyForge",
+  "tagline": "Password vault for iOS",
+  "category": "security",
+  "status": "development",
+  "technologies": ["Rust", "Swift", "SwiftUI"],
+  "order": 9,
+  "featured": false,
+  "logo": "keyforge.svg",
+  "repository": "https://github.com/maxlestage/KEYFORGE",
+  "website": "https://maxlestage.github.io/KEYFORGE/",
+  "related": ["brocolis", "paquets"],
+  "translations": {
+    "fr": {
+      "description": "Coffre de mots de passe pour iPhone et iPad, sans compte ni serveur, avec un cœur en Rust.",
+      "tags": ["Sécurité", "iOS", "Vie privée"],
+      "story": [
+        "KeyForge crée et range mots de passe, passkeys, codes de validation, cartes et documents, derrière Face ID. L'application ne contient aucun client réseau : par défaut, le coffre reste sur l'appareil.",
+        "L'interface est en SwiftUI et toute la partie sensible est en Rust. Aucun audit de sécurité externe n'a encore eu lieu, et le dépôt décrit ce que l'application protège et ce qu'elle ne protège pas."
+      ],
+      "problem": "Protéger ses secrets sans devoir créer un compte ni les confier au serveur d'un autre.",
+      "goals": ["Rester utilisable hors ligne, sans compte et sans publicité.", "Documenter le modèle de menaces, limites comprises."],
+      "architecture": ["Une application SwiftUI et son extension de remplissage automatique.", "Un cœur Rust relié à Swift par UniFFI.", "Une base où chaque enregistrement est scellé à part, en XChaCha20-Poly1305."],
+      "features": ["Générateur de mots de passe et de phrases", "Remplissage automatique", "Sauvegardes chiffrées et vérifiables", "Partage chiffré pour un seul destinataire"]
+    },
+    "en": {
+      "description": "Password vault for iPhone and iPad, with no account and no server, and a core in Rust.",
+      "tags": ["Security", "iOS", "Privacy"],
+      "story": [
+        "KeyForge creates and stores passwords, passkeys, verification codes, cards and documents behind Face ID. The application contains no network client: by default, the vault stays on the device.",
+        "The interface is in SwiftUI and the whole sensitive part is in Rust. No external security audit has taken place yet, and the repository describes what the application protects and what it does not."
+      ],
+      "problem": "Protecting your secrets without creating an account or handing them to someone else's server.",
+      "goals": ["Stay usable offline, without an account or advertising.", "Document the threat model, limits included."],
+      "architecture": ["A SwiftUI application and its AutoFill extension.", "A Rust core connected to Swift through UniFFI.", "A database where each record is sealed separately, with XChaCha20-Poly1305."],
+      "features": ["Password and passphrase generator", "AutoFill", "Encrypted, verifiable backups", "Encrypted sharing for a single recipient"]
+    },
+    "es": {
+      "description": "Bóveda de contraseñas para iPhone y iPad, sin cuenta ni servidor, con un núcleo en Rust.",
+      "tags": ["Seguridad", "iOS", "Privacidad"],
+      "story": [
+        "KeyForge crea y guarda contraseñas, passkeys, códigos de verificación, tarjetas y documentos, detrás de Face ID. La aplicación no contiene ningún cliente de red: por defecto, la bóveda permanece en el dispositivo.",
+        "La interfaz está en SwiftUI y toda la parte sensible está en Rust. Todavía no se ha realizado ninguna auditoría de seguridad externa, y el repositorio describe lo que la aplicación protege y lo que no."
+      ],
+      "problem": "Proteger los secretos sin crear una cuenta ni confiarlos al servidor de otro.",
+      "goals": ["Seguir siendo utilizable sin conexión, sin cuenta y sin publicidad.", "Documentar el modelo de amenazas, límites incluidos."],
+      "architecture": ["Una aplicación SwiftUI y su extensión de autorrelleno.", "Un núcleo Rust conectado a Swift mediante UniFFI.", "Una base donde cada registro se sella por separado, con XChaCha20-Poly1305."],
+      "features": ["Generador de contraseñas y frases", "Autorrelleno", "Copias de seguridad cifradas y verificables", "Uso compartido cifrado para un solo destinatario"]
+    }
+  }
+}

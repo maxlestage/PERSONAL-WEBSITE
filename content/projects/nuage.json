@@ -1,0 +1,51 @@
+{
+  "slug": "nuage",
+  "name": "Nuage",
+  "tagline": "Embedded and server database",
+  "category": "database",
+  "status": "active",
+  "technologies": ["Rust", "WebAssembly", "SQL"],
+  "order": 10,
+  "featured": false,
+  "logo": "nuage.svg",
+  "repository": "https://github.com/maxlestage/Nuage",
+  "related": ["paquets", "facile", "seriously"],
+  "translations": {
+    "fr": {
+      "description": "Base de données en Rust, intégrée à une application ou utilisée en serveur, avec le même code.",
+      "tags": ["Base de données", "Stockage", "Serveur"],
+      "story": [
+        "Nuage DB est la base de données de Memoire, l'ORM de l'écosystème Paquets. Les mêmes modèles et les mêmes requêtes fonctionnent en mode intégré pendant le développement, puis sur un serveur en production.",
+        "Le moteur écrit lui-même ses pages, son journal et ses sauvegardes. Un répertoire vide se restaure au démarrage, ce qui convient aux hébergeurs dont le disque est éphémère."
+      ],
+      "problem": "Garder une seule base, du poste de développement à la production, sans changer de moteur ni de code.",
+      "goals": ["Offrir le même comportement en mode intégré et en serveur.", "Chiffrer les données au repos et savoir les restaurer."],
+      "architecture": ["Un fichier de pages en arbre B, avec copie sur écriture.", "Un journal synchronisé sur disque avant chaque confirmation.", "Un serveur HTTP avec sa console d'administration."],
+      "features": ["Branches instantanées d'une base", "Transactions sur instantané", "Sauvegardes vers un dossier ou un stockage compatible S3", "Stockage clé-valeur et fichiers"]
+    },
+    "en": {
+      "description": "Database in Rust, embedded in an application or run as a server, with the same code.",
+      "tags": ["Database", "Storage", "Server"],
+      "story": [
+        "Nuage DB is the database of Memoire, the ORM of the Paquets ecosystem. The same models and the same queries run embedded during development, then on a server in production.",
+        "The engine writes its own pages, log and backups. An empty directory is restored at startup, which suits hosts whose disk is ephemeral."
+      ],
+      "problem": "Keeping a single database, from the development machine to production, without changing engine or code.",
+      "goals": ["Offer the same behavior embedded and as a server.", "Encrypt data at rest and be able to restore it."],
+      "architecture": ["A B-tree page file, with copy-on-write.", "A log synchronized to disk before each confirmation.", "An HTTP server with its administration console."],
+      "features": ["Instant branches of a database", "Snapshot transactions", "Backups to a folder or S3-compatible storage", "Key-value storage and files"]
+    },
+    "es": {
+      "description": "Base de datos en Rust, integrada en una aplicación o usada como servidor, con el mismo código.",
+      "tags": ["Base de datos", "Almacenamiento", "Servidor"],
+      "story": [
+        "Nuage DB es la base de datos de Memoire, el ORM del ecosistema Paquets. Los mismos modelos y las mismas consultas funcionan en modo integrado durante el desarrollo y después en un servidor en producción.",
+        "El motor escribe él mismo sus páginas, su registro y sus copias de seguridad. Un directorio vacío se restaura al arrancar, lo que conviene a los proveedores con disco efímero."
+      ],
+      "problem": "Mantener una sola base, del equipo de desarrollo a producción, sin cambiar de motor ni de código.",
+      "goals": ["Ofrecer el mismo comportamiento en modo integrado y en servidor.", "Cifrar los datos en reposo y saber restaurarlos."],
+      "architecture": ["Un archivo de páginas en árbol B, con copia en escritura.", "Un registro sincronizado en disco antes de cada confirmación.", "Un servidor HTTP con su consola de administración."],
+      "features": ["Ramas instantáneas de una base", "Transacciones sobre instantánea", "Copias en una carpeta o en un almacenamiento compatible con S3", "Almacenamiento clave-valor y archivos"]
+    }
+  }
+}

@@ -14,7 +14,28 @@ fn the_selection_follows_the_specification() {
     let names: Vec<&str> = content.projects.iter().map(|p| p.name.as_str()).collect();
     assert_eq!(
         names,
-        ["RYVEX", "PAQUETS", "FERRO", "HOSTRIX", "VYRON", "RYTHME"]
+        [
+            "RYVEX",
+            "PAQUETS",
+            "FERRO",
+            "HOSTRIX",
+            "VYRON",
+            "RYTHME",
+            "RUNIX",
+            "Brocolis",
+            "KeyForge",
+            "Nuage",
+            "Facile",
+            "wisq",
+            "ORCHESTRA",
+            "ARTEON",
+            "LUMA",
+            "Seriously",
+            "FerroSwift",
+            "Solidify",
+            "ADZERO",
+            "mxTorrent"
+        ]
     );
     let taglines: Vec<&str> = content
         .projects

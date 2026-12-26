@@ -117,7 +117,7 @@ Ces points se vérifient à la main avant d'affirmer la conformité WCAG 2.2 AA.
 
 `tests/rattle/` contrôle l'export avec un programme écrit en
 [Rattle](https://github.com/anthropics/rattle) : liens, ancres, balises, pied de page,
-parties de l'accueil, animations et projets que le site tait. Il s'éprouve d'abord sur des
+parties de l'accueil, animations et présence de chaque projet. Il s'éprouve d'abord sur des
 pages abîmées exprès.
 
     git clone --depth 1 https://github.com/anthropics/rattle ../rattle

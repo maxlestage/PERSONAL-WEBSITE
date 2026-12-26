@@ -20,7 +20,7 @@ pub use locale::Locale;
 pub struct Texts {
     pub sections: [&'static str; 9],
     pub section_leads: [&'static str; 9],
-    pub categories: [&'static str; 6],
+    pub categories: [&'static str; 9],
     pub statuses: [&'static str; 5],
     pub skip: &'static str,
     pub nav_label: &'static str,

@@ -20,16 +20,22 @@ pub enum ProjectCategory {
     Platform,
     DeveloperTools,
     Language,
+    Database,
+    Security,
+    Application,
 }
 
 impl ProjectCategory {
-    pub const ALL: [ProjectCategory; 6] = [
+    pub const ALL: [ProjectCategory; 9] = [
         ProjectCategory::Compiler,
         ProjectCategory::Framework,
         ProjectCategory::PackageManager,
         ProjectCategory::Platform,
         ProjectCategory::DeveloperTools,
         ProjectCategory::Language,
+        ProjectCategory::Database,
+        ProjectCategory::Security,
+        ProjectCategory::Application,
     ];
 
     /// L'identifiant utilisé dans les données et les filtres.
@@ -41,6 +47,9 @@ impl ProjectCategory {
             ProjectCategory::Platform => "platform",
             ProjectCategory::DeveloperTools => "developer-tools",
             ProjectCategory::Language => "language",
+            ProjectCategory::Database => "database",
+            ProjectCategory::Security => "security",
+            ProjectCategory::Application => "application",
         }
     }
 }

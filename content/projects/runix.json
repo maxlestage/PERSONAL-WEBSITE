@@ -1,0 +1,52 @@
+{
+  "slug": "runix",
+  "name": "RUNIX",
+  "tagline": "CI/CD platform",
+  "category": "platform",
+  "status": "development",
+  "technologies": ["Rust", "CI/CD", "Docker"],
+  "order": 7,
+  "featured": false,
+  "logo": "runix.svg",
+  "repository": "https://github.com/maxlestage/RUNIX",
+  "website": "https://maxlestage.github.io/RUNIX/",
+  "related": ["hostrix", "orchestra", "paquets"],
+  "translations": {
+    "fr": {
+      "description": "Plateforme CI/CD écrite en Rust : compiler, tester, sécuriser et livrer un logiciel.",
+      "tags": ["CI/CD", "Runners", "Livraison"],
+      "story": [
+        "RUNIX automatise le cycle de vie d'un logiciel, du commit au déploiement. C'est une alternative indépendante à GitHub Actions et à GitLab CI, avec ses propres runners et sa propre interface.",
+        "Le projet avance phase par phase, selon une feuille de route publique. Il est en développement et n'est pas encore annoncé comme prêt pour la production."
+      ],
+      "problem": "Automatiser la livraison d'un logiciel sans confier toute sa chaîne à une plateforme que l'on ne maîtrise pas.",
+      "goals": ["Couvrir le chemin complet, du commit au déploiement.", "Laisser chacun utiliser ses propres machines comme runners."],
+      "architecture": ["Un format de workflows en YAML, contrôlé puis transformé en graphe de jobs.", "Un exécuteur qui lance chaque job dès que ses dépendances sont passées.", "Un agent par machine, qui déclare ce qu'elle sait exécuter."],
+      "features": ["Matrices, dépendances et nouvelles tentatives", "Jobs isolés dans un conteneur Docker", "Artefacts avec leur empreinte SHA-256", "Runners Linux, macOS et Windows"]
+    },
+    "en": {
+      "description": "CI/CD platform written in Rust: build, test, secure and ship software.",
+      "tags": ["CI/CD", "Runners", "Delivery"],
+      "story": [
+        "RUNIX automates the life cycle of software, from commit to deployment. It is an independent alternative to GitHub Actions and GitLab CI, with its own runners and its own interface.",
+        "The project moves forward phase by phase, following a public roadmap. It is in development and is not yet announced as production-ready."
+      ],
+      "problem": "Automating software delivery without handing the whole chain to a platform you do not control.",
+      "goals": ["Cover the complete path, from commit to deployment.", "Let everyone use their own machines as runners."],
+      "architecture": ["A YAML workflow format, checked and then turned into a graph of jobs.", "An executor that starts each job as soon as its dependencies have passed.", "One agent per machine, declaring what it can run."],
+      "features": ["Matrices, dependencies and retries", "Jobs isolated in a Docker container", "Artifacts with their SHA-256 digest", "Linux, macOS and Windows runners"]
+    },
+    "es": {
+      "description": "Plataforma CI/CD escrita en Rust: compilar, probar, proteger y entregar software.",
+      "tags": ["CI/CD", "Runners", "Entrega"],
+      "story": [
+        "RUNIX automatiza el ciclo de vida de un software, del commit al despliegue. Es una alternativa independiente a GitHub Actions y GitLab CI, con sus propios runners y su propia interfaz.",
+        "El proyecto avanza por fases, según una hoja de ruta pública. Está en desarrollo y todavía no se anuncia como listo para producción."
+      ],
+      "problem": "Automatizar la entrega de un software sin confiar toda la cadena a una plataforma que no se controla.",
+      "goals": ["Cubrir el camino completo, del commit al despliegue.", "Permitir que cada uno use sus propias máquinas como runners."],
+      "architecture": ["Un formato de workflows en YAML, verificado y convertido en un grafo de jobs.", "Un ejecutor que lanza cada job en cuanto sus dependencias han pasado.", "Un agente por máquina, que declara lo que sabe ejecutar."],
+      "features": ["Matrices, dependencias y reintentos", "Jobs aislados en un contenedor Docker", "Artefactos con su huella SHA-256", "Runners Linux, macOS y Windows"]
+    }
+  }
+}

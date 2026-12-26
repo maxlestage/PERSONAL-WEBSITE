@@ -1,0 +1,51 @@
+{
+  "slug": "wisq",
+  "name": "wisq",
+  "tagline": "Virtual machines on iPhone",
+  "category": "application",
+  "status": "development",
+  "technologies": ["Swift", "Rust", "SwiftUI"],
+  "order": 12,
+  "featured": false,
+  "logo": "wisq.svg",
+  "repository": "https://github.com/maxlestage/wisq",
+  "related": [],
+  "translations": {
+    "fr": {
+      "description": "Machines virtuelles sur iPhone : un client distant rapide et un vrai noyau Linux en local.",
+      "tags": ["iOS", "Virtualisation", "Bureau distant"],
+      "story": [
+        "wisq ouvre depuis l'iPhone des machines qui tournent ailleurs, sur un Mac, un PC, un NAS ou un serveur. C'est son mode principal, celui qui donne un vrai bureau.",
+        "Il sait aussi démarrer un noyau Linux sur le téléphone lui-même, sans réseau, avec deux interpréteurs écrits pour lui : un RISC-V et un PC x86-64. Windows et macOS s'ouvrent uniquement à distance."
+      ],
+      "problem": "Utiliser une machine complète depuis un téléphone, en respectant les règles d'iOS.",
+      "goals": ["Donner un bureau distant fluide sur un écran tactile.", "Exécuter Linux en local sans compilation à la volée."],
+      "architecture": ["Des clients VNC, SPICE et RDP écrits à la main.", "Deux machines interprétées, RISC-V et x86-64.", "Un agent pour l'ordinateur hôte, chiffré par TLS."],
+      "features": ["Appairage par QR code", "Son et presse-papiers avec SPICE", "Gestes tactiles configurables", "Démarrage et arrêt des machines depuis le téléphone"]
+    },
+    "en": {
+      "description": "Virtual machines on iPhone: a fast remote client and a real Linux kernel running locally.",
+      "tags": ["iOS", "Virtualization", "Remote desktop"],
+      "story": [
+        "wisq opens from the iPhone machines that run elsewhere, on a Mac, a PC, a NAS or a server. That is its main mode, the one that gives a real desktop.",
+        "It can also boot a Linux kernel on the phone itself, without a network, using two interpreters written for it: a RISC-V and an x86-64 PC. Windows and macOS only open remotely."
+      ],
+      "problem": "Using a complete machine from a phone, within the rules of iOS.",
+      "goals": ["Provide a smooth remote desktop on a touch screen.", "Run Linux locally without just-in-time compilation."],
+      "architecture": ["VNC, SPICE and RDP clients written by hand.", "Two interpreted machines, RISC-V and x86-64.", "An agent for the host computer, encrypted with TLS."],
+      "features": ["Pairing by QR code", "Sound and clipboard with SPICE", "Configurable touch gestures", "Starting and stopping machines from the phone"]
+    },
+    "es": {
+      "description": "Máquinas virtuales en iPhone: un cliente remoto rápido y un núcleo Linux real en local.",
+      "tags": ["iOS", "Virtualización", "Escritorio remoto"],
+      "story": [
+        "wisq abre desde el iPhone máquinas que funcionan en otro lugar, en un Mac, un PC, un NAS o un servidor. Es su modo principal, el que ofrece un escritorio real.",
+        "También sabe arrancar un núcleo Linux en el propio teléfono, sin red, con dos intérpretes escritos para él: un RISC-V y un PC x86-64. Windows y macOS solo se abren a distancia."
+      ],
+      "problem": "Usar una máquina completa desde un teléfono, respetando las reglas de iOS.",
+      "goals": ["Ofrecer un escritorio remoto fluido en una pantalla táctil.", "Ejecutar Linux en local sin compilación al vuelo."],
+      "architecture": ["Clientes VNC, SPICE y RDP escritos a mano.", "Dos máquinas interpretadas, RISC-V y x86-64.", "Un agente para el ordenador anfitrión, cifrado con TLS."],
+      "features": ["Emparejamiento por código QR", "Sonido y portapapeles con SPICE", "Gestos táctiles configurables", "Arranque y parada de las máquinas desde el teléfono"]
+    }
+  }
+}

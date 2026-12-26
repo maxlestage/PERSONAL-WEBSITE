@@ -25,6 +25,7 @@ kind() {
     index.html | 404.html) echo R ;;
     fr/index.html | en/index.html | es/index.html) echo A ;;
     fr/projets/*/index.html | en/projects/*/index.html | es/proyectos/*/index.html) echo P ;;
+    fr/projets/index.html | en/projects/index.html | es/proyectos/index.html) echo L ;;
     fr/parcours/index.html | en/career/index.html | es/trayectoria/index.html) echo C ;;
     */hors-ligne/index.html | */offline/index.html | */sin-conexion/index.html | */404/index.html) echo M ;;
     *.html) echo S ;;
@@ -43,9 +44,10 @@ refuse() {
   if ! grep -qF "$1" <<< "$said"; then echo "non détecté : $1 (${said:-rien})" >&2; exit 1; fi
   trials=$((trials + 1))
 }
-home=fr/index.html project=fr/projets/ryvex/index.html career=fr/parcours/index.html
-for name in Runix BROCOLI KeyForge nuage Facile Wisq Orchestra ARTEON Luma Seriously FerroSwift Solidify AdZero mxTorrent; do
-  refuse "un projet a taire est cite" $project "0,/<h2>/s/<h2>/<h2>$name, /"
+home=fr/index.html list=fr/projets/index.html project=fr/projets/ryvex/index.html career=fr/parcours/index.html
+for name in RUNIX Brocolis KeyForge Nuage Facile wisq ORCHESTRA ARTEON LUMA Seriously FerroSwift Solidify ADZERO mxTorrent; do
+  refuse "un projet n'est pas presente" $list "0,/>$name</s/>$name</>X</"
+  refuse "un projet n'est pas presente" $home "0,/>$name</s/>$name</>X</"
 done
 refuse "une balise n'est pas refermee" $home '0,/<\/section>/s/<\/section>//'
 refuse "il faut un seul h1" $home 's/<\/main>/<h1>x<\/h1><\/main>/'

@@ -1,0 +1,52 @@
+{
+  "slug": "facile",
+  "name": "Facile",
+  "tagline": "Full-stack framework for Rythme",
+  "category": "framework",
+  "status": "active",
+  "technologies": ["RYTHME", "Rust", "WebAssembly"],
+  "order": 11,
+  "featured": false,
+  "logo": "facile.svg",
+  "repository": "https://github.com/maxlestage/Facile",
+  "website": "https://maxlestage.github.io/Facile/",
+  "related": ["rythme", "nuage", "paquets"],
+  "translations": {
+    "fr": {
+      "description": "Framework web full-stack du langage Rythme, du serveur au navigateur.",
+      "tags": ["Framework", "Full-stack", "Rythme"],
+      "story": [
+        "Facile montre ce que le langage Rythme permet pour le web : un serveur, des modèles, des comptes, un panneau d'administration et une interface, tous écrits dans le même langage.",
+        "Une commande crée l'application et une autre la lance avec rechargement à chaque changement. Les composants interactifs tournent dans le navigateur grâce à Rythme compilé en WebAssembly."
+      ],
+      "problem": "Écrire une application web complète dans un seul langage, sans assembler un serveur, un ORM et un front-end séparés.",
+      "goals": ["Aller d'un dossier vide à une application déployée en quelques commandes.", "Protéger chaque requête par défaut."],
+      "architecture": ["Un serveur HTTPS, HTTP/2 et HTTP/3.", "Un ORM qui parle à plusieurs bases de données.", "Des îlots Rythme exécutés en WebAssembly."],
+      "features": ["API REST à partir d'un modèle", "WebSocket et Server-Sent Events", "Comptes et panneau d'administration", "Tests en mémoire, écrits en Rythme"]
+    },
+    "en": {
+      "description": "Full-stack web framework for the Rythme language, from server to browser.",
+      "tags": ["Framework", "Full-stack", "Rythme"],
+      "story": [
+        "Facile shows what the Rythme language makes possible on the web: a server, models, accounts, an administration panel and an interface, all written in the same language.",
+        "One command creates the application and another runs it, reloading on each change. Interactive components run in the browser thanks to Rythme compiled to WebAssembly."
+      ],
+      "problem": "Writing a complete web application in a single language, without assembling a separate server, ORM and front end.",
+      "goals": ["Go from an empty folder to a deployed application in a few commands.", "Protect every request by default."],
+      "architecture": ["An HTTPS, HTTP/2 and HTTP/3 server.", "An ORM that talks to several databases.", "Rythme islands executed as WebAssembly."],
+      "features": ["REST API from a model", "WebSocket and Server-Sent Events", "Accounts and administration panel", "In-memory tests, written in Rythme"]
+    },
+    "es": {
+      "description": "Framework web full-stack del lenguaje Rythme, del servidor al navegador.",
+      "tags": ["Framework", "Full-stack", "Rythme"],
+      "story": [
+        "Facile muestra lo que el lenguaje Rythme permite en la web: un servidor, modelos, cuentas, un panel de administración y una interfaz, todo escrito en el mismo lenguaje.",
+        "Un comando crea la aplicación y otro la ejecuta, con recarga en cada cambio. Los componentes interactivos funcionan en el navegador gracias a Rythme compilado a WebAssembly."
+      ],
+      "problem": "Escribir una aplicación web completa en un solo lenguaje, sin montar por separado un servidor, un ORM y un front-end.",
+      "goals": ["Pasar de una carpeta vacía a una aplicación desplegada en pocos comandos.", "Proteger cada petición por defecto."],
+      "architecture": ["Un servidor HTTPS, HTTP/2 y HTTP/3.", "Un ORM que habla con varias bases de datos.", "Islas Rythme ejecutadas en WebAssembly."],
+      "features": ["API REST a partir de un modelo", "WebSocket y Server-Sent Events", "Cuentas y panel de administración", "Pruebas en memoria, escritas en Rythme"]
+    }
+  }
+}

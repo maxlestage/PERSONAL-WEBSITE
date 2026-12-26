@@ -32,6 +32,9 @@ pub(crate) static TEXTS: Texts = Texts {
         "Platform",
         "Developer tools",
         "Language",
+        "Database",
+        "Security and privacy",
+        "Application",
     ],
     statuses: [
         "Prototype",
