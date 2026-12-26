@@ -14,7 +14,7 @@ pub use metadata::{PageMeta, page_meta, seo};
 
 #[cfg(test)]
 pub(crate) mod fixture {
-    use portfolio_content::{Content, Translations, articles, profile, projects};
+    use portfolio_content::{Content, Cv, Translations, articles, profile, projects};
 
     /// Un contenu minimal : un projet en français, un article en français et en anglais.
     pub fn content() -> Content {
@@ -49,6 +49,7 @@ pub(crate) mod fixture {
         };
         Content {
             profile: profile::parse("profile.json", profile).unwrap(),
+            cv: Cv::default(),
             projects: vec![projects::parse("demo.json", project).unwrap()],
             articles: vec![articles::parse("note", article, bodies).unwrap()],
             technologies: Vec::new(),

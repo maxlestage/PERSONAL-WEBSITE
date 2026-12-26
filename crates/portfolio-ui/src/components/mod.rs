@@ -1,6 +1,7 @@
 //! Les composants de contenu des pages.
 
 pub mod article;
+pub mod cv;
 pub mod hero;
 pub mod message;
 pub mod project;

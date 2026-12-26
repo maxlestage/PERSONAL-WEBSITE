@@ -2,12 +2,22 @@
   {
     "id": "languages",
     "title": { "fr": "Langages", "en": "Languages", "es": "Lenguajes" },
-    "items": ["Rust", "RYTHME", "SQL", "HTML", "CSS"]
+    "items": ["Rust", "RYTHME", "C", "Go", "Java", "JavaScript", "Kotlin", "LaTeX", "Lua", "PHP", "Ruby", "Swift", "TypeScript", "SQL", "HTML", "CSS"]
   },
   {
     "id": "frameworks",
     "title": { "fr": "Frameworks et bibliothèques", "en": "Frameworks and libraries", "es": "Frameworks y bibliotecas" },
     "items": ["Paquets", "Active", "Vitesse", "Securite", "memoire-orm"]
+  },
+  {
+    "id": "front-end",
+    "title": { "fr": "Front-end", "en": "Front-end", "es": "Front-end" },
+    "items": ["Bootstrap", "Electron.js", "Pinia", "React Native", "React Router", "React Three Fiber", "React.js", "Recoil.js", "Redux", "Tauri", "Three.js", "Vue.js"]
+  },
+  {
+    "id": "back-end",
+    "title": { "fr": "Back-end", "en": "Back-end", "es": "Back-end" },
+    "items": ["Actix", "Axum", "Bun", "CodeIgniter", "Diesel", "Doctrine", "Elysia", "Express.js", "Fastify", "hapi", "Hono", "Koa", "Laravel", "NestJS", "Node.js", "Prisma.js", "Ruby on Rails", "Salvo", "SeaORM", "Sinatra", "Symfony"]
   },
   {
     "id": "databases",
@@ -20,8 +30,18 @@
     "items": ["Linux", "WebAssembly", "Compilers", "SSA", "Codegen"]
   },
   {
+    "id": "operating-systems",
+    "title": { "fr": "Systèmes d'exploitation", "en": "Operating systems", "es": "Sistemas operativos" },
+    "items": ["Arch Linux", "Linux Mint", "macOS", "Omarchy", "Ubuntu (Kubuntu, Lubuntu, Xubuntu)"]
+  },
+  {
+    "id": "devops",
+    "title": { "fr": "DevOps et cloud", "en": "DevOps and cloud", "es": "DevOps y cloud" },
+    "items": ["Amazon S3", "Docker", "Git", "GitHub Actions", "Heroku", "Railway", "Render"]
+  },
+  {
     "id": "tools",
     "title": { "fr": "Outils", "en": "Tools", "es": "Herramientas" },
-    "items": ["Cargo", "FERRO", "Git", "GitHub Actions", "Docker"]
+    "items": ["Cargo", "FERRO", "VS Code"]
   }
 ]

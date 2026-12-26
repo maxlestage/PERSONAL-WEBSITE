@@ -558,7 +558,17 @@
   letter-spacing: 0.08em;
 }
 
-.timeline h2 {
+.period {
+  color: var(--muted);
+  font: 600 0.8rem/1.5 var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.cv-profile > * + * {
+  margin-top: 24px;
+}
+
+.timeline h3 {
   margin-bottom: 6px;
   font-size: clamp(1.4rem, 5.6vw, 1.75rem);
   font-weight: 650;

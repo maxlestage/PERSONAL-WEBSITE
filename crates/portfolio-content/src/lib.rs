@@ -3,6 +3,7 @@
 #![forbid(unsafe_code)]
 
 pub mod articles;
+pub mod cv;
 pub mod profile;
 pub mod projects;
 pub mod technologies;
@@ -17,6 +18,7 @@ use serde::Deserialize;
 use serde::de::DeserializeOwned;
 
 pub use articles::Article;
+pub use cv::Cv;
 pub use profile::Profile;
 pub use projects::{Project, ProjectCategory, ProjectStatus};
 pub use technologies::TechnologyGroup;
@@ -67,6 +69,7 @@ impl<T> Translations<T> {
 #[derive(Clone, Debug)]
 pub struct Content {
     pub profile: Profile,
+    pub cv: Cv,
     /// Les projets mis en avant d'abord, puis dans l'ordre éditorial.
     pub projects: Vec<Project>,
     /// Les articles, du plus récent au plus ancien.
@@ -79,8 +82,9 @@ impl Content {
     /// Lit et valide tous les contenus de `dir`.
     pub fn load(dir: &Path) -> Result<Content> {
         let profile_dir = dir.join("profile");
+        let known = ["cv.json", "profile.json", "timeline.json"];
         for file in entries(&profile_dir)? {
-            if !matches!(file_name(&file).as_str(), "profile.json" | "timeline.json") {
+            if !known.contains(&file_name(&file).as_str()) {
                 return Err(unexpected(&file));
             }
         }
@@ -92,6 +96,7 @@ impl Content {
         }
         let content = Content {
             profile: profile::load(&profile_dir.join("profile.json"))?,
+            cv: cv::load(&profile_dir.join("cv.json"))?,
             projects: projects::load(&dir.join("projects"))?,
             articles: articles::load(&dir.join("articles"))?,
             technologies: technologies::load(&technologies_dir.join("technologies.json"))?,

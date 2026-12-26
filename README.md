@@ -77,6 +77,12 @@ dimensions et leur texte alternatif.
 `content/profile/timeline.json`. Le champ facultatif `email` du profil affiche une
 adresse publique sur la page Contact.
 
+**Le CV** : modifier `content/profile/cv.json`, repris de
+<https://github.com/maxlestage/mon-cv-facile>. Expériences et formations s'affichent sur la
+page Parcours, le reste sur la page À propos. Chaque texte doit exister en français, en
+anglais et en espagnol, sinon la génération échoue. `tests/cv.rs` vérifie que tout est
+publié. Les compétences sont dans `content/technologies/technologies.json`.
+
 Une traduction absente est signalée sur la page. Les tests exigent toutefois les trois
 langues pour les contenus publiés. `tests/content.rs` et `tests/static_export.rs`
 vérifient aussi la liste des projets : les mettre à jour en ajoutant un projet.
