@@ -8,7 +8,7 @@ use portfolio_core::{Route, Section};
 
 use crate::cards::{article_grid, category_name, project_grid, status_name};
 use crate::components::article::article_content;
-use crate::components::hero::hero_section;
+use crate::components::hero::{hero_section, marquee};
 use crate::components::message::{not_found_page, offline_page};
 use crate::components::project::project_details;
 use crate::components::technology::{badges, technology_grid};
@@ -91,28 +91,29 @@ fn home(ctx: &Ctx<'_>) -> Element {
             )
             .child(p().text(ctx.section_lead(section)))
     });
-    div().child(hero_section(ctx)).child(
-        div()
-            .class("container")
-            .child(
-                section()
-                    .class("block")
-                    .child(h2().attr("lang", "en").text("Selected projects"))
-                    .child(project_grid(ctx, selection, "h3"))
-                    .child(
-                        p().child(
-                            a().class("button")
-                                .href(ctx.section_link(Section::Projects))
-                                .text(ctx.t().all_projects),
-                        ),
-                    ),
-            )
-            .child(block(
-                ctx.section_name(Section::Technologies),
-                badges(HOME_TECHNOLOGIES),
-            ))
-            .child(ul().class("grid block").children(shortcuts)),
-    )
+    let selected = section()
+        .class("block")
+        .child(h2().attr("lang", "en").text("Selected projects"))
+        .child(project_grid(ctx, selection, "h3"))
+        .child(
+            p().child(
+                a().class("button")
+                    .href(ctx.section_link(Section::Projects))
+                    .text(ctx.t().all_projects),
+            ),
+        );
+    let details = div()
+        .class("container")
+        .child(selected)
+        .child(block(
+            ctx.section_name(Section::Technologies),
+            badges(HOME_TECHNOLOGIES),
+        ))
+        .child(ul().class("grid block").children(shortcuts));
+    div()
+        .child(hero_section(ctx))
+        .child(marquee(&HOME_TECHNOLOGIES))
+        .child(details)
 }
 
 fn about(ctx: &Ctx<'_>) -> Option<Element> {

@@ -173,8 +173,15 @@ async fn shown(browser: &Browser, expected: &str) {
     browser.wait(&format!("{list} === '{expected}'")).await;
 }
 
+/// Attend le fond d'un thème : le papier de RYVEX, ou le graphite.
+async fn background(browser: &Browser, rgb: &str) {
+    let color = "getComputedStyle(document.body).backgroundColor";
+    browser.wait(&format!("{color} === 'rgb({rgb})'")).await;
+}
+
 async fn navigation(browser: &Browser, url: &str) {
     browser.visit(&format!("{url}/fr/")).await;
+    background(browser, "245, 243, 238").await;
     browser.click("a.button[href$='/fr/projets/']").await;
     browser
         .wait("location.pathname.endsWith('/fr/projets/')")
@@ -186,15 +193,11 @@ async fn navigation(browser: &Browser, url: &str) {
     browser.wait("document.documentElement.lang === 'en'").await;
 
     browser.click("[data-theme-toggle]").await;
-    browser
-        .wait("document.documentElement.dataset.theme === 'light'")
-        .await;
+    background(browser, "9, 10, 16").await;
     browser
         .visit(&format!("{url}/fr/journal/comprendre-ssa/"))
         .await;
-    browser
-        .wait("document.documentElement.dataset.theme === 'light'")
-        .await;
+    background(browser, "9, 10, 16").await;
     browser
         .wait("document.querySelector('main pre code .tok-keyword')")
         .await;
@@ -202,9 +205,7 @@ async fn navigation(browser: &Browser, url: &str) {
         .wait("document.querySelector('main img').naturalWidth > 0")
         .await;
     browser.click("[data-theme-toggle]").await;
-    browser
-        .wait("document.documentElement.dataset.theme === 'dark'")
-        .await;
+    background(browser, "245, 243, 238").await;
 
     for width in [800, 1280] {
         let size = json!({ "width": width, "height": 900 });

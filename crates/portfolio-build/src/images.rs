@@ -2,9 +2,10 @@
 
 use portfolio_core::{Error, Result};
 
-const GRAPHITE: [u8; 3] = [0x09, 0x0a, 0x10];
-const VIOLET: [u8; 3] = [0x8b, 0x5c, 0xf6];
-const BLUE: [u8; 3] = [0x38, 0xbd, 0xf8];
+// Le papier, l'encre et l'accent de `styles/tokens.css`.
+const PAPER: [u8; 3] = [0xf5, 0xf3, 0xee];
+const INK: [u8; 3] = [0x12, 0x12, 0x12];
+const ACCENT: [u8; 3] = [0xe4, 0x50, 0x0e];
 
 /// Une lettre de 5 × 7 points, une ligne par octet.
 fn glyph(letter: char) -> [u8; 7] {
@@ -40,7 +41,7 @@ fn glyph(letter: char) -> [u8; 7] {
     }
 }
 
-/// Une image unie sur laquelle on écrit en dégradé.
+/// Une image unie sur laquelle on pose des aplats.
 struct Canvas {
     width: usize,
     height: usize,
@@ -48,26 +49,26 @@ struct Canvas {
 }
 
 impl Canvas {
-    fn new(width: usize, height: usize) -> Self {
+    fn new(width: usize, height: usize, background: [u8; 3]) -> Self {
         Canvas {
             width,
             height,
-            pixels: GRAPHITE.repeat(width * height),
+            pixels: background.repeat(width * height),
         }
     }
 
     /// Un rectangle, coupé aux bords de l'image.
-    fn fill(&mut self, x: usize, y: usize, width: usize, height: usize) {
+    fn fill(&mut self, x: usize, y: usize, width: usize, height: usize, color: [u8; 3]) {
         for row in y..(y + height).min(self.height) {
             for column in x..(x + width).min(self.width) {
                 let at = (row * self.width + column) * 3;
-                self.pixels[at..at + 3].copy_from_slice(&gradient(column, self.width));
+                self.pixels[at..at + 3].copy_from_slice(&color);
             }
         }
     }
 
     /// Une ligne de texte centrée, dont le haut est à `y`.
-    fn text(&mut self, text: &str, y: usize, scale: usize) {
+    fn text(&mut self, text: &str, y: usize, scale: usize, color: [u8; 3]) {
         let columns = (text.chars().count() * 6).saturating_sub(1);
         let left = self.width.saturating_sub(columns * scale) / 2;
         for (i, letter) in text.chars().enumerate() {
@@ -75,7 +76,7 @@ impl Canvas {
                 for column in 0..5 {
                     if bits & (0b10000 >> column) != 0 {
                         let x = left + (i * 6 + column) * scale;
-                        self.fill(x, y + row * scale, scale, scale);
+                        self.fill(x, y + row * scale, scale, scale, color);
                     }
                 }
             }
@@ -95,33 +96,22 @@ impl Canvas {
     }
 }
 
-/// La couleur du dégradé violet vers bleu à une colonne.
-fn gradient(column: usize, width: usize) -> [u8; 3] {
-    let mix = |from: u8, to: u8| {
-        let (from, to) = (usize::from(from), usize::from(to));
-        ((from * (width - column) + to * column) / width) as u8
-    };
-    [
-        mix(VIOLET[0], BLUE[0]),
-        mix(VIOLET[1], BLUE[1]),
-        mix(VIOLET[2], BLUE[2]),
-    ]
-}
-
 /// L'icône carrée. Le monogramme tient dans la zone sûre des icônes masquables.
 pub fn icon(size: usize) -> Result<Vec<u8>> {
-    let mut canvas = Canvas::new(size, size);
+    let mut canvas = Canvas::new(size, size, INK);
     let scale = (size / 20).max(1);
-    canvas.text("ML", size.saturating_sub(7 * scale) / 2, scale);
+    canvas.text("ML", size.saturating_sub(7 * scale) / 2, scale, PAPER);
+    canvas.fill(0, size - size / 12, size * 2 / 5, size / 12, ACCENT);
     canvas.png()
 }
 
 /// L'image de partage, 1200 × 630.
 pub fn share_image() -> Result<Vec<u8>> {
-    let mut canvas = Canvas::new(1200, 630);
-    canvas.text("MAXIME", 170, 16);
-    canvas.text("LESTAGE", 330, 16);
-    canvas.fill(0, 614, 1200, 16);
+    let mut canvas = Canvas::new(1200, 630, PAPER);
+    canvas.text("MAXIME", 170, 16, INK);
+    canvas.text("LESTAGE", 330, 16, INK);
+    canvas.fill(0, 612, 1200, 18, INK);
+    canvas.fill(0, 612, 276, 18, ACCENT);
     canvas.png()
 }
 
@@ -138,5 +128,16 @@ mod tests {
             let reader = png::Decoder::new(bytes.as_slice()).read_info().unwrap();
             assert_eq!((reader.info().width, reader.info().height), (width, height));
         }
+    }
+
+    #[test]
+    fn the_share_image_has_the_site_colors() {
+        let bytes = share_image().unwrap();
+        let mut reader = png::Decoder::new(bytes.as_slice()).read_info().unwrap();
+        let mut pixels = vec![0; reader.output_buffer_size()];
+        reader.next_frame(&mut pixels).unwrap();
+        assert_eq!(pixels[..3], PAPER);
+        assert_eq!(pixels[629 * 1200 * 3..][..3], ACCENT);
+        assert_eq!(pixels[pixels.len() - 3..], INK);
     }
 }

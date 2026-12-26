@@ -1,43 +1,83 @@
-/* Les couleurs, les typographies et les espacements. Sombre par défaut. */
+/* L'identité visuelle de RYVEX : papier, encre et un seul accent, l'orange de la
+   « passe ». Le site s'ouvre ainsi. Le thème sombre garde les mêmes formes avec le
+   graphite, le violet et le bleu du cahier des charges.
+   Les blocs de code et le pied de page restent sombres dans les deux thèmes. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --graphite: #090a10;
   --violet: #8b5cf6;
   --blue: #38bdf8;
+  --bg: #f5f3ee;
+  --surface: #fbfaf7;
+  --surface-strong: #ebe8e0;
+  --veil: rgba(245, 243, 238, 0.86);
+  --text: #121212;
+  --text-soft: #2c2b28;
+  --muted: #5f5c55;
+  --faint: #8d897f;
+  --line: rgba(18, 18, 18, 0.12);
+  --border: rgba(18, 18, 18, 0.24);
+  --control-border: #7d796f;
+  --accent: #e4500e;
+  --accent-fill: #cc4709;
+  --on-accent: #ffffff;
+  --accent-soft: #f8dfd0;
+  --pass: #e4500e;
+  --link: #b23d07;
+  --focus: #e4500e;
+  --code: #141414;
+  --code-fg: #ecebe6;
+  --code-muted: #8a867d;
+  --code-line: rgba(255, 255, 255, 0.1);
+  --tok-keyword: #ff9b6a;
+  --tok-string: #b9f1d4;
+  --tok-number: #f0c987;
+  --tok-comment: #8a867d;
+  --footer: #121212;
+  --footer-fg: #f5f3ee;
+  --footer-muted: #a9a59c;
+  --footer-line: rgba(245, 243, 238, 0.16);
+  --footer-border: rgba(245, 243, 238, 0.35);
+  --footer-accent: #e4500e;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --edge: clamp(18px, 5vw, 48px);
+  --header: 60px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: var(--graphite);
   --surface: #11131c;
   --surface-strong: #191c28;
-  --border: #2a2e3f;
-  --control-border: #727990;
+  --veil: rgba(9, 10, 16, 0.86);
   --text: #eceef6;
+  --text-soft: #d3d7e5;
   --muted: #a8aec2;
+  --faint: #727990;
+  --line: rgba(236, 238, 246, 0.12);
+  --border: rgba(236, 238, 246, 0.24);
+  --control-border: #727990;
+  --accent: var(--violet);
+  --accent-fill: var(--violet);
+  --on-accent: #090a10;
+  --accent-soft: #1d1833;
+  --pass: linear-gradient(90deg, #8b5cf6, #38bdf8);
   --link: #b49dfb;
   --focus: var(--blue);
+  --code: #11131c;
+  --code-fg: #eceef6;
+  --code-muted: #98a0b8;
+  --code-line: rgba(236, 238, 246, 0.12);
   --tok-keyword: #c4b0ff;
   --tok-string: #7dd3fc;
   --tok-number: #f0b37e;
   --tok-comment: #98a0b8;
-  --gradient: linear-gradient(120deg, var(--violet), var(--blue));
-  --sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
-  --radius: 0.625rem;
-  --gap: 1.25rem;
-  --header: 4.25rem;
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f7f7fb;
-  --surface: #ffffff;
-  --surface-strong: #ecedf5;
-  --border: #d5d8e4;
-  --control-border: #6f7690;
-  --text: #12141d;
-  --muted: #4d5368;
-  --link: #6429cd;
-  --focus: #0369a1;
-  --tok-keyword: #6429cd;
-  --tok-string: #075985;
-  --tok-number: #9a3412;
-  --tok-comment: #565d73;
+  --footer: #11131c;
+  --footer-fg: #eceef6;
+  --footer-muted: #a8aec2;
+  --footer-line: rgba(236, 238, 246, 0.16);
+  --footer-border: rgba(236, 238, 246, 0.35);
+  --footer-accent: var(--blue);
 }

@@ -18,8 +18,8 @@ pub fn site_header(ctx: &Ctx<'_>) -> Element {
         .class("menu-button")
         .attr("type", "button")
         .attr("popovertarget", MENU_ID)
-        .text(ctx.t().menu)
-        .child(span().attr("aria-hidden", "true").text(" ☰"));
+        .child(span().class("sr-only").text(ctx.t().menu))
+        .child(span().class("menu-icon").attr("aria-hidden", "true"));
     header().class("site-header").child(
         div()
             .class("container header-row")
@@ -33,17 +33,19 @@ pub fn site_header(ctx: &Ctx<'_>) -> Element {
             .child(
                 div()
                     .class("header-tools")
-                    .child(language_switcher(ctx))
+                    .child(language_switcher(ctx, "languages"))
                     .child(theme_switcher(ctx))
                     .child(menu),
             ),
     )
 }
 
-/// `LanguageSwitcher` : la même page dans chaque langue.
-pub fn language_switcher(ctx: &Ctx<'_>) -> Element {
-    nav()
-        .class("languages")
+/// `LanguageSwitcher` : la même page dans chaque langue. Il est dans l'en-tête à
+/// partir de la tablette, et dans le menu.
+pub fn language_switcher(ctx: &Ctx<'_>, class: &'static str) -> Element {
+    div()
+        .class(class)
+        .attr("role", "group")
         .attr("aria-label", ctx.t().language)
         .children(Locale::ALL.map(|locale| {
             let code = locale.code().to_uppercase();

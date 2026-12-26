@@ -7,7 +7,7 @@
 
 html {
   background: var(--bg);
-  scroll-padding-top: calc(var(--header) + 1rem);
+  scroll-padding-top: calc(var(--header) + 12px);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -16,10 +16,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
+  counter-reset: section;
   font-family: var(--sans);
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.6;
   overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 [hidden] {
@@ -31,21 +34,28 @@ h2,
 h3,
 h4 {
   margin: 0;
-  line-height: 1.2;
+  font-weight: 650;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  font-size: clamp(2.5rem, 11vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.05em;
 }
 
 h2 {
-  font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.85rem);
+  font-size: clamp(1.75rem, 7vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
 }
 
 h3 {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
 }
 
 p,
@@ -53,6 +63,7 @@ ul,
 ol,
 dl,
 dd,
+pre,
 figure {
   margin: 0;
 }
@@ -77,6 +88,7 @@ svg {
 button,
 input,
 select {
+  border-radius: 0;
   font: inherit;
   color: inherit;
 }
@@ -92,7 +104,7 @@ time {
 }
 
 :focus-visible {
-  outline: 3px solid var(--focus);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -101,8 +113,8 @@ time {
 }
 
 ::selection {
-  background: var(--violet);
-  color: #ffffff;
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 .sr-only {
@@ -120,13 +132,15 @@ time {
 
 .eyebrow {
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.04em;
+  font: 600 0.75rem/1.5 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .lead {
-  max-width: 44rem;
-  color: var(--muted);
-  font-size: 1.125rem;
+  max-width: 38em;
+  color: var(--text-soft);
+  font-size: clamp(1.05rem, 4.4vw, 1.3rem);
+  line-height: 1.5;
+  text-wrap: pretty;
 }

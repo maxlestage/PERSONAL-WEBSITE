@@ -4,6 +4,7 @@ use paquets::prelude::*;
 use portfolio_core::{Route, Section};
 use portfolio_seo::structured_data::trail;
 
+use crate::header::language_switcher;
 use crate::layout::Ctx;
 
 /// L'identifiant du menu mobile, ouvert par le bouton de l'en-tête.
@@ -55,11 +56,13 @@ pub fn main_links(ctx: &Ctx<'_>) -> Element {
 /// `MobileNavigation` : un popover natif. Le navigateur gère Échap, le clic en
 /// dehors et le retour du focus sur le bouton.
 pub fn mobile_navigation(ctx: &Ctx<'_>) -> Element {
-    nav()
-        .class("mobile-nav")
-        .id(MENU_ID)
-        .attr("popover", "auto")
-        .attr("aria-label", ctx.t().menu)
+    let head = div()
+        .class("menu-head")
+        .child(
+            p().class("brand")
+                .text("MAXIME")
+                .child(span().class("brand-last").text(" LESTAGE")),
+        )
         .child(
             button()
                 .class("menu-close")
@@ -67,9 +70,20 @@ pub fn mobile_navigation(ctx: &Ctx<'_>) -> Element {
                 .attr("popovertarget", MENU_ID)
                 .attr("popovertargetaction", "hide")
                 .text(ctx.t().close_menu),
-        )
+        );
+    let foot = div()
+        .class("menu-foot")
+        .child(p().class("eyebrow").text(ctx.t().language))
+        .child(language_switcher(ctx, "languages big"));
+    nav()
+        .class("mobile-nav")
+        .id(MENU_ID)
+        .attr("popover", "auto")
+        .attr("aria-label", ctx.t().menu)
+        .child(head)
         .child(main_links(ctx))
         .child(section_links(ctx, &SECONDARY))
+        .child(foot)
 }
 
 /// Le fil d'Ariane, absent de l'accueil.

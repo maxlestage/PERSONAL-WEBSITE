@@ -6,7 +6,7 @@ use portfolio_core::{Route, Section, SiteConfig};
 use portfolio_i18n::{Locale, Texts};
 use portfolio_seo::{feed, page_meta, seo};
 
-use crate::footer::{back_to_top, site_footer};
+use crate::footer::site_footer;
 use crate::github::Repositories;
 use crate::header::site_header;
 use crate::navigation::{breadcrumb, mobile_navigation};
@@ -83,8 +83,8 @@ pub fn page(ctx: &Ctx<'_>) -> Option<Page> {
     let href = |path: &str| escape(&ctx.site.href(path));
     let version = escape(ctx.version);
     let head = format!(
-        "<meta name=\"color-scheme\" content=\"dark light\"/>\
-         <meta name=\"theme-color\" content=\"#090A10\"/>\
+        "<meta name=\"color-scheme\" content=\"light\"/>\
+         <meta name=\"theme-color\" content=\"#f5f3ee\"/>\
          <link rel=\"icon\" href=\"{}\" type=\"image/svg+xml\"/>\
          <link rel=\"apple-touch-icon\" href=\"{}\"/>\
          <link rel=\"manifest\" href=\"{}\"/>\
@@ -111,8 +111,7 @@ pub fn page(ctx: &Ctx<'_>) -> Option<Page> {
                 .children(breadcrumb(ctx))
                 .child(content),
         )
-        .child(site_footer(ctx))
-        .child(back_to_top(ctx));
+        .child(site_footer(ctx));
     let status = if *ctx.route == Route::NotFound {
         404
     } else {
