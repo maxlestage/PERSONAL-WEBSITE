@@ -1,13 +1,12 @@
 /* Mobile d'abord : les écrans étroits, puis la place qui s'ajoute. */
 @media (max-width: 27rem) {
-  .menu-head .brand-last {
+  /* Le nom ne tient pas à côté du bouton : il reste dans l'en-tête et l'accueil. */
+  .menu-head .brand {
     display: none;
   }
-}
 
-@media (max-width: 24rem) {
-  .site-header .brand {
-    font-size: 0.95rem;
+  .menu-close {
+    margin-left: auto;
   }
 }
 

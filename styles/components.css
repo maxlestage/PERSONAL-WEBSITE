@@ -363,6 +363,11 @@
   text-transform: uppercase;
 }
 
+.facts dt a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
 .prose {
   max-width: 46rem;
 }
@@ -550,12 +555,6 @@
   border-color: var(--accent-fill);
   background: var(--accent-fill);
   color: var(--on-accent);
-}
-
-.timeline time {
-  color: var(--muted);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
 }
 
 .period {

@@ -22,7 +22,7 @@ pub use cv::Cv;
 pub use profile::Profile;
 pub use projects::{Project, ProjectCategory, ProjectStatus};
 pub use technologies::TechnologyGroup;
-pub use timeline::TimelineEntry;
+pub use timeline::Step;
 
 /// Un contenu traduit. Une langue absente est signalée au visiteur.
 #[derive(Clone, Debug, Deserialize)]
@@ -75,14 +75,13 @@ pub struct Content {
     /// Les articles, du plus récent au plus ancien.
     pub articles: Vec<Article>,
     pub technologies: Vec<TechnologyGroup>,
-    pub timeline: Vec<TimelineEntry>,
 }
 
 impl Content {
     /// Lit et valide tous les contenus de `dir`.
     pub fn load(dir: &Path) -> Result<Content> {
         let profile_dir = dir.join("profile");
-        let known = ["cv.json", "profile.json", "timeline.json"];
+        let known = ["cv.json", "profile.json"];
         for file in entries(&profile_dir)? {
             if !known.contains(&file_name(&file).as_str()) {
                 return Err(unexpected(&file));
@@ -100,7 +99,6 @@ impl Content {
             projects: projects::load(&dir.join("projects"))?,
             articles: articles::load(&dir.join("articles"))?,
             technologies: technologies::load(&technologies_dir.join("technologies.json"))?,
-            timeline: timeline::load(&profile_dir.join("timeline.json"))?,
         };
         content.check_references()?;
         Ok(content)

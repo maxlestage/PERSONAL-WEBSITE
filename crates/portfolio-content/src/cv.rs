@@ -6,6 +6,7 @@ use portfolio_core::Result;
 use portfolio_i18n::Locale;
 use serde::Deserialize;
 
+use crate::timeline::Step;
 use crate::{check_text, file_name, parse_json, read};
 
 /// Un texte du CV. Les trois langues sont obligatoires.
@@ -27,43 +28,9 @@ impl Text {
         }
     }
 
-    fn check(&self, file: &str, field: &str) -> Result<()> {
+    pub(crate) fn check(&self, file: &str, field: &str) -> Result<()> {
         for locale in Locale::ALL {
             check_text(file, field, self.get(locale))?;
-        }
-        Ok(())
-    }
-}
-
-/// Un poste ou une formation.
-#[derive(Clone, Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct Step {
-    /// L'entreprise ou l'école : un nom propre, commun aux trois langues.
-    pub organization: String,
-    pub role: Text,
-    pub period: Text,
-    #[serde(default)]
-    pub location: Option<Text>,
-    #[serde(default)]
-    pub details: Vec<Text>,
-    #[serde(default)]
-    pub stack: Vec<String>,
-}
-
-impl Step {
-    fn check(&self, file: &str) -> Result<()> {
-        check_text(file, "organization", &self.organization)?;
-        self.role.check(file, "role")?;
-        self.period.check(file, "period")?;
-        if let Some(location) = &self.location {
-            location.check(file, "location")?;
-        }
-        for detail in &self.details {
-            detail.check(file, "details")?;
-        }
-        for name in &self.stack {
-            check_text(file, "stack", name)?;
         }
         Ok(())
     }

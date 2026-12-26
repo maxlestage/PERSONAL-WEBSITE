@@ -19,6 +19,9 @@ fn glyph(letter: char) -> [u8; 7] {
         'G' => [
             0b01110, 0b10001, 0b10000, 0b10111, 0b10001, 0b10001, 0b01110,
         ],
+        'H' => [
+            0b10001, 0b10001, 0b10001, 0b11111, 0b10001, 0b10001, 0b10001,
+        ],
         'I' => [
             0b01110, 0b00100, 0b00100, 0b00100, 0b00100, 0b00100, 0b01110,
         ],
@@ -27,6 +30,9 @@ fn glyph(letter: char) -> [u8; 7] {
         ],
         'M' => [
             0b10001, 0b11011, 0b10101, 0b10101, 0b10001, 0b10001, 0b10001,
+        ],
+        'N' => [
+            0b10001, 0b11001, 0b10101, 0b10011, 0b10001, 0b10001, 0b10001,
         ],
         'S' => [
             0b01111, 0b10000, 0b10000, 0b01110, 0b00001, 0b00001, 0b11110,
@@ -108,8 +114,9 @@ pub fn icon(size: usize) -> Result<Vec<u8>> {
 /// L'image de partage, 1200 × 630.
 pub fn share_image() -> Result<Vec<u8>> {
     let mut canvas = Canvas::new(1200, 630, PAPER);
-    canvas.text("MAXIME", 170, 16, INK);
-    canvas.text("LESTAGE", 330, 16, INK);
+    canvas.text("MAXIME", 90, 16, INK);
+    canvas.text("NATHAN", 240, 16, INK);
+    canvas.text("LESTAGE", 390, 16, INK);
     canvas.fill(0, 612, 1200, 18, INK);
     canvas.fill(0, 612, 276, 18, ACCENT);
     canvas.png()

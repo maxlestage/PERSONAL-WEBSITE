@@ -5,7 +5,7 @@ use url::Url;
 use crate::errors::{Error, Result};
 
 /// Le nom affiché du site.
-pub const SITE_NAME: &str = "MAXIME LESTAGE";
+pub const SITE_NAME: &str = "Maxime Nathan Lestage";
 
 /// L'origine de publication sur GitHub Pages.
 pub const DEFAULT_ORIGIN: &str = "https://maxlestage.github.io";

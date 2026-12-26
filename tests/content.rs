@@ -85,9 +85,6 @@ fn every_content_exists_in_three_languages() {
         for group in &content.technologies {
             assert!(group.title.exact(locale).is_some(), "{} {code}", group.id);
         }
-        for entry in &content.timeline {
-            assert!(entry.translations.exact(locale).is_some(), "{code}");
-        }
     }
 }
 

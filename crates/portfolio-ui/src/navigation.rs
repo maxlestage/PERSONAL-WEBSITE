@@ -1,6 +1,7 @@
 //! Les liens de navigation, le menu mobile et le fil d'Ariane.
 
 use paquets::prelude::*;
+use portfolio_core::config::SITE_NAME;
 use portfolio_core::{Route, Section};
 use portfolio_seo::structured_data::trail;
 
@@ -58,11 +59,7 @@ pub fn main_links(ctx: &Ctx<'_>) -> Element {
 pub fn mobile_navigation(ctx: &Ctx<'_>) -> Element {
     let head = div()
         .class("menu-head")
-        .child(
-            p().class("brand")
-                .text("MAXIME")
-                .child(span().class("brand-last").text(" LESTAGE")),
-        )
+        .child(p().class("brand").text(SITE_NAME))
         .child(
             button()
                 .class("menu-close")

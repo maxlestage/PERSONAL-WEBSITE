@@ -1,6 +1,6 @@
-# MAXIME LESTAGE
+# Maxime Nathan Lestage
 
-Le portfolio de Maxime Lestage, ingénieur R&D, prévu à l'adresse
+Le portfolio de Maxime Nathan Lestage, ingénieur R&D, publié à l'adresse
 <https://maxlestage.github.io/PERSONAL-WEBSITE/>.
 
 Un site statique en français, anglais et espagnol, écrit en Rust.
@@ -73,9 +73,8 @@ dimensions et leur texte alternatif.
 **Un article** : créer `content/articles/<slug>/` avec `meta.json` et un fichier `fr.md`,
 `en.md` ou `es.md` par langue. Chaque langue de `meta.json` doit avoir son texte.
 
-**Le profil et le parcours** : modifier `content/profile/profile.json` et
-`content/profile/timeline.json`. Le champ facultatif `email` du profil affiche une
-adresse publique sur la page Contact.
+**Le profil** : modifier `content/profile/profile.json`. Le champ facultatif `email`
+affiche une adresse publique sur la page Contact.
 
 **Le CV** : modifier `content/profile/cv.json`, repris de
 <https://github.com/maxlestage/mon-cv-facile>. Expériences et formations s'affichent sur la

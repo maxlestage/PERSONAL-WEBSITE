@@ -53,7 +53,6 @@ pub(crate) mod fixture {
             projects: vec![projects::parse("demo.json", project).unwrap()],
             articles: vec![articles::parse("note", article, bodies).unwrap()],
             technologies: Vec::new(),
-            timeline: Vec::new(),
         }
     }
 }

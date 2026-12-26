@@ -107,7 +107,7 @@ jobs:
               "${PAGE_URL%/}/$path"
             echo "/$path : en ligne"
           done
-          curl -sSf "${PAGE_URL%/}/fr/" | grep LESTAGE > /dev/null
+          curl -sSf "${PAGE_URL%/}/fr/" | grep 'Maxime Nathan Lestage' > /dev/null
           # Répondre ne suffit pas : ce doit être la version que l'on vient de construire.
           for attempt in $(seq 20); do
             online=$(curl -sSf "${PAGE_URL%/}/sw.js?run=$GITHUB_RUN_ID-$attempt" | sha256sum | cut -d ' ' -f 1)

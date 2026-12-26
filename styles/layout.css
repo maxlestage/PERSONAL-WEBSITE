@@ -45,6 +45,7 @@
   line-height: 1;
   letter-spacing: -0.01em;
   text-decoration: none;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -76,6 +77,11 @@
   background: var(--veil);
   -webkit-backdrop-filter: saturate(140%) blur(14px);
   backdrop-filter: saturate(140%) blur(14px);
+}
+
+/* Le nom complet tient à côté des boutons dès 320 px. */
+.site-header .brand {
+  font-size: clamp(0.72rem, 3.6vw, 1.1rem);
 }
 
 .header-row {
@@ -353,7 +359,7 @@
   counter-reset: card;
 }
 
-.grid + p {
+.more {
   margin-top: 24px;
 }
 
@@ -409,6 +415,10 @@
   padding-block: 40px;
 }
 
+.footer-grid .brand {
+  font-size: 0.9rem;
+}
+
 .footer-title {
   margin-bottom: 10px;
   color: var(--footer-accent);
@@ -451,7 +461,7 @@
   max-width: 100%;
   padding-block: 0;
   overflow: clip;
-  font-size: clamp(1.9rem, 10vw, 7.7rem);
+  font-size: clamp(1.25rem, 6.6vw, 5.1rem);
   letter-spacing: -0.04em;
 }
 

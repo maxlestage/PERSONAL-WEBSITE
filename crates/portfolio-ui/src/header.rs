@@ -2,6 +2,7 @@
 
 use paquets::prelude::*;
 use portfolio_core::Section;
+use portfolio_core::config::SITE_NAME;
 use portfolio_i18n::Locale;
 
 use crate::layout::Ctx;
@@ -12,8 +13,7 @@ pub fn site_header(ctx: &Ctx<'_>) -> Element {
     let brand = a()
         .class("brand")
         .href(ctx.section_link(Section::Home))
-        .text("MAXIME")
-        .child(span().class("brand-last").text(" LESTAGE"));
+        .text(SITE_NAME);
     let menu = button()
         .class("menu-button")
         .attr("type", "button")

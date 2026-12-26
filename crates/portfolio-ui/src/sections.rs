@@ -8,8 +8,9 @@ use portfolio_core::{Route, Section};
 
 use crate::cards::{article_grid, category_name, project_grid, status_name};
 use crate::components::article::article_content;
-use crate::components::cv::{cv_details, cv_profile, cv_steps};
-use crate::components::hero::{hero_section, marquee};
+use crate::components::cv::{cv_details, cv_profile};
+use crate::components::hero::hero_section;
+use crate::components::home::home_content;
 use crate::components::message::{not_found_page, offline_page};
 use crate::components::project::project_details;
 use crate::components::technology::{badges, technology_grid};
@@ -21,19 +22,6 @@ use crate::layout::{Ctx, unavailable_notice};
 
 /// Le chemin de l'index JSON du catalogue.
 pub const CATALOG_INDEX: &str = "/projects.json";
-
-/// Les technologies de l'accueil.
-const HOME_TECHNOLOGIES: [&str; 6] = [
-    "Rust",
-    "RYTHME",
-    "Paquets",
-    "WebAssembly",
-    "Linux",
-    "Compilers",
-];
-
-/// Le nombre de projets de la sélection d'accueil.
-const HOME_PROJECTS: usize = 4;
 
 /// Le contenu de la route, ou `None` s'il n'existe pas.
 pub fn content(ctx: &Ctx<'_>) -> Option<Element> {
@@ -70,51 +58,7 @@ fn titled(ctx: &Ctx<'_>, section: Section) -> Element {
 }
 
 fn home(ctx: &Ctx<'_>) -> Element {
-    let selection = ctx
-        .content
-        .projects
-        .iter()
-        .filter(|p| p.featured)
-        .take(HOME_PROJECTS);
-    let shortcuts = [
-        Section::About,
-        Section::Ecosystem,
-        Section::Journal,
-        Section::Contact,
-    ]
-    .map(|section| {
-        li().class("card")
-            .child(
-                h2().class("card-title").child(
-                    a().href(ctx.section_link(section))
-                        .text(ctx.section_name(section)),
-                ),
-            )
-            .child(p().text(ctx.section_lead(section)))
-    });
-    let selected = section()
-        .class("block")
-        .child(h2().attr("lang", "en").text("Selected projects"))
-        .child(project_grid(ctx, selection, "h3"))
-        .child(
-            p().child(
-                a().class("button")
-                    .href(ctx.section_link(Section::Projects))
-                    .text(ctx.t().all_projects),
-            ),
-        );
-    let details = div()
-        .class("container")
-        .child(selected)
-        .child(block(
-            ctx.section_name(Section::Technologies),
-            badges(HOME_TECHNOLOGIES),
-        ))
-        .child(ul().class("grid block").children(shortcuts));
-    div()
-        .child(hero_section(ctx))
-        .child(marquee(&HOME_TECHNOLOGIES))
-        .child(details)
+    div().child(hero_section(ctx)).child(home_content(ctx))
 }
 
 fn about(ctx: &Ctx<'_>) -> Option<Element> {
@@ -150,11 +94,10 @@ fn about(ctx: &Ctx<'_>) -> Option<Element> {
 fn career(ctx: &Ctx<'_>) -> Element {
     let t = ctx.t();
     let cv = &ctx.content.cv;
-    let other = cv_steps(ctx, &cv.other_experiences);
+    let other = timeline(ctx, &cv.other_experiences);
     titled(ctx, Section::Career)
-        .child(block(t.experience, cv_steps(ctx, &cv.experiences)))
-        .child(block(t.education, cv_steps(ctx, &cv.education)))
-        .child(block(t.milestones, timeline(ctx)))
+        .child(block(t.experience, timeline(ctx, &cv.experiences)))
+        .child(block(t.education, timeline(ctx, &cv.education)))
         .child(block(t.other_experience, other))
 }
 

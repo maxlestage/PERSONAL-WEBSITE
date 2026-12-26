@@ -1,66 +1,41 @@
-//! Le parcours : `content/profile/timeline.json`.
+//! Les étapes du parcours : les postes et les formations du CV.
 
-use std::path::Path;
-
-use portfolio_core::{Error, Result, check_external_url};
+use portfolio_core::Result;
 use serde::Deserialize;
 
-use crate::{Translations, check_date, check_text, file_name, parse_json, read};
+use crate::check_text;
+use crate::cv::Text;
 
-/// Une étape du parcours, toujours accompagnée d'une source vérifiable.
+/// Un poste ou une formation.
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct TimelineEntry {
-    /// `AAAA-MM-JJ`, ou absente quand la source ne la donne pas.
+pub struct Step {
+    /// L'entreprise ou l'école : un nom propre, commun aux trois langues.
+    pub organization: String,
+    pub role: Text,
+    pub period: Text,
     #[serde(default)]
-    pub date: Option<String>,
-    pub source: String,
-    pub translations: Translations<TimelineText>,
+    pub location: Option<Text>,
+    #[serde(default)]
+    pub details: Vec<Text>,
+    #[serde(default)]
+    pub stack: Vec<String>,
 }
 
-/// Les textes d'une étape dans une langue.
-#[derive(Clone, Debug, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct TimelineText {
-    pub title: String,
-    pub text: String,
-}
-
-/// Lit le parcours et valide tous ses champs.
-pub fn parse(file: &str, json: &str) -> Result<Vec<TimelineEntry>> {
-    let timeline: Vec<TimelineEntry> = parse_json(file, json)?;
-    for entry in &timeline {
-        if let Some(date) = &entry.date {
-            check_date(file, date)?;
+impl Step {
+    pub(crate) fn check(&self, file: &str) -> Result<()> {
+        check_text(file, "organization", &self.organization)?;
+        self.role.check(file, "role")?;
+        self.period.check(file, "period")?;
+        if let Some(location) = &self.location {
+            location.check(file, "location")?;
         }
-        check_external_url(&entry.source)?;
-        if entry.translations.iter().next().is_none() {
-            return Err(Error::content(file, "aucune traduction"));
+        for detail in &self.details {
+            detail.check(file, "details")?;
         }
-        for (_, text) in entry.translations.iter() {
-            check_text(file, "title", &text.title)?;
-            check_text(file, "text", &text.text)?;
+        for name in &self.stack {
+            check_text(file, "stack", name)?;
         }
-    }
-    Ok(timeline)
-}
-
-pub(crate) fn load(path: &Path) -> Result<Vec<TimelineEntry>> {
-    parse(&file_name(path), &read(path)?)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn every_step_needs_a_source() {
-        let valid = r#"[{
-            "source": "https://github.com/maxlestage",
-            "translations": { "fr": { "title": "a", "text": "b" } }
-        }]"#;
-        assert_eq!(parse("t.json", valid).unwrap().len(), 1);
-        let without = valid.replace("\"source\": \"https://github.com/maxlestage\",", "");
-        assert!(parse("t.json", &without).is_err());
+        Ok(())
     }
 }

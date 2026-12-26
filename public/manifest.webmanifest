@@ -1,7 +1,7 @@
 {
   "id": "{{base}}",
-  "name": "MAXIME LESTAGE",
-  "short_name": "M. LESTAGE",
+  "name": "Maxime Nathan Lestage",
+  "short_name": "MN Lestage",
   "description": "Personal Engineering Portfolio",
   "start_url": "{{base}}",
   "scope": "{{base}}",

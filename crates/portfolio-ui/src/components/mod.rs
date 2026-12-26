@@ -3,6 +3,7 @@
 pub mod article;
 pub mod cv;
 pub mod hero;
+pub mod home;
 pub mod message;
 pub mod project;
 pub mod technology;
