@@ -18,13 +18,6 @@ pub fn timeline(ctx: &Ctx<'_>, steps: &[Step]) -> Element {
     ol().class("timeline").children(items)
 }
 
-/// La même chronologie en bref, sans le détail des missions.
-pub fn timeline_summary(ctx: &Ctx<'_>, steps: &[Step]) -> Element {
-    let item = |step: &Step| step_head(ctx, step).children(step_stack(step));
-    let items: Vec<Element> = steps.iter().map(item).collect();
-    ol().class("timeline").children(items)
-}
-
 /// La période, l'intitulé et le lieu.
 fn step_head(ctx: &Ctx<'_>, step: &Step) -> Element {
     let text = |text: &Text| text.get(ctx.locale).to_owned();

@@ -1,6 +1,6 @@
 //! Les textes français.
 
-use crate::Texts;
+use crate::{Headlines, Texts};
 
 pub(crate) static TEXTS: Texts = Texts {
     sections: [
@@ -52,9 +52,24 @@ pub(crate) static TEXTS: Texts = Texts {
     back_to_top: "Retour en haut",
     breadcrumb: "Fil d'Ariane",
     new_tab: "nouvel onglet",
+    headlines: Headlines {
+        profile: "La rigueur de l'atelier, appliquée au code.",
+        experience: "Trois ans de R&D chez Orange, et ce qui m'y a mené.",
+        before: "Avant le code, l'atelier.",
+        education: "Apprendre en travaillant.",
+        skills: "Rust d'abord, et de quoi aller de l'API à l'interface.",
+        projects: "Des projets personnels, du langage au déploiement.",
+        approach: "Partir du problème, descendre jusqu'à sa cause.",
+        strengths: "Ce que j'apporte à une équipe.",
+        languages: "Deux langues et deux passions.",
+        journal: "Ce que j'apprends, mis par écrit.",
+        contact: "Parlons-en.",
+    },
+    curriculum: "Curriculum vitae",
+    read_cv: "Lire mon CV",
+    also: "Et aussi",
     hero_lead: "Ingénieur R&D. Je conçois des langages, des compilateurs et des outils logiciels indépendants.",
     hero_projects: "Découvrir mes projets",
-    hero_career: "Mon parcours",
     all_projects: "Tous les projets",
     search: "Rechercher un projet",
     technology: "Technologie",
@@ -90,14 +105,10 @@ pub(crate) static TEXTS: Texts = Texts {
     profile: "Profil",
     experience: "Expérience professionnelle",
     education: "Formation",
-    job: "Métier",
-    latest_position: "Dernier poste",
     more_about: "Mieux me connaître",
-    other_projects: "Autres projets",
     full_career: "Voir tout le parcours",
     all_technologies: "Toutes les technologies",
     all_articles: "Tous les articles",
-    shortcuts: "Accès rapides",
     other_experience: "Autres expériences",
     strengths: "Atouts",
     spoken_languages: "Langues",

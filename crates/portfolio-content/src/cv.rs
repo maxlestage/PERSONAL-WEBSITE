@@ -50,6 +50,10 @@ pub struct Detail {
 pub struct Cv {
     pub title: Text,
     pub summary: Text,
+    /// Le parcours en un paragraphe.
+    pub background: Text,
+    /// Les métiers exercés avant le logiciel.
+    pub before_software: Text,
     pub notes: Vec<Text>,
     pub facts: Vec<Detail>,
     pub experiences: Vec<Step>,
@@ -65,6 +69,8 @@ pub fn parse(file: &str, json: &str) -> Result<Cv> {
     let cv: Cv = parse_json(file, json)?;
     cv.title.check(file, "title")?;
     cv.summary.check(file, "summary")?;
+    cv.background.check(file, "background")?;
+    cv.before_software.check(file, "before_software")?;
     for note in &cv.notes {
         note.check(file, "notes")?;
     }
@@ -94,6 +100,8 @@ mod tests {
     const VALID: &str = r#"{
         "title": { "fr": "a", "en": "b", "es": "c" },
         "summary": { "fr": "a", "en": "b", "es": "c" },
+        "background": { "fr": "a", "en": "b", "es": "c" },
+        "before_software": { "fr": "a", "en": "b", "es": "c" },
         "notes": [], "facts": [], "strengths": [], "languages": [], "interests": [],
         "experiences": [{
             "organization": "Orange",

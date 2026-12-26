@@ -351,6 +351,10 @@
   margin-bottom: clamp(20px, 4vw, 36px);
 }
 
+.home .block {
+  margin-top: clamp(64px, 12vw, 130px);
+}
+
 /* Une grille réglée : les cartes partagent leurs filets. */
 .grid {
   display: grid;

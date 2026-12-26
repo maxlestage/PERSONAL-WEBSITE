@@ -62,8 +62,10 @@ async fn nobody_gets_lost() {
             .map(|tag| tag.attribute("id").unwrap())
             .collect();
         assert_eq!(parts.len(), 11);
-        // L'accueil présente chaque projet, en carte ou en ligne.
+        // Chaque partie s'ouvre par son repère et une phrase.
         let html = read(&Route::Section(Section::Home).path(locale));
+        assert_eq!(html.matches("class=\"intro\"").count(), 11);
+        // L'accueil présente chaque projet, avec sa description.
         let main = html.split_once("<footer").unwrap().0;
         for project in &content.projects {
             let text = project.translations.exact(locale).unwrap();

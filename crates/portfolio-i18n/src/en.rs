@@ -1,6 +1,6 @@
 //! Les textes anglais.
 
-use crate::Texts;
+use crate::{Headlines, Texts};
 
 pub(crate) static TEXTS: Texts = Texts {
     sections: [
@@ -52,9 +52,24 @@ pub(crate) static TEXTS: Texts = Texts {
     back_to_top: "Back to top",
     breadcrumb: "Breadcrumb",
     new_tab: "new tab",
+    headlines: Headlines {
+        profile: "Workshop rigour, applied to code.",
+        experience: "Three years of R&D at Orange, and what led me there.",
+        before: "Before code, the workshop.",
+        education: "Learning while working.",
+        skills: "Rust first, and what it takes to go from API to interface.",
+        projects: "Personal projects, from language to deployment.",
+        approach: "Start from the problem, go down to its cause.",
+        strengths: "What I bring to a team.",
+        languages: "Two languages and two passions.",
+        journal: "What I learn, in writing.",
+        contact: "Let's talk.",
+    },
+    curriculum: "Curriculum vitae",
+    read_cv: "Read my CV",
+    also: "And also",
     hero_lead: "R&D engineer. I design independent languages, compilers and software tools.",
     hero_projects: "Explore my projects",
-    hero_career: "My career",
     all_projects: "All projects",
     search: "Search for a project",
     technology: "Technology",
@@ -90,14 +105,10 @@ pub(crate) static TEXTS: Texts = Texts {
     profile: "Profile",
     experience: "Professional experience",
     education: "Education",
-    job: "Role",
-    latest_position: "Latest position",
     more_about: "More about me",
-    other_projects: "Other projects",
     full_career: "See my full career",
     all_technologies: "All technologies",
     all_articles: "All articles",
-    shortcuts: "Quick links",
     other_experience: "Other experience",
     strengths: "Strengths",
     spoken_languages: "Languages",

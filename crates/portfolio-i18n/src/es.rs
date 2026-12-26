@@ -1,6 +1,6 @@
 //! Les textes espagnols.
 
-use crate::Texts;
+use crate::{Headlines, Texts};
 
 pub(crate) static TEXTS: Texts = Texts {
     sections: [
@@ -52,9 +52,24 @@ pub(crate) static TEXTS: Texts = Texts {
     back_to_top: "Volver arriba",
     breadcrumb: "Ruta de navegación",
     new_tab: "nueva pestaña",
+    headlines: Headlines {
+        profile: "El rigor del taller, aplicado al código.",
+        experience: "Tres años de I+D en Orange, y lo que me llevó hasta allí.",
+        before: "Antes del código, el taller.",
+        education: "Aprender trabajando.",
+        skills: "Rust primero, y lo necesario para ir de la API a la interfaz.",
+        projects: "Proyectos personales, del lenguaje al despliegue.",
+        approach: "Partir del problema y bajar hasta su causa.",
+        strengths: "Lo que aporto a un equipo.",
+        languages: "Dos idiomas y dos pasiones.",
+        journal: "Lo que aprendo, por escrito.",
+        contact: "Hablemos.",
+    },
+    curriculum: "Curriculum vitae",
+    read_cv: "Leer mi CV",
+    also: "Y también",
     hero_lead: "Ingeniero de I+D. Diseño lenguajes, compiladores y herramientas de software independientes.",
     hero_projects: "Descubrir mis proyectos",
-    hero_career: "Mi trayectoria",
     all_projects: "Todos los proyectos",
     search: "Buscar un proyecto",
     technology: "Tecnología",
@@ -90,14 +105,10 @@ pub(crate) static TEXTS: Texts = Texts {
     profile: "Perfil",
     experience: "Experiencia profesional",
     education: "Formación",
-    job: "Profesión",
-    latest_position: "Último puesto",
     more_about: "Conocerme mejor",
-    other_projects: "Otros proyectos",
     full_career: "Ver toda mi trayectoria",
     all_technologies: "Todas las tecnologías",
     all_articles: "Todos los artículos",
-    shortcuts: "Accesos rápidos",
     other_experience: "Otras experiencias",
     strengths: "Fortalezas",
     spoken_languages: "Idiomas",

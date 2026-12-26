@@ -9,6 +9,16 @@
     "en": "Full-stack software engineer with an R&D background at Orange. I design and build web and mobile applications end to end, from the API to the interface, with a strong focus on code quality and user experience. Preferred technologies: Rust, Node.js and React.js.",
     "es": "Ingeniero de software full-stack con experiencia en la I+D de Orange. Diseño y desarrollo aplicaciones web y móviles de principio a fin, de la API a la interfaz, con especial atención a la calidad del código y a la experiencia de usuario. Tecnologías preferidas: Rust, Node.js y React.js."
   },
+  "background": {
+    "fr": "Mon parcours est atypique. J'ai commencé dans l'industrie, en chaudronnerie puis en ajustage aéronautique, avant de me former au développement web et de passer trois ans en ingénierie logicielle chez Orange.",
+    "en": "My path is an unusual one. I started in industry, in metalwork and then aeronautical fitting, before training in web development and spending three years in software engineering at Orange.",
+    "es": "Mi trayectoria es atípica. Empecé en la industria, en calderería y después en ajuste aeronáutico, antes de formarme en desarrollo web y pasar tres años en ingeniería de software en Orange."
+  },
+  "before_software": {
+    "fr": "J'ai appris la chaudronnerie et la soudure en stage, puis en alternance pour un Bac Pro TCI. J'ai ensuite travaillé en intérim dans l'industrie, comme ajusteur aéronautique, chaudronnier, manutentionnaire et magasinier, et dans la vente et la restauration. Ces métiers m'ont appris à apprendre vite et m'ont donné le sens du concret.",
+    "en": "I learned metalwork and welding through internships, then an apprenticeship for a vocational diploma. I went on to work as a temp in industry, as an aeronautical fitter, boilermaker, handler and warehouse operative, and in retail and food service. These jobs taught me to learn fast and to stay practical.",
+    "es": "Aprendí calderería y soldadura en prácticas, y luego en alternancia para un bachillerato profesional TCI. Después trabajé de forma temporal en la industria, como ajustador aeronáutico, calderero, mozo de carga y operario de almacén, y en la venta y la restauración. Estos oficios me enseñaron a aprender rápido y me dieron sentido práctico."
+  },
   "notes": [
     {
       "fr": "Trois ans d'ingénierie logicielle chez Orange, après un parcours atypique commencé dans l'industrie : la rigueur de l'atelier, appliquée au code.",
@@ -41,6 +51,11 @@
       },
       "period": { "fr": "oct. 2022 — oct. 2025", "en": "Oct. 2022 — Oct. 2025", "es": "oct. 2022 — oct. 2025" },
       "location": { "fr": "Pessac, France", "en": "Pessac, France", "es": "Pessac, Francia" },
+      "story": {
+        "fr": "Pendant trois ans, j'ai travaillé dans une équipe de recherche et développement d'Orange, à Pessac. J'y ai conçu et développé des fonctionnalités full-stack : les API en Node.js avec Express.js, l'accès aux données avec l'ORM Prisma.js, et les interfaces web en Vue.js, du composant à l'intégration avec les API.",
+        "en": "For three years, I worked in a research and development team at Orange, in Pessac. I designed and built full-stack features there: the APIs in Node.js with Express.js, data access with the Prisma.js ORM, and the web interfaces in Vue.js, from components to API integration.",
+        "es": "Durante tres años trabajé en un equipo de investigación y desarrollo de Orange, en Pessac. Allí diseñé y desarrollé funcionalidades full-stack: las API en Node.js con Express.js, el acceso a los datos con el ORM Prisma.js y las interfaces web en Vue.js, del componente a la integración con las API."
+      },
       "details": [
         {
           "fr": "Conception et développement de fonctionnalités full-stack au sein d'une équipe de recherche et développement.",
@@ -69,6 +84,11 @@
       },
       "period": { "fr": "mars 2022 — avr. 2022", "en": "Mar. 2022 — Apr. 2022", "es": "mar. 2022 — abr. 2022" },
       "location": { "fr": "Bassens, France", "en": "Bassens, France", "es": "Bassens, Francia" },
+      "story": {
+        "fr": "Un stage de deux mois sur une application Symfony. J'ai analysé et corrigé ses anomalies, entre Twig, Doctrine et MySQL, et j'ai développé de nouvelles fonctionnalités, en PHP côté serveur et en React.js côté client.",
+        "en": "A two-month internship on a Symfony application. I analysed and fixed its defects, across Twig, Doctrine and MySQL, and developed new features, in PHP on the server and in React.js on the client.",
+        "es": "Unas prácticas de dos meses en una aplicación Symfony. Analicé y corregí sus anomalías, entre Twig, Doctrine y MySQL, y desarrollé nuevas funcionalidades, en PHP en el servidor y en React.js en el cliente."
+      },
       "details": [
         {
           "fr": "Analyse et correction d'anomalies sur une application Symfony (Twig, Doctrine, MySQL).",
@@ -92,6 +112,11 @@
       },
       "period": { "fr": "nov. 2020 — nov. 2021", "en": "Nov. 2020 — Nov. 2021", "es": "nov. 2020 — nov. 2021" },
       "location": { "fr": "Anglet, France", "en": "Anglet, France", "es": "Anglet, Francia" },
+      "story": {
+        "fr": "Un an d'alternance, en même temps que mon diplôme de développeur web. J'ai développé des applications en Ruby on Rails, déployées sur Heroku, et je suis monté en compétences vite et en autonomie sur Ruby et JavaScript.",
+        "en": "A one-year apprenticeship, alongside my web developer diploma. I developed Ruby on Rails applications, deployed on Heroku, and built up my skills in Ruby and JavaScript quickly and independently.",
+        "es": "Un año de formación en alternancia, a la vez que mi título de desarrollador web. Desarrollé aplicaciones en Ruby on Rails, desplegadas en Heroku, y aprendí Ruby y JavaScript de forma rápida y autónoma."
+      },
       "details": [
         {
           "fr": "Développement d'applications web en Ruby on Rails, déployées sur Heroku.",
@@ -115,6 +140,11 @@
       },
       "period": { "fr": "févr. 2020 — juin 2020", "en": "Feb. 2020 — Jun. 2020", "es": "feb. 2020 — jun. 2020" },
       "location": { "fr": "Anglet, France", "en": "Anglet, France", "es": "Anglet, Francia" },
+      "story": {
+        "fr": "Mon premier stage dans le web. J'ai intégré et mis à jour des sites de clients en PHP et Bootstrap, optimisé leurs contenus pour le référencement naturel, et suivi la relation avec les clients et les prospects.",
+        "en": "My first web internship. I integrated and updated client websites with PHP and Bootstrap, optimised their content for organic search, and managed relationships with clients and prospects.",
+        "es": "Mis primeras prácticas en la web. Integré y actualicé sitios de clientes con PHP y Bootstrap, optimicé sus contenidos para el posicionamiento natural y seguí la relación con los clientes y los clientes potenciales."
+      },
       "details": [
         {
           "fr": "Intégration et mise à jour de sites web clients en PHP et Bootstrap.",
@@ -145,6 +175,11 @@
       },
       "period": { "fr": "sept. 2022 — oct. 2025", "en": "Sep. 2022 — Oct. 2025", "es": "sept. 2022 — oct. 2025" },
       "location": { "fr": "Bordeaux, France", "en": "Bordeaux, France", "es": "Burdeos, Francia" },
+      "story": {
+        "fr": "Un cursus tourné vers le web et le mobile : applications natives en Kotlin pour Android et en Swift pour iOS, interfaces avancées avec React.js, Recoil.js et React Router, API en Node.js avec Express.js et en Rust avec Axum et Salvo, applications de bureau avec Electron.js.",
+        "en": "A programme focused on web and mobile: native applications in Kotlin for Android and in Swift for iOS, advanced interfaces with React.js, Recoil.js and React Router, APIs in Node.js with Express.js and in Rust with Axum and Salvo, and desktop applications with Electron.js.",
+        "es": "Una formación orientada a la web y al móvil: aplicaciones nativas en Kotlin para Android y en Swift para iOS, interfaces avanzadas con React.js, Recoil.js y React Router, API en Node.js con Express.js y en Rust con Axum y Salvo, y aplicaciones de escritorio con Electron.js."
+      },
       "details": [
         {
           "fr": "Développement mobile natif : Kotlin (Android) et Swift (iOS).",
@@ -173,6 +208,11 @@
       "role": { "fr": "Full Stack Open", "en": "Full Stack Open", "es": "Full Stack Open" },
       "period": { "fr": "depuis mars 2022", "en": "since Mar. 2022", "es": "desde marzo de 2022" },
       "location": { "fr": "À distance", "en": "Remote", "es": "A distancia" },
+      "story": {
+        "fr": "La formation en ligne de l'université d'Helsinki au développement web moderne en JavaScript : applications monopages avec React.js, API avec Node.js et Express.js.",
+        "en": "The University of Helsinki's online course in modern JavaScript web development: single-page applications with React.js, APIs with Node.js and Express.js.",
+        "es": "La formación en línea de la Universidad de Helsinki en desarrollo web moderno con JavaScript: aplicaciones de una sola página con React.js, API con Node.js y Express.js."
+      },
       "details": [
         {
           "fr": "Développement web moderne en JavaScript : applications monopages React.js et API Node.js / Express.js.",
@@ -190,6 +230,11 @@
       },
       "period": { "fr": "nov. 2020 — nov. 2021", "en": "Nov. 2020 — Nov. 2021", "es": "nov. 2020 — nov. 2021" },
       "location": { "fr": "À distance", "en": "Remote", "es": "A distancia" },
+      "story": {
+        "fr": "Un diplôme de niveau Bac+2 enregistré au RNCP (fiche RNCP32173), que j'ai préparé en alternance chez SportPXL.",
+        "en": "A diploma registered with the French RNCP (RNCP32173), two years above the baccalauréat, which I earned through an apprenticeship at SportPXL.",
+        "es": "Un título de dos años de estudios superiores registrado en el RNCP francés (ficha RNCP32173), que preparé en alternancia en SportPXL."
+      },
       "details": [
         {
           "fr": "Diplôme enregistré au RNCP (fiche RNCP32173), préparé en alternance chez SportPXL.",

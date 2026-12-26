@@ -30,7 +30,7 @@
   /* L'accueil s'installe : la devise, puis l'accroche, les accès et les projets. */
   .hero-cols,
   .hero .actions,
-  .strip li {
+  .strip > li {
     animation: rise 0.7s var(--ease) both;
   }
 
@@ -42,20 +42,16 @@
     animation-delay: 0.3s;
   }
 
-  .strip li:nth-child(1) {
+  .strip > li:nth-child(1) {
     animation-delay: 0.35s;
   }
 
-  .strip li:nth-child(2) {
+  .strip > li:nth-child(2) {
     animation-delay: 0.4s;
   }
 
-  .strip li:nth-child(3) {
+  .strip > li:nth-child(3) {
     animation-delay: 0.45s;
-  }
-
-  .strip li:nth-child(n + 4) {
-    animation-delay: 0.5s;
   }
 
   .page-head > * {
@@ -63,7 +59,7 @@
   }
 
   /* La partie que l'on vient d'ouvrir depuis le sommaire se signale. */
-  .block:target > h2 {
+  .block:target h2 {
     animation: arrive 1.2s var(--ease);
   }
 
@@ -97,6 +93,11 @@
 
     /* Chaque partie arrive avec le défilement, ses cartes une à une. */
     .block > h2,
+    .intro h2,
+    .quote,
+    .entry,
+    .records li,
+    .brief li,
     .figures > div,
     .home-summary li,
     .card,

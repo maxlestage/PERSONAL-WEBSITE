@@ -66,6 +66,33 @@ async fn the_whole_cv_is_published_in_three_languages() {
             }
         }
 
+        // L'accueil est le CV rédigé : le profil, chaque poste raconté et chaque compétence.
+        let home = page(Section::Home);
+        let mut texts = vec![&cv.title, &cv.summary, &cv.background, &cv.before_software];
+        for step in cv.experiences.iter().chain(&cv.education) {
+            texts.extend([&step.role, &step.period, step.story.as_ref().unwrap()]);
+            texts.extend(&step.location);
+            assert!(home.contains(&step.organization));
+        }
+        for step in &cv.other_experiences {
+            texts.extend([&step.role, &step.period]);
+            assert!(home.contains(&step.organization));
+        }
+        for detail in cv.strengths.iter().chain(&cv.languages) {
+            texts.extend([&detail.name, &detail.text]);
+        }
+        texts.extend(&cv.interests);
+        check(&home, texts);
+        for group in &content.technologies {
+            assert!(home.contains(&group.items.join(", ")), "{}", group.id);
+        }
+        // Le titre de la page est le nom.
+        let title = home.split("<h1").nth(1).unwrap();
+        let title = title.split("</h1>").next().unwrap();
+        for word in content.profile.name.split(' ') {
+            assert!(title.contains(word), "{word}");
+        }
+
         let about = page(Section::About);
         let mut texts = vec![&cv.title, &cv.summary];
         texts.extend(&cv.notes);

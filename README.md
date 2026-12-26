@@ -33,6 +33,11 @@ Le site reprend l'apparence de <https://maxlestage.github.io/RYVEX/fr/> : papier
 s'ouvre ainsi. Le bouton de thème passe au graphite `#090a10`, avec le violet `#8b5cf6` et
 le bleu `#38bdf8`, sans changer les formes.
 
+L'accueil est le CV rédigé, dans la composition de l'accueil de RYVEX : le nom en grand,
+la bande sombre, les chiffres, le bandeau, puis onze parties ouvertes par un repère (`§01`)
+et une phrase. Ses textes viennent de `content/profile/` ; les phrases d'ouverture sont dans
+`Headlines` (`crates/portfolio-i18n`). La page s'imprime comme un CV.
+
 Toutes les couleurs sont dans `styles/tokens.css`. `tests/accessibility.rs` vérifie leurs
 valeurs et leurs contrastes, `tests/identity.rs` leur présence sur chaque page publiée.
 

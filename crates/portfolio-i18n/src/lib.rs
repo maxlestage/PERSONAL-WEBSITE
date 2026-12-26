@@ -31,9 +31,13 @@ pub struct Texts {
     pub back_to_top: &'static str,
     pub breadcrumb: &'static str,
     pub new_tab: &'static str,
+    pub headlines: Headlines,
+    pub curriculum: &'static str,
+    pub read_cv: &'static str,
+    /// Annonce les projets qui ne sont pas mis en avant.
+    pub also: &'static str,
     pub hero_lead: &'static str,
     pub hero_projects: &'static str,
-    pub hero_career: &'static str,
     pub all_projects: &'static str,
     pub search: &'static str,
     pub technology: &'static str,
@@ -71,14 +75,10 @@ pub struct Texts {
     pub profile: &'static str,
     pub experience: &'static str,
     pub education: &'static str,
-    pub job: &'static str,
-    pub latest_position: &'static str,
     pub more_about: &'static str,
-    pub other_projects: &'static str,
     pub full_career: &'static str,
     pub all_technologies: &'static str,
     pub all_articles: &'static str,
-    pub shortcuts: &'static str,
     pub other_experience: &'static str,
     pub strengths: &'static str,
     pub spoken_languages: &'static str,
@@ -106,6 +106,22 @@ pub struct Texts {
     pub credits_text: &'static str,
     pub licenses: &'static str,
     pub licenses_text: &'static str,
+}
+
+/// La phrase qui ouvre chaque partie du CV de l'accueil.
+#[derive(Debug)]
+pub struct Headlines {
+    pub profile: &'static str,
+    pub experience: &'static str,
+    pub before: &'static str,
+    pub education: &'static str,
+    pub skills: &'static str,
+    pub projects: &'static str,
+    pub approach: &'static str,
+    pub strengths: &'static str,
+    pub languages: &'static str,
+    pub journal: &'static str,
+    pub contact: &'static str,
 }
 
 impl Locale {

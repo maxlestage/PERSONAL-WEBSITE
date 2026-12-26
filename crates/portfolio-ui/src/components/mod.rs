@@ -6,6 +6,7 @@ pub mod hero;
 pub mod home;
 pub mod message;
 pub mod project;
+pub mod resume;
 pub mod technology;
 pub mod timeline;
 

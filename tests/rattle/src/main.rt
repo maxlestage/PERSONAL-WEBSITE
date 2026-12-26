@@ -373,10 +373,12 @@ fn foot(page: &[u8], from: usize, end: usize) -> u8 {
 }
 
 fn home(page: &[u8], from: usize, end: usize) -> u8 {
-    let parts = b"profil approche projets autres-projets parcours formation atouts technologies journal contact plan";
+    let parts = b"profil parcours avant formation technologies projets approche atouts langues journal contact";
     rule(has_parts(page, from, end, parts), b"une partie de l'accueil ou son lien manque\n")
         + rule(count(page, from, end, b"class=\"block\"") == 11, b"l'accueil doit avoir 11 parties\n")
         + rule(has(page, from, end, b"class=\"figures\""), b"l'accueil n'a pas ses chiffres\n")
+        + rule(count(page, from, end, b"class=\"entry\"") >= 13, b"le CV n'est pas complet\n")
+        + rule(count(page, from, end, b"class=\"intro\"") == 11, b"une partie n'a pas sa phrase\n")
 }
 
 /// Ailleurs que sur l'accueil : le fil d'Ariane et la page suivante.

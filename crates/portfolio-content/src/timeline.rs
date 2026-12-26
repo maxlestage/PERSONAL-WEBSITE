@@ -16,6 +16,9 @@ pub struct Step {
     pub period: Text,
     #[serde(default)]
     pub location: Option<Text>,
+    /// Le poste raconté en quelques phrases, pour l'accueil.
+    #[serde(default)]
+    pub story: Option<Text>,
     #[serde(default)]
     pub details: Vec<Text>,
     #[serde(default)]
@@ -29,6 +32,9 @@ impl Step {
         self.period.check(file, "period")?;
         if let Some(location) = &self.location {
             location.check(file, "location")?;
+        }
+        if let Some(story) = &self.story {
+            story.check(file, "story")?;
         }
         for detail in &self.details {
             detail.check(file, "details")?;
