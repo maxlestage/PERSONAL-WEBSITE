@@ -78,13 +78,12 @@
   flex: 1 1 220px;
 }
 
-/* La bande sombre : du langage au déploiement. */
+/* La bande sombre : un accès direct à chaque projet. */
 .strip {
   display: grid;
   margin-top: clamp(34px, 7vw, 64px);
   background: var(--code);
   color: var(--code-fg);
-  counter-reset: step;
 }
 
 .strip li {
@@ -99,19 +98,11 @@
 }
 
 .strip-head {
-  display: flex;
-  gap: 10px;
   margin-bottom: 10px;
   color: var(--code-muted);
   font: 600 0.72rem/1.5 var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.strip-head::before {
-  color: var(--footer-accent);
-  counter-increment: step;
-  content: counter(step, decimal-leading-zero) / "";
 }
 
 .strip a {
@@ -223,13 +214,6 @@
   border-bottom: 1px solid var(--border);
 }
 
-.card::before {
-  color: var(--link);
-  font: 600 0.75rem/1.5 var(--mono);
-  counter-increment: card;
-  content: counter(card, decimal-leading-zero) / "";
-}
-
 .card::after {
   position: absolute;
   top: 0;
@@ -292,8 +276,25 @@
     transform: none;
   }
 
-  .card:hover {
+  .card:hover,
+  .figures > div:has(a):hover {
     background: var(--surface);
+  }
+
+  .home-summary a:hover {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .next li:hover a {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+  }
+
+  .next li:hover .next-title span {
+    transform: translateX(8px);
   }
 
   .card:hover::after {
@@ -366,6 +367,130 @@
 .facts dt a {
   display: inline-block;
   padding-block: 4px;
+}
+
+/* Les nombres de l'accueil : le nombre d'abord, son intitulé dessous. */
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: clamp(40px, 7vw, 72px);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.figures > div {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 18px 22px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.figures dd {
+  font-size: clamp(2.5rem, 10vw, 4rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.figures dt {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.figures dt .muted {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.figures a {
+  color: inherit;
+}
+
+.figures a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+/* Le sommaire de l'accueil : toutes ses parties, à un clic. */
+.home-summary {
+  display: grid;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.home-summary ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-summary a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.925rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.columns {
+  display: grid;
+  gap: 28px 40px;
+}
+
+/* La suite de la lecture, en bas de chaque page. */
+.next {
+  margin-top: clamp(52px, 9vw, 96px);
+}
+
+.next ul {
+  display: grid;
+  margin-top: 14px;
+  border-top: 1px solid var(--text);
+}
+
+.next li {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.next-title {
+  font-size: clamp(1.4rem, 5.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.next-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.next-title a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.next-title span {
+  display: inline-block;
+  margin-left: 0.3em;
+  color: var(--link);
 }
 
 .prose {
@@ -517,7 +642,6 @@
   gap: 30px;
   max-width: 46rem;
   padding-left: 40px;
-  counter-reset: phase;
 }
 
 .timeline::before {
@@ -538,23 +662,18 @@
 
 .timeline > li::before {
   position: absolute;
-  top: 2px;
-  left: -40px;
-  display: grid;
-  place-items: center;
-  width: 23px;
-  height: 23px;
+  top: 5px;
+  left: -35px;
+  width: 13px;
+  height: 13px;
   border: 1px solid var(--text);
   background: var(--bg);
-  font: 700 0.7rem/1 var(--mono);
-  counter-increment: phase;
-  content: counter(phase) / "";
+  content: "";
 }
 
 .timeline > li:first-child::before {
   border-color: var(--accent-fill);
   background: var(--accent-fill);
-  color: var(--on-accent);
 }
 
 .period {

@@ -1,13 +1,24 @@
 /* Des animations CSS courtes, seulement si le visiteur les accepte. Aucune ne tourne
-   en boucle : ce qui bouge longtemps suit le défilement de la page. */
+   en boucle : ce qui bouge longtemps suit le défilement de la page. Rien ne devient
+   transparent : un texte reste lisible à chaque instant de son animation. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 
+  /* D'une page à l'autre, l'en-tête reste en place et le contenu se fond. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: header;
+  }
+
   a,
   button,
-  .card {
+  .card,
+  .figures > div {
     transition:
       color 0.2s ease,
       background-color 0.2s ease,
@@ -15,8 +26,54 @@
   }
 
   .button::before,
-  .card::after {
+  .card::after,
+  .next-title span,
+  .project-logo {
     transition: transform 0.35s var(--ease);
+  }
+
+  .card:hover .project-logo {
+    transform: rotate(-6deg) scale(1.08);
+  }
+
+  /* L'accueil s'installe : la devise, puis l'accroche, les accès et les projets. */
+  .hero-cols,
+  .hero .actions,
+  .strip li {
+    animation: rise 0.7s var(--ease) both;
+  }
+
+  .hero-cols {
+    animation-delay: 0.2s;
+  }
+
+  .hero .actions {
+    animation-delay: 0.3s;
+  }
+
+  .strip li:nth-child(1) {
+    animation-delay: 0.35s;
+  }
+
+  .strip li:nth-child(2) {
+    animation-delay: 0.4s;
+  }
+
+  .strip li:nth-child(3) {
+    animation-delay: 0.45s;
+  }
+
+  .strip li:nth-child(n + 4) {
+    animation-delay: 0.5s;
+  }
+
+  .page-head > * {
+    animation: rise 0.6s var(--ease) both;
+  }
+
+  /* La partie que l'on vient d'ouvrir depuis le sommaire se signale. */
+  .block:target > h2 {
+    animation: arrive 1.2s var(--ease);
   }
 
   .line-in {
@@ -42,6 +99,46 @@
       animation-range: entry;
     }
 
+    .progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Chaque partie arrive avec le défilement, ses cartes une à une. */
+    .block > h2,
+    .figures > div,
+    .home-summary li,
+    .card,
+    .facts > div,
+    .timeline > li,
+    .bullets li,
+    .next li {
+      animation: arise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    /* Au bout de la page, l'animation doit finir dès que tout est visible. */
+    .footer-grid > * {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry;
+    }
+
+    .timeline::before {
+      transform-origin: top;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
+
+    .footer-giant::after {
+      transform-origin: left;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry;
+    }
+
     .marquee-track {
       animation: slide linear both;
       animation-timeline: scroll(root);
@@ -55,6 +152,37 @@
   @keyframes line-up {
     from {
       transform: translateY(105%);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(28px);
+    }
+  }
+
+  @keyframes arise {
+    from {
+      transform: translateY(64px);
+    }
+  }
+
+  @keyframes progress {
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes arrive {
+    from {
+      transform: translateX(18px);
+      color: var(--link);
     }
   }
 

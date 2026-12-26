@@ -20,7 +20,8 @@ pub fn site_header(ctx: &Ctx<'_>) -> Element {
         .attr("popovertarget", MENU_ID)
         .child(span().class("sr-only").text(ctx.t().menu))
         .child(span().class("menu-icon").attr("aria-hidden", "true"));
-    header().class("site-header").child(
+    let progress = div().class("progress").attr("aria-hidden", "true");
+    header().class("site-header").child(progress).child(
         div()
             .class("container header-row")
             .child(brand)

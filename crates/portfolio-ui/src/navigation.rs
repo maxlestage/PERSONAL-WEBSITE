@@ -5,6 +5,7 @@ use portfolio_core::config::SITE_NAME;
 use portfolio_core::{Route, Section};
 use portfolio_seo::structured_data::trail;
 
+use crate::cards::category_name;
 use crate::header::language_switcher;
 use crate::layout::Ctx;
 
@@ -12,17 +13,30 @@ use crate::layout::Ctx;
 pub const MENU_ID: &str = "mobile-menu";
 
 /// Les sections de la navigation principale.
-pub const MAIN: [Section; 6] = [
+pub const MAIN: [Section; 7] = [
     Section::Home,
     Section::About,
     Section::Projects,
+    Section::Career,
     Section::Technologies,
     Section::Journal,
     Section::Contact,
 ];
 
 /// Les sections accessibles depuis le menu mobile et le pied de page.
-pub const SECONDARY: [Section; 3] = [Section::Ecosystem, Section::Career, Section::Legal];
+pub const SECONDARY: [Section; 2] = [Section::Ecosystem, Section::Legal];
+
+/// L'ordre de lecture proposé en bas de chaque page.
+const READING: [Section; 8] = [
+    Section::Home,
+    Section::About,
+    Section::Projects,
+    Section::Ecosystem,
+    Section::Career,
+    Section::Technologies,
+    Section::Journal,
+    Section::Contact,
+];
 
 /// La section à laquelle la page appartient.
 fn current(route: &Route) -> Option<Section> {
@@ -81,6 +95,60 @@ pub fn mobile_navigation(ctx: &Ctx<'_>) -> Element {
         .child(main_links(ctx))
         .child(section_links(ctx, &SECONDARY))
         .child(foot)
+}
+
+/// Les pages proposées après celle-ci : le projet suivant et la liste des projets, la
+/// liste des articles, ou la section suivante. L'accueil a déjà ses propres accès.
+pub fn next_pages(ctx: &Ctx<'_>) -> Option<Element> {
+    let section_item = |section: Section| {
+        let name = ctx.section_name(section).to_owned();
+        (ctx.section_link(section), name, ctx.section_lead(section))
+    };
+    let items = match ctx.route {
+        Route::Section(Section::Home) | Route::Offline | Route::NotFound => return None,
+        Route::Section(section) => {
+            // Après la dernière page de la lecture, ou hors d'elle, on revient au début.
+            let next = READING
+                .iter()
+                .position(|s| s == section)
+                .and_then(|i| READING.get(i + 1))
+                .copied()
+                .unwrap_or(Section::Home);
+            vec![section_item(next)]
+        }
+        Route::Project(slug) => {
+            let projects = &ctx.content.projects;
+            let at = projects.iter().position(|p| p.slug == *slug)?;
+            let next = &projects[(at + 1) % projects.len()];
+            let link = ctx.link(&Route::Project(next.slug.clone()));
+            let category = category_name(ctx.t(), next.category);
+            vec![
+                (link, next.name.clone(), category),
+                section_item(Section::Projects),
+            ]
+        }
+        Route::Article(_) => vec![
+            section_item(Section::Journal),
+            section_item(Section::Contact),
+        ],
+    };
+    let links: Vec<Element> = items
+        .into_iter()
+        .map(|(href, name, lead)| {
+            let title = p()
+                .class("next-title")
+                .child(a().href(href).text(name))
+                .child(span().attr("aria-hidden", "true").text("→"));
+            li().child(title).child(p().class("muted").text(lead))
+        })
+        .collect();
+    Some(
+        nav()
+            .class("container next")
+            .attr("aria-label", ctx.t().up_next)
+            .child(p().class("eyebrow").text(ctx.t().up_next))
+            .child(ul().children(links)),
+    )
 }
 
 /// Le fil d'Ariane, absent de l'accueil.

@@ -10,6 +10,12 @@
   }
 }
 
+@media (min-width: 30rem) and (max-width: 47.99rem) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (min-width: 40rem) {
   .languages {
     display: inline-flex;
@@ -46,16 +52,23 @@
   }
 
   .strip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .strip li {
-    border-top: 0;
+  .strip li:not(:nth-child(3n + 1)) {
     border-left: 1px solid var(--code-line);
   }
 
-  .strip li:first-child {
-    border-left: 0;
+  .strip li:nth-child(-n + 3) {
+    border-top: 0;
+  }
+
+  .figures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .map {
@@ -67,18 +80,24 @@
     border-left: 1px solid var(--text);
   }
 
+  .next ul {
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    column-gap: 40px;
+  }
+
   .footer-cta {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
   }
 
   .footer-grid {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
     gap: 40px;
   }
 }
 
-@media (min-width: 64rem) {
+/* Les sept liens tiennent à côté du nom et des réglages. */
+@media (min-width: 72rem) {
   .desktop-nav {
     display: block;
   }
@@ -86,7 +105,9 @@
   .menu-button {
     display: none;
   }
+}
 
+@media (min-width: 64rem) {
   /* Deux ou quatre cartes restent par deux : aucune case vide. */
   .grid:not(:has(> :nth-child(2):last-child), :has(> :nth-child(4):last-child), :has(> :only-child)) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -104,6 +125,8 @@
   .site-header,
   .mobile-nav,
   .marquee,
+  .home-summary,
+  .next,
   .site-footer {
     display: none;
   }

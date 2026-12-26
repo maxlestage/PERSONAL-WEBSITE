@@ -19,7 +19,7 @@
       ],
       "problem": "Dépendre d'une grande infrastructure externe limite ce qu'un langage indépendant peut comprendre, adapter et maîtriser dans sa propre chaîne de compilation.",
       "goals": ["Proposer une infrastructure de compilation native en Rust.", "Offrir une alternative à LLVM pour des langages indépendants."],
-      "architecture": ["Une représentation intermédiaire en forme SSA, où chaque valeur est définie une seule fois.", "Une étape d'optimisation qui travaille sur cette représentation.", "Une étape de génération de code natif."],
+      "architecture": ["Une représentation intermédiaire en forme SSA, où chaque valeur est définie une seule fois.", "Un optimiseur qui travaille sur cette représentation.", "Un générateur de code natif."],
       "features": ["Représentation SSA", "Optimisation", "Génération de code"]
     },
     "en": {
@@ -31,7 +31,7 @@
       ],
       "problem": "Depending on a large external infrastructure limits what an independent language can understand, adapt and control in its own toolchain.",
       "goals": ["Provide a native compiler infrastructure in Rust.", "Offer independent languages an alternative to LLVM."],
-      "architecture": ["An intermediate representation in SSA form, where each value is defined exactly once.", "An optimization stage working on that representation.", "A native code generation stage."],
+      "architecture": ["An intermediate representation in SSA form, where each value is defined exactly once.", "An optimizer working on that representation.", "A native code generator."],
       "features": ["SSA representation", "Optimization", "Code generation"]
     },
     "es": {
@@ -43,7 +43,7 @@
       ],
       "problem": "Depender de una gran infraestructura externa limita lo que un lenguaje independiente puede comprender, adaptar y controlar en su propia cadena de compilación.",
       "goals": ["Proponer una infraestructura de compilación nativa en Rust.", "Ofrecer una alternativa a LLVM para lenguajes independientes."],
-      "architecture": ["Una representación intermedia en forma SSA, donde cada valor se define una sola vez.", "Una etapa de optimización que trabaja sobre esa representación.", "Una etapa de generación de código nativo."],
+      "architecture": ["Una representación intermedia en forma SSA, donde cada valor se define una sola vez.", "Un optimizador que trabaja sobre esa representación.", "Un generador de código nativo."],
       "features": ["Representación SSA", "Optimización", "Generación de código"]
     }
   }

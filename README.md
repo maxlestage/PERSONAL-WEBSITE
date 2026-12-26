@@ -113,6 +113,22 @@ ne couvre :
 
 Ces points se vérifient à la main avant d'affirmer la conformité WCAG 2.2 AA.
 
+### Le vérificateur en Rattle
+
+`tests/rattle/` contrôle l'export avec un programme écrit en
+[Rattle](https://github.com/anthropics/rattle) : liens, ancres, balises, pied de page,
+parties de l'accueil, animations et projets que le site tait. Il s'éprouve d'abord sur des
+pages abîmées exprès.
+
+    git clone --depth 1 https://github.com/anthropics/rattle ../rattle
+    tests/rattle/build.sh ../rattle
+    cargo run -p portfolio-build -- --output dist
+    tests/rattle/run.sh dist
+
+La première compilation est longue et demande Linux x86-64. Rattle est un aperçu de
+recherche : ce test se lance à la main et ne bloque pas la CI. Il est compilé sans preuve
+(`--unproved`) ; c'est un test, pas une démonstration.
+
 ## Publication
 
 `.github/workflows/ci.yml` vérifie chaque push et chaque pull request.

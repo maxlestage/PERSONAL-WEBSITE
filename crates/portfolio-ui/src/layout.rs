@@ -9,7 +9,7 @@ use portfolio_seo::{feed, page_meta, seo};
 use crate::footer::site_footer;
 use crate::github::Repositories;
 use crate::header::site_header;
-use crate::navigation::{breadcrumb, mobile_navigation};
+use crate::navigation::{breadcrumb, mobile_navigation, next_pages};
 use crate::sections;
 
 /// Ce dont une page a besoin pour être rendue.
@@ -109,7 +109,8 @@ pub fn page(ctx: &Ctx<'_>) -> Option<Page> {
                 .id("main")
                 .attr("tabindex", "-1")
                 .children(breadcrumb(ctx))
-                .child(content),
+                .child(content)
+                .children(next_pages(ctx)),
         )
         .child(site_footer(ctx));
     let status = if *ctx.route == Route::NotFound {

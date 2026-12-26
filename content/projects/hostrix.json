@@ -14,7 +14,7 @@
       "description": "Plateforme indépendante de déploiement et d'hébergement logiciel.",
       "tags": ["Cloud", "DevOps", "Infrastructure"],
       "story": [
-        "Un logiciel n'est vraiment terminé que lorsqu'il fonctionne ailleurs que sur la machine de son auteur. HOSTRIX s'intéresse à cette dernière étape.",
+        "Un logiciel n'est vraiment terminé que lorsqu'il fonctionne ailleurs que sur la machine de son auteur. HOSTRIX s'intéresse à ce passage de la machine au public.",
         "Le projet réunit déploiement et hébergement dans une même plateforme, avec l'indépendance comme point de départ."
       ],
       "problem": "Passer du code à un service en ligne sans dépendre entièrement d'une plateforme tierce.",
@@ -26,7 +26,7 @@
       "description": "Independent platform for deploying and hosting software.",
       "tags": ["Cloud", "DevOps", "Infrastructure"],
       "story": [
-        "Software is only really finished once it runs somewhere other than its author's machine. HOSTRIX is about that last step.",
+        "Software is only really finished once it runs somewhere other than its author's machine. HOSTRIX is about that move from the machine to the public.",
         "The project brings deployment and hosting together in one platform, with independence as its starting point."
       ],
       "problem": "Going from code to an online service without depending entirely on a third-party platform.",
@@ -38,7 +38,7 @@
       "description": "Plataforma independiente de despliegue y alojamiento de software.",
       "tags": ["Cloud", "DevOps", "Infraestructura"],
       "story": [
-        "Un software solo está realmente terminado cuando funciona fuera de la máquina de su autor. HOSTRIX se ocupa de esa última etapa.",
+        "Un software solo está realmente terminado cuando funciona fuera de la máquina de su autor. HOSTRIX se ocupa de llevarlo de esa máquina al público.",
         "El proyecto reúne despliegue y alojamiento en una misma plataforma, con la independencia como punto de partida."
       ],
       "problem": "Pasar del código a un servicio en línea sin depender por completo de una plataforma de terceros.",

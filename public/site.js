@@ -55,7 +55,7 @@
         menu.querySelector("a")?.focus();
       }
     });
-    matchMedia("(min-width: 64rem)").addEventListener("change", (event) => {
+    matchMedia("(min-width: 72rem)").addEventListener("change", (event) => {
       if (event.matches && menu?.matches(":popover-open")) {
         menu.hidePopover();
       }

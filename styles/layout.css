@@ -84,6 +84,18 @@
   font-size: clamp(0.72rem, 3.6vw, 1.1rem);
 }
 
+/* La progression de la lecture. Elle n'apparaît que si le défilement peut l'animer. */
+.progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--pass);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
 .header-row {
   display: flex;
   align-items: center;
@@ -328,7 +340,7 @@
   padding-block: clamp(28px, 6vw, 64px) clamp(28px, 5vw, 48px);
 }
 
-/* Chaque partie s'ouvre par un filet d'encre et son numéro. */
+/* Chaque partie s'ouvre par un filet d'encre. */
 .block {
   margin-top: clamp(52px, 9vw, 96px);
   padding-top: 16px;
@@ -339,16 +351,6 @@
   margin-bottom: clamp(20px, 4vw, 36px);
 }
 
-.block > h2::before {
-  display: block;
-  margin-bottom: 14px;
-  color: var(--link);
-  font: 600 0.75rem/1.5 var(--mono);
-  letter-spacing: 0.14em;
-  counter-increment: section;
-  content: "§" counter(section, decimal-leading-zero) / "";
-}
-
 /* Une grille réglée : les cartes partagent leurs filets. */
 .grid {
   display: grid;
@@ -356,7 +358,6 @@
   padding: 0;
   border-top: 1px solid var(--border);
   border-left: 1px solid var(--border);
-  counter-reset: card;
 }
 
 .more {
@@ -427,10 +428,23 @@
   text-transform: uppercase;
 }
 
-.footer-lists {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 20px;
+.footer-title:not(:first-child) {
+  margin-top: 22px;
+}
+
+/* Seulement ici : le sombre du pied de page ne dépend pas du thème. */
+.site-footer .languages {
+  border-color: var(--footer-border);
+}
+
+.site-footer .languages a {
+  border-color: var(--footer-border);
+}
+
+.site-footer .languages a[aria-current] {
+  background: var(--footer-fg);
+  color: var(--footer);
+  text-decoration: none;
 }
 
 .site-footer li a,

@@ -16,7 +16,6 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  counter-reset: section;
   font-family: var(--sans);
   font-size: 1rem;
   line-height: 1.6;

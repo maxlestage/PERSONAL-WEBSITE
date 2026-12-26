@@ -6,9 +6,6 @@ use portfolio_core::{Route, Section};
 use crate::cards::category_name;
 use crate::layout::Ctx;
 
-/// Les projets de la bande sombre, du langage au déploiement.
-const STEPS: [&str; 4] = ["rythme", "ryvex", "ferro", "hostrix"];
-
 /// La devise, l'accroche, les deux accès principaux et la bande des projets.
 pub fn hero_section(ctx: &Ctx<'_>) -> Element {
     let t = ctx.t();
@@ -35,9 +32,10 @@ pub fn hero_section(ctx: &Ctx<'_>) -> Element {
                 .href(ctx.section_link(Section::Career))
                 .text(t.hero_career),
         );
-    let steps: Vec<Element> = STEPS
-        .into_iter()
-        .filter_map(|slug| ctx.content.project(slug))
+    let projects: Vec<Element> = ctx
+        .content
+        .projects
+        .iter()
         .map(|project| {
             let category = category_name(t, project.category);
             let link = a()
@@ -47,10 +45,10 @@ pub fn hero_section(ctx: &Ctx<'_>) -> Element {
                 .child(link)
         })
         .collect();
-    let strip = ol()
+    let strip = ul()
         .class("strip")
-        .attr("aria-label", ctx.section_name(Section::Ecosystem))
-        .children(steps);
+        .attr("aria-label", ctx.section_name(Section::Projects))
+        .children(projects);
     section().class("hero").child(
         div()
             .class("container")
