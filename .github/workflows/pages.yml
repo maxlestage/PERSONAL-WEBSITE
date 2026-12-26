@@ -92,10 +92,11 @@ jobs:
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
-          for path in fr/ en/ es/ fr/projets/ryvex/ en/projects/ryvex/ es/proyectos/ryvex/ \
-            site.css site.js sitemap.xml; do
+          # "" est l'accueil à la racine, l'adresse que l'on donne aux visiteurs.
+          for path in "" fr/ en/ es/ fr/projets/ryvex/ en/projects/ryvex/ es/proyectos/ryvex/ \
+            site.css site.js sitemap.xml assets/logos/ryvex.svg pkg/portfolio_ui_bg.wasm; do
             curl -sSf --retry 10 --retry-delay 6 --retry-all-errors -o /dev/null \
               "${PAGE_URL%/}/$path"
-            echo "$path : en ligne"
+            echo "/$path : en ligne"
           done
           curl -sSf "${PAGE_URL%/}/fr/" | grep LESTAGE > /dev/null

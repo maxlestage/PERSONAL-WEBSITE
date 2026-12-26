@@ -26,6 +26,16 @@ GitHub Pages ne sert ensuite que des fichiers.
 Paquets est une dépendance externe : son code n'est ni copié ni modifié ici, et sa
 licence s'applique.
 
+## Identité visuelle
+
+Le site reprend l'apparence de <https://maxlestage.github.io/RYVEX/fr/> : papier
+`#f5f3ee`, encre `#121212`, accent orange `#e4500e`, filets fins et angles droits. Il
+s'ouvre ainsi. Le bouton de thème passe au graphite `#090a10`, avec le violet `#8b5cf6` et
+le bleu `#38bdf8`, sans changer les formes.
+
+Toutes les couleurs sont dans `styles/tokens.css`. `tests/accessibility.rs` vérifie leurs
+valeurs et leurs contrastes, `tests/identity.rs` leur présence sur chaque page publiée.
+
 ## Commandes
 
 Il faut Rust stable ; `rust-toolchain.toml` ajoute la cible WebAssembly.

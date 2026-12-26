@@ -1,45 +1,81 @@
-/* Mobile d'abord : les adaptations aux écrans étroits, puis plus larges. */
+/* Mobile d'abord : les écrans étroits, puis la place qui s'ajoute. */
 @media (max-width: 27rem) {
-  .container {
-    padding-inline: 1rem;
-  }
-
-  .header-row {
-    gap: 0.35rem;
-  }
-
-  .header-tools {
-    gap: 0.15rem;
-  }
-
-  .brand-last {
+  .menu-head .brand-last {
     display: none;
   }
+}
 
-  .site-footer .brand {
-    letter-spacing: 0.03em;
+@media (max-width: 24rem) {
+  .site-header .brand {
+    font-size: 0.95rem;
+  }
+}
+
+@media (min-width: 40rem) {
+  .languages {
+    display: inline-flex;
   }
 
-  .languages a {
-    min-width: 1.75rem;
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .menu-button {
-    padding-inline: 0.5rem;
+  .grid:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts > div {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 20px;
   }
 }
 
 @media (min-width: 48rem) {
-  .container {
-    padding-inline: 2rem;
+  .hero h1 {
+    font-size: clamp(64px, 8.6vw, 104px);
   }
 
-  .footer-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .hero-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 24px;
+  }
+
+  .hero .actions .button,
+  .footer-cta .button {
+    flex: 0 1 auto;
+  }
+
+  .strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .strip li {
+    border-top: 0;
+    border-left: 1px solid var(--code-line);
+  }
+
+  .strip li:first-child {
+    border-left: 0;
   }
 
   .map {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .map-panel {
+    border-top: 0;
+    border-left: 1px solid var(--text);
+  }
+
+  .footer-cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 40px;
   }
 }
 
@@ -50,6 +86,11 @@
 
   .menu-button {
     display: none;
+  }
+
+  /* Deux ou quatre cartes restent par deux : aucune case vide. */
+  .grid:not(:has(> :nth-child(2):last-child), :has(> :nth-child(4):last-child), :has(> :only-child)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -63,7 +104,7 @@
 @media print {
   .site-header,
   .mobile-nav,
-  .back-to-top,
+  .marquee,
   .site-footer {
     display: none;
   }

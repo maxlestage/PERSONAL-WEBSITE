@@ -23,18 +23,18 @@ fn variables(block: &str) -> Colors {
         .collect()
 }
 
-/// Les variables des thèmes sombre et clair.
+/// Les variables du thème d'ouverture, clair, puis du thème sombre.
 fn themes() -> [Colors; 2] {
     let css = style("tokens.css");
-    let (dark, light) = css.split_once("[data-theme=\"light\"]").unwrap();
+    let (light, dark) = css.split_once("[data-theme=\"dark\"]").unwrap();
     let block = |text: &str| {
         let (_, after) = text.split_once('{').unwrap();
         after.split_once('}').unwrap().0.to_owned()
     };
-    let dark = variables(&block(dark));
-    let mut both = dark.clone();
-    both.extend(variables(&block(light)));
-    [dark, both]
+    let light = variables(&block(light));
+    let mut both = light.clone();
+    both.extend(variables(&block(dark)));
+    [light, both]
 }
 
 fn luminance(theme: &Colors, name: &str) -> f64 {
@@ -63,32 +63,66 @@ fn contrast(theme: &Colors, a: &str, b: &str) -> f64 {
 #[test]
 fn both_themes_have_sufficient_contrast() {
     for theme in &themes() {
+        let check = |color: &str, background: &str, minimum: f64| {
+            let ratio = contrast(theme, color, background);
+            assert!(ratio >= minimum, "{color} sur {background} : {ratio:.2}");
+        };
         for background in ["bg", "surface", "surface-strong"] {
-            for (color, minimum) in [
-                ("text", 4.5),
-                ("muted", 4.5),
-                ("link", 4.5),
-                ("tok-keyword", 4.5),
-                ("tok-string", 4.5),
-                ("tok-number", 4.5),
-                ("tok-comment", 4.5),
-                ("focus", 3.0),
-                ("control-border", 3.0),
-            ] {
-                let ratio = contrast(theme, color, background);
-                assert!(ratio >= minimum, "{color} sur {background} : {ratio:.2}");
+            for color in ["text", "text-soft", "muted", "link"] {
+                check(color, background, 4.5);
             }
+            check("focus", background, 3.0);
+            check("control-border", background, 3.0);
         }
+        // Les blocs de code et le pied de page restent sombres dans les deux thèmes.
+        for color in [
+            "code-fg",
+            "code-muted",
+            "tok-keyword",
+            "tok-string",
+            "tok-number",
+            "tok-comment",
+            "footer-accent",
+        ] {
+            check(color, "code", 4.5);
+        }
+        for color in ["footer-fg", "footer-muted", "footer-accent"] {
+            check(color, "footer", 4.5);
+        }
+        check("on-accent", "accent-fill", 4.5);
+        check("text-soft", "accent-soft", 4.5);
+        check("accent", "bg", 3.0);
+    }
+}
+
+/// Les couleurs relevées sur https://maxlestage.github.io/RYVEX/fr/.
+#[test]
+fn the_site_opens_with_the_ryvex_colors() {
+    let [light, _] = themes();
+    for (name, value) in [
+        ("bg", "#f5f3ee"),
+        ("surface", "#fbfaf7"),
+        ("surface-strong", "#ebe8e0"),
+        ("text", "#121212"),
+        ("muted", "#5f5c55"),
+        ("accent", "#e4500e"),
+        ("link", "#b23d07"),
+        ("code", "#141414"),
+        ("footer", "#121212"),
+    ] {
+        assert_eq!(light[name], value, "{name}");
     }
 }
 
 #[test]
-fn the_brand_colors_are_those_requested() {
-    let [dark, _] = themes();
+fn the_dark_theme_keeps_the_requested_colors() {
+    let [_, dark] = themes();
     assert_eq!(dark["graphite"], "#090a10");
     assert_eq!(dark["violet"], "#8b5cf6");
     assert_eq!(dark["blue"], "#38bdf8");
     assert_eq!(dark["bg"], "var(--graphite)");
+    assert_eq!(dark["accent"], "var(--violet)");
+    assert_eq!(dark["focus"], "var(--blue)");
 }
 
 #[test]

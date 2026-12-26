@@ -17,24 +17,26 @@
     return;
   }
 
-  const THEME = "portfolio-theme";
+  // Le site s'ouvre en clair, comme RYVEX. Le numéro a changé avec cette apparence :
+  // un choix fait sur l'ancienne ne la masque pas.
+  const THEME = "portfolio-theme-2";
 
   const applyTheme = (theme) => {
     root.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "light" ? "#f7f7fb" : "#090A10");
+      ?.setAttribute("content", theme === "dark" ? "#090a10" : "#f5f3ee");
   };
 
   // Le stockage peut être refusé : le thème change alors pour cette page seulement.
   try {
-    if (localStorage.getItem(THEME) === "light") {
-      applyTheme("light");
+    if (localStorage.getItem(THEME) === "dark") {
+      applyTheme("dark");
     }
   } catch {}
 
   const toggleTheme = () => {
-    const theme = root.dataset.theme === "light" ? "dark" : "light";
+    const theme = root.dataset.theme === "dark" ? "light" : "dark";
     applyTheme(theme);
     try {
       localStorage.setItem(THEME, theme);

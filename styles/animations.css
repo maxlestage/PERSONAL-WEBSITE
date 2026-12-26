@@ -1,4 +1,5 @@
-/* Des transitions courtes, seulement si le visiteur les accepte. */
+/* Des animations CSS courtes, seulement si le visiteur les accepte. Aucune ne tourne
+   en boucle : ce qui bouge longtemps suit le défilement de la page. */
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -8,23 +9,71 @@
   button,
   .card {
     transition:
-      color 0.15s ease,
-      border-color 0.15s ease,
-      transform 0.15s ease;
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease;
   }
 
-  .card:has(.card-title a):hover {
-    transform: translateY(-2px);
+  .button::before,
+  .card::after {
+    transition: transform 0.35s var(--ease);
+  }
+
+  .line-in {
+    animation: line-up 0.9s var(--ease) both;
+  }
+
+  .line:last-child .line-in {
+    animation-delay: 0.12s;
+  }
+
+  .line:last-child .line-in::after {
+    animation: draw 0.9s var(--ease) 0.7s both;
   }
 
   .mobile-nav:popover-open {
-    animation: menu-in 0.16s ease-out;
+    animation: menu-in 0.3s var(--ease);
+  }
+
+  @supports (animation-timeline: view()) {
+    .site-footer::before {
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry;
+    }
+
+    .marquee-track {
+      animation: slide linear both;
+      animation-timeline: scroll(root);
+    }
+
+    .marquee-track.reverse {
+      animation-direction: reverse;
+    }
+  }
+
+  @keyframes line-up {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(-30%);
+    }
   }
 
   @keyframes menu-in {
     from {
       opacity: 0;
-      transform: translateY(-0.5rem);
+      transform: translateY(-1rem);
     }
   }
 }
