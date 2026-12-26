@@ -1,0 +1,326 @@
+{
+  "title": {
+    "fr": "Ingénieur logiciel full-stack",
+    "en": "Full-stack Software Engineer",
+    "es": "Ingeniero de software full-stack"
+  },
+  "summary": {
+    "fr": "Ingénieur logiciel full-stack, passé par la R&D d'Orange. Je conçois et développe des applications web et mobiles de bout en bout, de l'API à l'interface, avec une attention particulière à la qualité du code et à l'expérience utilisateur. Technologies de prédilection : Rust, Node.js et React.js.",
+    "en": "Full-stack software engineer with an R&D background at Orange. I design and build web and mobile applications end to end, from the API to the interface, with a strong focus on code quality and user experience. Preferred technologies: Rust, Node.js and React.js.",
+    "es": "Ingeniero de software full-stack con experiencia en la I+D de Orange. Diseño y desarrollo aplicaciones web y móviles de principio a fin, de la API a la interfaz, con especial atención a la calidad del código y a la experiencia de usuario. Tecnologías preferidas: Rust, Node.js y React.js."
+  },
+  "notes": [
+    {
+      "fr": "Trois ans d'ingénierie logicielle chez Orange, après un parcours atypique commencé dans l'industrie : la rigueur de l'atelier, appliquée au code.",
+      "en": "Three years of software engineering at Orange, after an unusual path that began in industry: workshop rigour, applied to code.",
+      "es": "Tres años de ingeniería de software en Orange, tras una trayectoria atípica iniciada en la industria: el rigor del taller, aplicado al código."
+    },
+    {
+      "fr": "Aujourd'hui, je traverse un problème de santé avec détermination : en parallèle d'une rééducation intensive, je continue de coder et de me former chaque jour.",
+      "en": "Today, I am facing a health challenge with determination: alongside intensive rehabilitation, I keep coding and learning every day.",
+      "es": "Hoy afronto un problema de salud con determinación: en paralelo a una rehabilitación intensiva, sigo programando y formándome cada día."
+    }
+  ],
+  "facts": [
+    {
+      "name": { "fr": "Localisation", "en": "Location", "es": "Ubicación" },
+      "text": { "fr": "Bordeaux, France", "en": "Bordeaux, France", "es": "Burdeos, Francia" }
+    },
+    {
+      "name": { "fr": "Permis", "en": "Driving licence", "es": "Permiso de conducir" },
+      "text": { "fr": "B", "en": "B", "es": "B" }
+    }
+  ],
+  "experiences": [
+    {
+      "organization": "Orange S.A",
+      "role": {
+        "fr": "Ingénieur logiciel — R&D",
+        "en": "Software Engineer — R&D",
+        "es": "Ingeniero de software — I+D"
+      },
+      "period": { "fr": "oct. 2022 — oct. 2025", "en": "Oct. 2022 — Oct. 2025", "es": "oct. 2022 — oct. 2025" },
+      "location": { "fr": "Pessac, France", "en": "Pessac, France", "es": "Pessac, Francia" },
+      "details": [
+        {
+          "fr": "Conception et développement de fonctionnalités full-stack au sein d'une équipe de recherche et développement.",
+          "en": "Designed and built full-stack features within a research and development team.",
+          "es": "Diseño y desarrollo de funcionalidades full-stack en un equipo de investigación y desarrollo."
+        },
+        {
+          "fr": "Développement back-end en Node.js avec Express.js, et accès aux données avec l'ORM Prisma.js.",
+          "en": "Back-end development in Node.js with Express.js, with data access through the Prisma.js ORM.",
+          "es": "Desarrollo back-end en Node.js con Express.js, y acceso a los datos con el ORM Prisma.js."
+        },
+        {
+          "fr": "Réalisation des interfaces web en Vue.js, du composant à l'intégration avec les API.",
+          "en": "Built the web interfaces in Vue.js, from components to API integration.",
+          "es": "Creación de las interfaces web en Vue.js, del componente a la integración con las API."
+        }
+      ],
+      "stack": ["Node.js", "Express.js", "Prisma.js", "Vue.js"]
+    },
+    {
+      "organization": "Georges SAS",
+      "role": {
+        "fr": "Développeur web — stage",
+        "en": "Web Developer — internship",
+        "es": "Desarrollador web — prácticas"
+      },
+      "period": { "fr": "mars 2022 — avr. 2022", "en": "Mar. 2022 — Apr. 2022", "es": "mar. 2022 — abr. 2022" },
+      "location": { "fr": "Bassens, France", "en": "Bassens, France", "es": "Bassens, Francia" },
+      "details": [
+        {
+          "fr": "Analyse et correction d'anomalies sur une application Symfony (Twig, Doctrine, MySQL).",
+          "en": "Analysed and fixed defects in a Symfony application (Twig, Doctrine, MySQL).",
+          "es": "Análisis y corrección de anomalías en una aplicación Symfony (Twig, Doctrine, MySQL)."
+        },
+        {
+          "fr": "Développement de nouvelles fonctionnalités, côté serveur en PHP et côté client en React.js.",
+          "en": "Developed new features, server-side in PHP and client-side in React.js.",
+          "es": "Desarrollo de nuevas funcionalidades, en el servidor con PHP y en el cliente con React.js."
+        }
+      ],
+      "stack": ["PHP", "Symfony", "Twig", "Doctrine", "MySQL", "React.js"]
+    },
+    {
+      "organization": "SportPXL",
+      "role": {
+        "fr": "Développeur web — alternance",
+        "en": "Web Developer — apprenticeship",
+        "es": "Desarrollador web — formación en alternancia"
+      },
+      "period": { "fr": "nov. 2020 — nov. 2021", "en": "Nov. 2020 — Nov. 2021", "es": "nov. 2020 — nov. 2021" },
+      "location": { "fr": "Anglet, France", "en": "Anglet, France", "es": "Anglet, Francia" },
+      "details": [
+        {
+          "fr": "Développement d'applications web en Ruby on Rails, déployées sur Heroku.",
+          "en": "Developed Ruby on Rails web applications, deployed on Heroku.",
+          "es": "Desarrollo de aplicaciones web en Ruby on Rails, desplegadas en Heroku."
+        },
+        {
+          "fr": "Montée en compétences rapide et autonome sur Ruby et JavaScript pendant un an d'apprentissage.",
+          "en": "Quickly and independently built up skills in Ruby and JavaScript over a one-year apprenticeship.",
+          "es": "Aprendizaje rápido y autónomo de Ruby y JavaScript durante un año de formación en alternancia."
+        }
+      ],
+      "stack": ["Ruby", "Ruby on Rails", "JavaScript", "Heroku"]
+    },
+    {
+      "organization": "Arobiz",
+      "role": {
+        "fr": "Intégrateur web — stage",
+        "en": "Web Integrator — internship",
+        "es": "Integrador web — prácticas"
+      },
+      "period": { "fr": "févr. 2020 — juin 2020", "en": "Feb. 2020 — Jun. 2020", "es": "feb. 2020 — jun. 2020" },
+      "location": { "fr": "Anglet, France", "en": "Anglet, France", "es": "Anglet, Francia" },
+      "details": [
+        {
+          "fr": "Intégration et mise à jour de sites web clients en PHP et Bootstrap.",
+          "en": "Integrated and updated client websites with PHP and Bootstrap.",
+          "es": "Integración y actualización de sitios web de clientes con PHP y Bootstrap."
+        },
+        {
+          "fr": "Optimisation des contenus pour le référencement naturel (SEO).",
+          "en": "Optimised content for organic search (SEO).",
+          "es": "Optimización de los contenidos para el posicionamiento natural (SEO)."
+        },
+        {
+          "fr": "Suivi de la relation avec les clients et les prospects.",
+          "en": "Managed relationships with clients and prospects.",
+          "es": "Seguimiento de la relación con los clientes y los clientes potenciales."
+        }
+      ],
+      "stack": ["PHP", "Bootstrap", "SEO"]
+    }
+  ],
+  "education": [
+    {
+      "organization": "Ynov",
+      "role": {
+        "fr": "Mastère 1 — Expert en développement web",
+        "en": "Master 1 — Web Development Expert",
+        "es": "Máster 1 — Experto en desarrollo web"
+      },
+      "period": { "fr": "sept. 2022 — oct. 2025", "en": "Sep. 2022 — Oct. 2025", "es": "sept. 2022 — oct. 2025" },
+      "location": { "fr": "Bordeaux, France", "en": "Bordeaux, France", "es": "Burdeos, Francia" },
+      "details": [
+        {
+          "fr": "Développement mobile natif : Kotlin (Android) et Swift (iOS).",
+          "en": "Native mobile development: Kotlin (Android) and Swift (iOS).",
+          "es": "Desarrollo móvil nativo: Kotlin (Android) y Swift (iOS)."
+        },
+        {
+          "fr": "Front-end avancé : React.js, Recoil.js, React Router.",
+          "en": "Advanced front-end: React.js, Recoil.js, React Router.",
+          "es": "Front-end avanzado: React.js, Recoil.js, React Router."
+        },
+        {
+          "fr": "Conception d'API : Express.js (Node.js), Axum et Salvo (Rust).",
+          "en": "API design: Express.js (Node.js), Axum and Salvo (Rust).",
+          "es": "Diseño de API: Express.js (Node.js), Axum y Salvo (Rust)."
+        },
+        {
+          "fr": "Applications desktop avec Electron.js.",
+          "en": "Desktop applications with Electron.js.",
+          "es": "Aplicaciones de escritorio con Electron.js."
+        }
+      ]
+    },
+    {
+      "organization": "Université d'Helsinki",
+      "role": { "fr": "Full Stack Open", "en": "Full Stack Open", "es": "Full Stack Open" },
+      "period": { "fr": "depuis mars 2022", "en": "since Mar. 2022", "es": "desde marzo de 2022" },
+      "location": { "fr": "À distance", "en": "Remote", "es": "A distancia" },
+      "details": [
+        {
+          "fr": "Développement web moderne en JavaScript : applications monopages React.js et API Node.js / Express.js.",
+          "en": "Modern JavaScript web development: React.js single-page applications and Node.js / Express.js APIs.",
+          "es": "Desarrollo web moderno en JavaScript: aplicaciones de una sola página con React.js y API con Node.js / Express.js."
+        }
+      ]
+    },
+    {
+      "organization": "OpenClassrooms",
+      "role": {
+        "fr": "Développeur web — titre RNCP niveau 5 (Bac+2)",
+        "en": "Web Developer — level 5 diploma (2 years post-secondary)",
+        "es": "Desarrollador web — título RNCP de nivel 5 (dos años de estudios superiores)"
+      },
+      "period": { "fr": "nov. 2020 — nov. 2021", "en": "Nov. 2020 — Nov. 2021", "es": "nov. 2020 — nov. 2021" },
+      "location": { "fr": "À distance", "en": "Remote", "es": "A distancia" },
+      "details": [
+        {
+          "fr": "Diplôme enregistré au RNCP (fiche RNCP32173), préparé en alternance chez SportPXL.",
+          "en": "Diploma registered with the French RNCP (RNCP32173), earned through an apprenticeship at SportPXL.",
+          "es": "Título registrado en el RNCP francés (ficha RNCP32173), preparado en alternancia en SportPXL."
+        }
+      ]
+    }
+  ],
+  "other_experiences": [
+    {
+      "organization": "STAERO — Mécanique de précision",
+      "role": { "fr": "Magasinier (intérim)", "en": "Warehouse operative (temp)", "es": "Operario de almacén (temporal)" },
+      "period": { "fr": "juin 2019", "en": "Jun. 2019", "es": "jun. 2019" }
+    },
+    {
+      "organization": "SARL Badets",
+      "role": { "fr": "Chaudronnier (intérim)", "en": "Boilermaker (temp)", "es": "Calderero (temporal)" },
+      "period": { "fr": "juin 2019", "en": "Jun. 2019", "es": "jun. 2019" }
+    },
+    {
+      "organization": "SARL Romero",
+      "role": { "fr": "Manutentionnaire (intérim)", "en": "Handler (temp)", "es": "Mozo de carga (temporal)" },
+      "period": { "fr": "mai — juin 2019", "en": "May — Jun. 2019", "es": "mayo — jun. 2019" }
+    },
+    {
+      "organization": "Lauak Groupe",
+      "role": {
+        "fr": "Ajusteur aéronautique (intérim)",
+        "en": "Aeronautical fitter (temp)",
+        "es": "Ajustador aeronáutico (temporal)"
+      },
+      "period": { "fr": "oct. 2018 — janv. 2019", "en": "Oct. 2018 — Jan. 2019", "es": "oct. 2018 — ene. 2019" }
+    },
+    {
+      "organization": "McDonald's",
+      "role": {
+        "fr": "Employé polyvalent (CDI)",
+        "en": "Crew member (permanent)",
+        "es": "Empleado polivalente (contrato indefinido)"
+      },
+      "period": { "fr": "août 2017 — janv. 2018", "en": "Aug. 2017 — Jan. 2018", "es": "ago. 2017 — ene. 2018" }
+    },
+    {
+      "organization": "Uniqlo",
+      "role": { "fr": "Vendeur (CDD)", "en": "Sales associate (fixed-term)", "es": "Vendedor (contrato temporal)" },
+      "period": { "fr": "févr. — juil. 2017", "en": "Feb. — Jul. 2017", "es": "feb. — jul. 2017" }
+    },
+    {
+      "organization": "C2B Constructions Métalliques",
+      "role": {
+        "fr": "Chaudronnier soudeur (alternance Bac Pro TCI)",
+        "en": "Boilermaker-welder (apprenticeship, vocational diploma)",
+        "es": "Calderero soldador (formación en alternancia, bachillerato profesional TCI)"
+      },
+      "period": { "fr": "2014 — 2015", "en": "2014 — 2015", "es": "2014 — 2015" }
+    },
+    {
+      "organization": "Bil Ta Garbi",
+      "role": {
+        "fr": "Maintenance d'équipements (intérim)",
+        "en": "Equipment maintenance (temp)",
+        "es": "Mantenimiento de equipos (temporal)"
+      },
+      "period": { "fr": "juil. 2014", "en": "Jul. 2014", "es": "jul. 2014" }
+    },
+    {
+      "organization": "Galeries Lafayette",
+      "role": { "fr": "Employé saisonnier", "en": "Seasonal employee", "es": "Empleado de temporada" },
+      "period": { "fr": "juil. — août 2013", "en": "Jul. — Aug. 2013", "es": "jul. — ago. 2013" }
+    },
+    {
+      "organization": "ACMM · Chaudronnerie Côte Basque · Profinox",
+      "role": {
+        "fr": "Chaudronnier soudeur (stage)",
+        "en": "Boilermaker-welder (internship)",
+        "es": "Calderero soldador (prácticas)"
+      },
+      "period": { "fr": "2012 — 2013", "en": "2012 — 2013", "es": "2012 — 2013" }
+    }
+  ],
+  "strengths": [
+    {
+      "name": { "fr": "Autonomie", "en": "Autonomy", "es": "Autonomía" },
+      "text": {
+        "fr": "Face à un blocage, je cherche, j'expérimente et je sais vers qui me tourner avec les bonnes questions pour avancer vite.",
+        "en": "When stuck, I research, experiment and know who to turn to with the right questions to move forward quickly.",
+        "es": "Ante un bloqueo, investigo, experimento y sé a quién dirigirme con las preguntas adecuadas para avanzar rápido."
+      }
+    },
+    {
+      "name": { "fr": "Curiosité", "en": "Curiosity", "es": "Curiosidad" },
+      "text": {
+        "fr": "Une veille constante sur les langages, les frameworks et les outils du web ; la même curiosité nourrit ma pratique de la photographie.",
+        "en": "Constantly keeping up with web languages, frameworks and tools; the same curiosity drives my photography.",
+        "es": "Un seguimiento constante de los lenguajes, frameworks y herramientas de la web; la misma curiosidad alimenta mi práctica de la fotografía."
+      }
+    },
+    {
+      "name": { "fr": "Persévérance", "en": "Perseverance", "es": "Perseverancia" },
+      "text": {
+        "fr": "Je prends le recul nécessaire pour analyser un problème en profondeur et proposer une solution adaptée et durable.",
+        "en": "I take the necessary step back to analyse a problem in depth and propose a suitable, lasting solution.",
+        "es": "Tomo la distancia necesaria para analizar un problema en profundidad y proponer una solución adecuada y duradera."
+      }
+    },
+    {
+      "name": { "fr": "Adaptabilité", "en": "Adaptability", "es": "Adaptabilidad" },
+      "text": {
+        "fr": "De l'atelier de chaudronnerie à l'ingénierie logicielle : un parcours qui m'a appris à apprendre vite, et le sens du concret.",
+        "en": "From the metalwork shop to software engineering: a path that taught me to learn fast and to stay practical.",
+        "es": "Del taller de calderería a la ingeniería de software: una trayectoria que me enseñó a aprender rápido y a tener sentido práctico."
+      }
+    }
+  ],
+  "languages": [
+    {
+      "name": { "fr": "Français", "en": "French", "es": "Francés" },
+      "text": { "fr": "Langue maternelle", "en": "Native", "es": "Lengua materna" }
+    },
+    {
+      "name": { "fr": "Anglais", "en": "English", "es": "Inglés" },
+      "text": {
+        "fr": "Technique (lu, écrit)",
+        "en": "Technical (reading, writing)",
+        "es": "Técnico (leído, escrito)"
+      }
+    }
+  ],
+  "interests": [
+    { "fr": "Skateboard", "en": "Skateboarding", "es": "Skateboard" },
+    { "fr": "Photographie", "en": "Photography", "es": "Fotografía" }
+  ]
+}

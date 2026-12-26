@@ -15,7 +15,7 @@ pub fn timeline(ctx: &Ctx<'_>) -> Element {
                     .child(
                         div()
                             .attr("lang", shown.code())
-                            .child(h2().text(text.title.clone()))
+                            .child(el("h3").text(text.title.clone()))
                             .child(p().text(text.text.clone())),
                     )
                     .child(p().child(external_link(ctx, &entry.source, ctx.t().source))),

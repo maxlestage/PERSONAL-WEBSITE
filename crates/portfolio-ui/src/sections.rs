@@ -8,6 +8,7 @@ use portfolio_core::{Route, Section};
 
 use crate::cards::{article_grid, category_name, project_grid, status_name};
 use crate::components::article::article_content;
+use crate::components::cv::{cv_details, cv_profile, cv_steps};
 use crate::components::hero::{hero_section, marquee};
 use crate::components::message::{not_found_page, offline_page};
 use crate::components::project::project_details;
@@ -47,7 +48,7 @@ pub fn content(ctx: &Ctx<'_>) -> Option<Element> {
                 let grid = article_grid(ctx, &ctx.content.articles, "h2");
                 Some(titled(ctx, *section).child(grid))
             }
-            Section::Career => Some(titled(ctx, *section).child(timeline(ctx))),
+            Section::Career => Some(career(ctx)),
             Section::Contact => Some(contact(ctx)),
             Section::Legal => Some(legal(ctx)),
         },
@@ -119,6 +120,8 @@ fn home(ctx: &Ctx<'_>) -> Element {
 fn about(ctx: &Ctx<'_>) -> Option<Element> {
     let t = ctx.t();
     let (shown, text) = ctx.content.profile.translations.best(ctx.locale)?;
+    let cv = &ctx.content.cv;
+    let interests = cv.interests.iter().map(|i| i.get(ctx.locale));
     let part = |title: &str, content: Element| {
         block(title, div().attr("lang", shown.code()).child(content))
     };
@@ -134,10 +137,25 @@ fn about(ctx: &Ctx<'_>) -> Option<Element> {
                     )
                     .child(paragraphs(&text.intro)),
             )
+            .child(block(t.profile, cv_profile(ctx)))
             .child(part(t.approach, paragraphs(&text.approach)))
             .child(part(t.philosophy, paragraphs(&text.philosophy)))
-            .child(part(t.goals, bullets(&text.goals))),
+            .child(part(t.goals, bullets(&text.goals)))
+            .child(block(t.strengths, cv_details(ctx, &cv.strengths)))
+            .child(block(t.spoken_languages, cv_details(ctx, &cv.languages)))
+            .child(block(t.interests, badges(interests))),
     )
+}
+
+fn career(ctx: &Ctx<'_>) -> Element {
+    let t = ctx.t();
+    let cv = &ctx.content.cv;
+    let other = cv_steps(ctx, &cv.other_experiences);
+    titled(ctx, Section::Career)
+        .child(block(t.experience, cv_steps(ctx, &cv.experiences)))
+        .child(block(t.education, cv_steps(ctx, &cv.education)))
+        .child(block(t.milestones, timeline(ctx)))
+        .child(block(t.other_experience, other))
 }
 
 fn projects(ctx: &Ctx<'_>) -> Element {
