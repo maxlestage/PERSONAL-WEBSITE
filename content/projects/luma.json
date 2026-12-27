@@ -9,6 +9,10 @@
   "featured": false,
   "logo": "luma.svg",
   "related": ["paquets"],
+  "images": [
+    {"file": {"fr": "luma-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de LUMA sur ordinateur", "en": "The LUMA website on a computer", "es": "El sitio de LUMA en un ordenador"}},
+    {"file": {"fr": "luma-mobile-fr.webp"}, "width": 640, "height": 1387, "alt": {"fr": "Le site de LUMA sur téléphone", "en": "The LUMA website on a phone", "es": "El sitio de LUMA en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Éditeur photo professionnel en Rust : RAW, couleur, masques et photothèque, sans IA.",

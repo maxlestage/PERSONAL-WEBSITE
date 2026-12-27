@@ -10,6 +10,10 @@
   "logo": "wisq.svg",
   "repository": "https://github.com/maxlestage/wisq",
   "related": [],
+  "images": [
+    {"file": {"fr": "wisq-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de wisq sur ordinateur", "en": "The wisq website on a computer", "es": "El sitio de wisq en un ordenador"}},
+    {"file": {"fr": "wisq-mobile-fr.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de wisq sur téléphone", "en": "The wisq website on a phone", "es": "El sitio de wisq en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Machines virtuelles sur iPhone : un client distant rapide et un vrai noyau Linux en local.",

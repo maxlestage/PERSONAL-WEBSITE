@@ -52,6 +52,12 @@ async fn nobody_gets_lost() {
             if let Some(website) = &project.unwrap().website {
                 assert!(body.contains(&format!("href=\"{website}\"")), "{path}");
             }
+            // Chaque fiche montre toutes ses captures.
+            for image in &project.unwrap().images {
+                let (_, file) = image.file.best(locale).unwrap();
+                let src = site.href(&format!("/assets/images/{file}"));
+                assert!(body.contains(&format!("src=\"{src}\"")), "{path} : {file}");
+            }
         }
 
         // Chaque page propose la suite, sauf l'accueil, qui a son sommaire.

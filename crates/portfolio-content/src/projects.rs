@@ -122,7 +122,8 @@ pub struct Project {
 #[derive(Clone, Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ProjectImage {
-    pub file: String,
+    /// Le fichier de chaque langue : une capture montre le site dans sa langue.
+    pub file: Translations<String>,
     pub width: u32,
     pub height: u32,
     pub alt: Translations<String>,
@@ -165,7 +166,12 @@ pub fn parse(file: &str, json: &str) -> Result<Project> {
         check_date(file, date)?;
     }
     for image in &project.images {
-        check_asset(file, &image.file, &["webp", "avif", "svg", "png"])?;
+        if image.file.iter().next().is_none() {
+            return Err(Error::content(file, "image sans fichier"));
+        }
+        for (_, name) in image.file.iter() {
+            check_asset(file, name, &["webp", "avif", "svg", "png"])?;
+        }
         if image.width == 0 || image.height == 0 {
             return Err(Error::content(file, "image sans dimensions"));
         }

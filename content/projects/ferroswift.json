@@ -11,6 +11,10 @@
   "repository": "https://github.com/maxlestage/FerroSwift",
   "website": "https://maxlestage.github.io/FerroSwift/",
   "related": ["solidify", "paquets"],
+  "images": [
+    {"file": {"fr": "ferroswift-large-fr.webp", "en": "ferroswift-large-en.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de FerroSwift sur ordinateur", "en": "The FerroSwift website on a computer", "es": "El sitio de FerroSwift en un ordenador"}},
+    {"file": {"fr": "ferroswift-mobile-fr.webp", "en": "ferroswift-mobile-en.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de FerroSwift sur téléphone", "en": "The FerroSwift website on a phone", "es": "El sitio de FerroSwift en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Transpileur qui traduit du Rust en Swift idiomatique, vues SwiftUI comprises.",

@@ -12,6 +12,10 @@
   "website": "https://maxlestage.github.io/ORCHESTRA/",
   "documentation": "https://maxlestage.github.io/ORCHESTRA/guide",
   "related": ["paquets", "hostrix", "runix"],
+  "images": [
+    {"file": {"fr": "orchestra-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de ORCHESTRA sur ordinateur", "en": "The ORCHESTRA website on a computer", "es": "El sitio de ORCHESTRA en un ordenador"}},
+    {"file": {"fr": "orchestra-mobile-fr.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de ORCHESTRA sur téléphone", "en": "The ORCHESTRA website on a phone", "es": "El sitio de ORCHESTRA en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Langage déclaratif compilé en Dockerfile, docker-compose et manifestes Kubernetes.",

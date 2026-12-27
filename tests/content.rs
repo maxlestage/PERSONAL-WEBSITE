@@ -114,8 +114,12 @@ fn every_logo_and_illustration_exists() {
     let assets = project_root().join("assets");
     for project in &content().projects {
         assert!(assets.join("logos").join(&project.logo).is_file());
+        // Chaque projet a ses captures, dans une langue au moins.
+        assert!(project.images.len() >= 2, "{}", project.slug);
         for image in &project.images {
-            assert!(assets.join("images").join(&image.file).is_file());
+            for (_, file) in image.file.iter() {
+                assert!(assets.join("images").join(file).is_file(), "{file}");
+            }
         }
     }
 }

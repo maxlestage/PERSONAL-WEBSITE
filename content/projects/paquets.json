@@ -12,6 +12,10 @@
   "website": "https://paquets.onrender.com/",
   "documentation": "https://paquets.onrender.com/fr/docs/",
   "related": ["ferro", "ryvex", "rythme"],
+  "images": [
+    {"file": {"fr": "paquets-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de PAQUETS sur ordinateur", "en": "The PAQUETS website on a computer", "es": "El sitio de PAQUETS en un ordenador"}},
+    {"file": {"fr": "paquets-mobile-fr.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de PAQUETS sur téléphone", "en": "The PAQUETS website on a phone", "es": "El sitio de PAQUETS en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Framework full-stack Rust réunissant serveur, sécurité, base de données et interface.",

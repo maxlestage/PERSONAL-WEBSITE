@@ -73,7 +73,8 @@ contenu est invalide ou si le CSS ou le JavaScript dépasse son poids maximal.
 logo SVG dans `assets/logos/`. Le champ `status` vaut `prototype`, `development`,
 `active`, `maintenance` ou `archived`. `featured` et `order` règlent la mise en avant.
 Les captures vont dans `assets/images/` et se déclarent dans `images`, avec leurs
-dimensions et leur texte alternatif.
+dimensions et leur texte alternatif. `file` donne le fichier de chaque langue ; une langue
+absente montre celui d'une autre.
 
 **Un article** : créer `content/articles/<slug>/` avec `meta.json` et un fichier `fr.md`,
 `en.md` ou `es.md` par langue. Chaque langue de `meta.json` doit avoir son texte.

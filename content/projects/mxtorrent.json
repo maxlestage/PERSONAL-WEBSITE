@@ -11,6 +11,10 @@
   "repository": "https://github.com/maxlestage/mxTorrent",
   "website": "https://maxlestage.github.io/mxTorrent/",
   "related": ["brocolis"],
+  "images": [
+    {"file": {"fr": "mxtorrent-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "mxTorrent sur ordinateur : un torrent en partage", "en": "mxTorrent on a computer: a torrent being shared", "es": "mxTorrent en un ordenador: un torrent compartido"}},
+    {"file": {"fr": "mxtorrent-mobile-fr.webp"}, "width": 412, "height": 860, "alt": {"fr": "mxTorrent sur téléphone : un torrent en partage", "en": "mxTorrent on a phone: a torrent being shared", "es": "mxTorrent en un teléfono: un torrent compartido"}}
+  ],
   "translations": {
     "fr": {
       "description": "Client BitTorrent en Rust qui fonctionne directement dans le navigateur.",

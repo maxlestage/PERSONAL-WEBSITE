@@ -10,6 +10,10 @@
   "logo": "nuage.svg",
   "repository": "https://github.com/maxlestage/Nuage",
   "related": ["paquets", "facile", "seriously"],
+  "images": [
+    {"file": {"en": "nuage-large-en.webp"}, "width": 1280, "height": 800, "alt": {"fr": "L'état du serveur Nuage en direct, sur ordinateur", "en": "The live status of a Nuage server, on a computer", "es": "El estado del servidor Nuage en directo, en un ordenador"}},
+    {"file": {"en": "nuage-mobile-en.webp"}, "width": 640, "height": 1385, "alt": {"fr": "L'état du serveur Nuage en direct, sur téléphone", "en": "The live status of a Nuage server, on a phone", "es": "El estado del servidor Nuage en directo, en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Base de données en Rust, intégrée à une application ou utilisée en serveur, avec le même code.",

@@ -387,6 +387,12 @@ fn guide(page: &[u8], from: usize, end: usize) -> u8 {
         + rule(has(page, from, end, b"class=\"container next\""), b"la page n'a pas de suite\n")
 }
 
+/// Une fiche montre le projet sur ordinateur et sur téléphone.
+fn captures(page: &[u8], from: usize, end: usize) -> u8 {
+    let shown = has(page, from, end, b"<figure class=\"wide\"") && has(page, from, end, b"<figure class=\"phone\"");
+    rule(shown, b"une fiche n'a pas ses captures\n")
+}
+
 /// Le site mène aux sites des projets, jamais à GitHub.
 fn sites_only(page: &[u8], from: usize, end: usize) -> u8 {
     rule(!has(page, from, end, b"github.com"), b"une page mene encore a GitHub\n")
@@ -433,6 +439,9 @@ fn judge(input: &[u8], files: usize, end: usize, text: &mut [u8]) -> u8 {
     }
     if kind == 76 {
         failures += projects(input, from, end);
+    }
+    if kind == 80 {
+        failures += captures(input, from, end);
     }
     if kind == 80 || kind == 67 {
         failures += no_steps(text, size);

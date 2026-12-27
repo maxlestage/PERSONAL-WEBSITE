@@ -11,6 +11,10 @@
   "repository": "https://github.com/maxlestage/RUNIX",
   "website": "https://maxlestage.github.io/RUNIX/",
   "related": ["hostrix", "orchestra", "paquets"],
+  "images": [
+    {"file": {"fr": "runix-large-fr.webp", "en": "runix-large-en.webp", "es": "runix-large-es.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de RUNIX sur ordinateur", "en": "The RUNIX website on a computer", "es": "El sitio de RUNIX en un ordenador"}},
+    {"file": {"fr": "runix-mobile-fr.webp", "en": "runix-mobile-en.webp", "es": "runix-mobile-es.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de RUNIX sur téléphone", "en": "The RUNIX website on a phone", "es": "El sitio de RUNIX en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Plateforme CI/CD écrite en Rust : compiler, tester, sécuriser et livrer un logiciel.",

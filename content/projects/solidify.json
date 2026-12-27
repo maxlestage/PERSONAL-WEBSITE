@@ -12,6 +12,10 @@
   "website": "https://maxlestage.github.io/Solidify/",
   "documentation": "https://maxlestage.github.io/Solidify/fr/docs/",
   "related": ["ferroswift", "paquets"],
+  "images": [
+    {"file": {"fr": "solidify-large-fr.webp", "en": "solidify-large-en.webp", "es": "solidify-large-es.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de Solidify sur ordinateur", "en": "The Solidify website on a computer", "es": "El sitio de Solidify en un ordenador"}},
+    {"file": {"fr": "solidify-mobile-fr.webp", "en": "solidify-mobile-en.webp", "es": "solidify-mobile-es.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de Solidify sur téléphone", "en": "The Solidify website on a phone", "es": "El sitio de Solidify en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Transpileur qui transforme un programme TypeScript ou JavaScript en Rust lisible.",

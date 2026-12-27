@@ -124,9 +124,15 @@ fn gallery(ctx: &Ctx<'_>, images: &[ProjectImage]) -> Element {
         .iter()
         .filter_map(|image| {
             let (shown, alt) = image.alt.best(ctx.locale)?;
-            let src = ctx.site.href(&format!("/assets/images/{}", image.file));
+            let (_, file) = image.file.best(ctx.locale)?;
+            let src = ctx.site.href(&format!("/assets/images/{file}"));
+            let shape = if image.height > image.width {
+                "phone"
+            } else {
+                "wide"
+            };
             Some(
-                el("figure").attr("lang", shown.code()).child(
+                el("figure").class(shape).attr("lang", shown.code()).child(
                     img()
                         .attr("src", src)
                         .attr("alt", alt.clone())

@@ -11,6 +11,10 @@
   "repository": "https://github.com/maxlestage/ARTEON",
   "website": "https://arteon-a0yh.onrender.com/",
   "related": ["paquets"],
+  "images": [
+    {"file": {"fr": "arteon-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de ARTEON sur ordinateur", "en": "The ARTEON website on a computer", "es": "El sitio de ARTEON en un ordenador"}},
+    {"file": {"fr": "arteon-mobile-fr.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de ARTEON sur téléphone", "en": "The ARTEON website on a phone", "es": "El sitio de ARTEON en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Musée virtuel en 3D, écrit en Rust et visité dans le navigateur.",

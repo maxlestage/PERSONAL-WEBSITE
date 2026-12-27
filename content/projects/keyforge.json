@@ -11,6 +11,10 @@
   "repository": "https://github.com/maxlestage/KEYFORGE",
   "website": "https://maxlestage.github.io/KEYFORGE/",
   "related": ["brocolis", "paquets"],
+  "images": [
+    {"file": {"fr": "keyforge-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de KeyForge sur ordinateur", "en": "The KeyForge website on a computer", "es": "El sitio de KeyForge en un ordenador"}},
+    {"file": {"fr": "keyforge-mobile-fr.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de KeyForge sur téléphone", "en": "The KeyForge website on a phone", "es": "El sitio de KeyForge en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Coffre de mots de passe pour iPhone et iPad, sans compte ni serveur, avec un cœur en Rust.",

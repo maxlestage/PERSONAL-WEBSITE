@@ -11,6 +11,10 @@
   "repository": "https://github.com/maxlestage/ADZERO",
   "website": "https://maxlestage.github.io/ADZERO/",
   "related": [],
+  "images": [
+    {"file": {"fr": "adzero-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de ADZERO sur ordinateur", "en": "The ADZERO website on a computer", "es": "El sitio de ADZERO en un ordenador"}},
+    {"file": {"fr": "adzero-mobile-fr.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de ADZERO sur téléphone", "en": "The ADZERO website on a phone", "es": "El sitio de ADZERO en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Moteur Rust qui réduit les publicités sur mobile, télévision et réseau local.",

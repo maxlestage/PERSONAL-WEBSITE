@@ -10,6 +10,11 @@
   "logo": "vyron.svg",
   "website": "https://maxlestage.github.io/VYRON/",
   "related": ["rythme", "hostrix"],
+  "images": [
+    {"file": {"fr": "vyron-large-fr.webp", "en": "vyron-large-en.webp", "es": "vyron-large-es.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de VYRON sur ordinateur", "en": "The VYRON website on a computer", "es": "El sitio de VYRON en un ordenador"}},
+    {"file": {"fr": "vyron-mobile-fr.webp", "en": "vyron-mobile-en.webp", "es": "vyron-mobile-es.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de VYRON sur téléphone", "en": "The VYRON website on a phone", "es": "El sitio de VYRON en un teléfono"}},
+    {"file": {"fr": "vyron-editeur-fr.webp", "en": "vyron-editeur-en.webp", "es": "vyron-editeur-es.webp"}, "width": 1280, "height": 820, "alt": {"fr": "L'éditeur VYRON ouvert sur un fichier Rust", "en": "The VYRON editor open on a Rust file", "es": "El editor VYRON abierto en un archivo Rust"}}
+  ],
   "translations": {
     "fr": {
       "description": "Environnement de développement logiciel nouvelle génération.",

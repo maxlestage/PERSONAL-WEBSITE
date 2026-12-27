@@ -11,6 +11,10 @@
   "repository": "https://github.com/maxlestage/brocolis",
   "website": "https://brocolis-xuvg.onrender.com/",
   "related": ["mxtorrent", "keyforge"],
+  "images": [
+    {"file": {"fr": "brocolis-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de Brocolis sur ordinateur", "en": "The Brocolis website on a computer", "es": "El sitio de Brocolis en un ordenador"}},
+    {"file": {"fr": "brocolis-mobile-fr.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de Brocolis sur téléphone", "en": "The Brocolis website on a phone", "es": "El sitio de Brocolis en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Proxy MITM en Rust qui chiffre seulement ce que vous choisissez dans le trafic HTTP et HTTPS.",

@@ -10,6 +10,10 @@
   "logo": "ryvex.svg",
   "website": "https://maxlestage.github.io/RYVEX/",
   "related": ["rythme", "ferro", "paquets"],
+  "images": [
+    {"file": {"fr": "ryvex-large-fr.webp", "en": "ryvex-large-en.webp", "es": "ryvex-large-es.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de RYVEX sur ordinateur", "en": "The RYVEX website on a computer", "es": "El sitio de RYVEX en un ordenador"}},
+    {"file": {"fr": "ryvex-mobile-fr.webp", "en": "ryvex-mobile-en.webp", "es": "ryvex-mobile-es.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de RYVEX sur téléphone", "en": "The RYVEX website on a phone", "es": "El sitio de RYVEX en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Infrastructure de compilation native en Rust, alternative ambitieuse à LLVM.",

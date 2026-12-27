@@ -10,6 +10,10 @@
   "logo": "ferro.svg",
   "website": "https://maxlestage.github.io/FERRO/",
   "related": ["ryvex", "rythme", "paquets"],
+  "images": [
+    {"file": {"fr": "ferro-large-fr.webp", "en": "ferro-large-en.webp", "es": "ferro-large-es.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de FERRO sur ordinateur", "en": "The FERRO website on a computer", "es": "El sitio de FERRO en un ordenador"}},
+    {"file": {"fr": "ferro-mobile-fr.webp", "en": "ferro-mobile-en.webp", "es": "ferro-mobile-es.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de FERRO sur téléphone", "en": "The FERRO website on a phone", "es": "El sitio de FERRO en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Gestionnaire de paquets natif et indépendant en Rust.",

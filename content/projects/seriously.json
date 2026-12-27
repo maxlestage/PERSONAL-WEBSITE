@@ -9,6 +9,10 @@
   "featured": false,
   "logo": "seriously.svg",
   "related": ["paquets", "nuage"],
+  "images": [
+    {"file": {"fr": "seriously-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de Seriously sur ordinateur", "en": "The Seriously website on a computer", "es": "El sitio de Seriously en un ordenador"}},
+    {"file": {"fr": "seriously-mobile-fr.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de Seriously sur téléphone", "en": "The Seriously website on a phone", "es": "El sitio de Seriously en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Application française de rencontres et d'amitié, avec des profils vérifiés.",

@@ -10,6 +10,10 @@
   "logo": "rythme.svg",
   "website": "https://maxlestage.github.io/Rythme/",
   "related": ["ryvex", "ferro", "vyron"],
+  "images": [
+    {"file": {"fr": "rythme-large-fr.webp", "en": "rythme-large-en.webp", "es": "rythme-large-es.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de RYTHME sur ordinateur", "en": "The RYTHME website on a computer", "es": "El sitio de RYTHME en un ordenador"}},
+    {"file": {"fr": "rythme-mobile-fr.webp", "en": "rythme-mobile-en.webp", "es": "rythme-mobile-es.webp"}, "width": 412, "height": 915, "alt": {"fr": "Le site de RYTHME sur téléphone", "en": "The RYTHME website on a phone", "es": "El sitio de RYTHME en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Langage de programmation conçu pour son propre écosystème logiciel.",

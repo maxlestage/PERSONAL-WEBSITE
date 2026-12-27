@@ -10,6 +10,10 @@
   "logo": "hostrix.svg",
   "website": "https://maxlestage.github.io/HOSTRIX/",
   "related": ["paquets", "vyron"],
+  "images": [
+    {"file": {"fr": "hostrix-large-fr.webp", "en": "hostrix-large-en.webp", "es": "hostrix-large-es.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de HOSTRIX sur ordinateur", "en": "The HOSTRIX website on a computer", "es": "El sitio de HOSTRIX en un ordenador"}},
+    {"file": {"fr": "hostrix-mobile-fr.webp", "en": "hostrix-mobile-en.webp", "es": "hostrix-mobile-es.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de HOSTRIX sur téléphone", "en": "The HOSTRIX website on a phone", "es": "El sitio de HOSTRIX en un teléfono"}}
+  ],
   "translations": {
     "fr": {
       "description": "Plateforme indépendante de déploiement et d'hébergement logiciel.",
