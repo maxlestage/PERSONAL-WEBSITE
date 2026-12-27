@@ -1,7 +1,6 @@
 {
   "name": "Maxime Nathan Lestage",
   "links": [
-    { "label": "GitHub", "url": "https://github.com/maxlestage" },
     { "label": "LinkedIn", "url": "https://www.linkedin.com/in/max-lestage" },
     { "label": "CV", "url": "https://maxlestage.github.io/mon-cv/" }
   ],
@@ -22,7 +21,7 @@
       "goals": [
         "Construire une chaîne d'outils indépendante, du langage au déploiement.",
         "Documenter les choix techniques, y compris leurs limites.",
-        "Montrer des projets concrets et leur code."
+        "Montrer des projets concrets."
       ]
     },
     "en": {
@@ -41,7 +40,7 @@
       "goals": [
         "Build an independent toolchain, from language to deployment.",
         "Document technical choices, including their limits.",
-        "Show concrete projects and their code."
+        "Show concrete projects."
       ]
     },
     "es": {
@@ -60,7 +59,7 @@
       "goals": [
         "Construir una cadena de herramientas independiente, del lenguaje al despliegue.",
         "Documentar las decisiones técnicas, incluidos sus límites.",
-        "Mostrar proyectos concretos y su código."
+        "Mostrar proyectos concretos."
       ]
     }
   }

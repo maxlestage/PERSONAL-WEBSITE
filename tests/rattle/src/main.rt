@@ -369,7 +369,7 @@ fn foot(page: &[u8], from: usize, end: usize) -> u8 {
             has_projects(page, start, stop) && has_labels(page, start, stop, b"FR EN ES"),
             b"le pied de page n'a pas tous les projets et les langues\n",
         )
-        + rule(count(page, start, stop, b"<a ") >= 39, b"le pied de page n'a pas tous ses liens\n")
+        + rule(count(page, start, stop, b"<a ") >= 38, b"le pied de page n'a pas tous ses liens\n")
 }
 
 fn home(page: &[u8], from: usize, end: usize) -> u8 {
@@ -387,10 +387,9 @@ fn guide(page: &[u8], from: usize, end: usize) -> u8 {
         + rule(has(page, from, end, b"class=\"container next\""), b"la page n'a pas de suite\n")
 }
 
-/// Une fiche mène aux sites, jamais au dépôt, sans compter le pied de page.
+/// Le site mène aux sites des projets, jamais à GitHub.
 fn sites_only(page: &[u8], from: usize, end: usize) -> u8 {
-    let stop = find(page, from, end, b"<footer");
-    rule(!has(page, from, stop, b"github.com"), b"une fiche mene encore a GitHub\n")
+    rule(!has(page, from, end, b"github.com"), b"une page mene encore a GitHub\n")
 }
 
 /// Les projets et le parcours ne sont plus presentés comme des étapes.
@@ -426,7 +425,7 @@ fn judge(input: &[u8], files: usize, end: usize, text: &mut [u8]) -> u8 {
     if kind == 82 {
         return failures;
     }
-    failures += foot(input, from, end);
+    failures += foot(input, from, end) + sites_only(input, from, end);
     if kind == 65 {
         failures += home(input, from, end) + projects(input, from, end);
     } else if kind != 77 {
@@ -434,9 +433,6 @@ fn judge(input: &[u8], files: usize, end: usize, text: &mut [u8]) -> u8 {
     }
     if kind == 76 {
         failures += projects(input, from, end);
-    }
-    if kind == 80 {
-        failures += sites_only(input, from, end);
     }
     if kind == 80 || kind == 67 {
         failures += no_steps(text, size);
