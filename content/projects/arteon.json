@@ -13,7 +13,8 @@
   "related": ["paquets"],
   "images": [
     {"file": {"fr": "arteon-large-fr.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de ARTEON sur ordinateur", "en": "The ARTEON website on a computer", "es": "El sitio de ARTEON en un ordenador"}},
-    {"file": {"fr": "arteon-mobile-fr.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de ARTEON sur téléphone", "en": "The ARTEON website on a phone", "es": "El sitio de ARTEON en un teléfono"}}
+    {"file": {"fr": "arteon-mobile-fr.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de ARTEON sur téléphone", "en": "The ARTEON website on a phone", "es": "El sitio de ARTEON en un teléfono"}},
+    {"file": {"fr": "arteon-visite-fr.webp"}, "width": 1126, "height": 576, "alt": {"fr": "La visite en 3D d'ARTEON, devant un autoportrait de Van Gogh", "en": "The ARTEON 3D tour, in front of a Van Gogh self-portrait", "es": "La visita en 3D de ARTEON, ante un autorretrato de Van Gogh"}}
   ],
   "translations": {
     "fr": {
