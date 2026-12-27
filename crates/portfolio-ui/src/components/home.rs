@@ -204,6 +204,7 @@ fn profile(ctx: &Ctx<'_>) -> Element {
     let mut texts = vec![
         cv.summary.get(ctx.locale).to_owned(),
         cv.background.get(ctx.locale).to_owned(),
+        cv.rust.get(ctx.locale).to_owned(),
     ];
     // La première phrase du profil est déjà l'accroche de la page.
     if let Some(text) = ctx.content.profile.translations.exact(ctx.locale) {

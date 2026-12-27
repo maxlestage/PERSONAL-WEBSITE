@@ -14,6 +14,11 @@
     "en": "My path is an unusual one. I started in industry, in metalwork and then aeronautical fitting, before training in web development and spending three years in software engineering at Orange.",
     "es": "Mi trayectoria es atípica. Empecé en la industria, en calderería y después en ajuste aeronáutico, antes de formarme en desarrollo web y pasar tres años en ingeniería de software en Orange."
   },
+  "rust": {
+    "fr": "J'ai appris Rust en autonomie, seul, et c'est devenu mon langage de prédilection. J'ai ensuite poussé mes amis à l'utiliser, et mes collègues au travail.",
+    "en": "I taught myself Rust, on my own, and it became my language of choice. I then pushed my friends to use it, and my colleagues at work.",
+    "es": "Aprendí Rust de forma autónoma, por mi cuenta, y se convirtió en mi lenguaje preferido. Después animé a mis amigos a usarlo, y a mis compañeros en el trabajo."
+  },
   "before_software": {
     "fr": "J'ai appris la chaudronnerie et la soudure en stage, puis en alternance pour un Bac Pro TCI. J'ai ensuite travaillé en intérim dans l'industrie, comme ajusteur aéronautique, chaudronnier, manutentionnaire et magasinier, et dans la vente et la restauration. Ces métiers m'ont appris à apprendre vite et m'ont donné le sens du concret.",
     "en": "I learned metalwork and welding through internships, then an apprenticeship for a vocational diploma. I went on to work as a temp in industry, as an aeronautical fitter, boilermaker, handler and warehouse operative, and in retail and food service. These jobs taught me to learn fast and to stay practical.",
@@ -320,9 +325,9 @@
     {
       "name": { "fr": "Autonomie", "en": "Autonomy", "es": "Autonomía" },
       "text": {
-        "fr": "Face à un blocage, je cherche, j'expérimente et je sais vers qui me tourner avec les bonnes questions pour avancer vite.",
-        "en": "When stuck, I research, experiment and know who to turn to with the right questions to move forward quickly.",
-        "es": "Ante un bloqueo, investigo, experimento y sé a quién dirigirme con las preguntas adecuadas para avanzar rápido."
+        "fr": "J'ai appris Rust seul. Face à un blocage, je cherche, j'expérimente et je sais vers qui me tourner avec les bonnes questions pour avancer vite.",
+        "en": "I taught myself Rust. When stuck, I research, experiment and know who to turn to with the right questions to move forward quickly.",
+        "es": "Aprendí Rust por mi cuenta. Ante un bloqueo, investigo, experimento y sé a quién dirigirme con las preguntas adecuadas para avanzar rápido."
       }
     },
     {

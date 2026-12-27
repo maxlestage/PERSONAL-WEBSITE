@@ -8,6 +8,7 @@
   "order": 1,
   "featured": true,
   "logo": "ryvex.svg",
+  "website": "https://maxlestage.github.io/RYVEX/",
   "related": ["rythme", "ferro", "paquets"],
   "translations": {
     "fr": {

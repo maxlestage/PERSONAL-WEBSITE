@@ -8,6 +8,7 @@
   "order": 4,
   "featured": true,
   "logo": "hostrix.svg",
+  "website": "https://maxlestage.github.io/HOSTRIX/",
   "related": ["paquets", "vyron"],
   "translations": {
     "fr": {

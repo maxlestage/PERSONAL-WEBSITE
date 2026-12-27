@@ -66,6 +66,7 @@ pub fn project_details(ctx: &Ctx<'_>, slug: &str) -> Option<Element> {
 /// L'état, la date, les technologies et les liens du projet.
 fn facts(ctx: &Ctx<'_>, project: &Project) -> Element {
     let t = ctx.t();
+    // GitHub ne donne que la date : ni le dépôt ni ses chiffres ne sont affichés.
     let github = ctx.repositories.get(&project.slug);
     // Les dates ISO se comparent comme des textes : la plus récente l'emporte.
     let updated = project
@@ -74,19 +75,6 @@ fn facts(ctx: &Ctx<'_>, project: &Project) -> Element {
         .into_iter()
         .chain(github.map(|r| r.updated.as_str()))
         .max();
-    let updated = match updated {
-        Some(value) => date(value),
-        None => span().text(t.unknown),
-    };
-    // À défaut d'adresse renseignée, celle que GitHub a confirmée à la génération.
-    let repository = project
-        .repository
-        .clone()
-        .or_else(|| github.map(|r| r.url.clone()));
-    let link = |url: &Option<String>, label: &str| match url {
-        Some(url) => external_link(ctx, url, label),
-        None => span().text(t.unknown),
-    };
     let row = |name: &'static str, value: Element| {
         div()
             .child(el("dt").text(name))
@@ -101,30 +89,31 @@ fn facts(ctx: &Ctx<'_>, project: &Project) -> Element {
                 .text(status_name(t, project.status)),
         ),
         row(t.category, span().text(category_name(t, project.category))),
-        row(t.updated, updated),
         row(
             t.sections[3],
             badges(project.technologies.iter().map(String::as_str)),
         ),
-        row(t.repository, link(&repository, "GitHub")),
-        row(
-            t.documentation,
-            link(&project.documentation, t.documentation),
-        ),
     ];
-    if project.website.is_some() {
-        rows.push(row(t.website, link(&project.website, t.website)));
+    if let Some(updated) = updated {
+        rows.push(row(t.updated, date(updated)));
     }
-    // Seulement ce que GitHub a déclaré à la génération.
-    if let Some(repository) = github {
-        let stars = repository.stars.map(|n| format!("★ {n}"));
-        let language = repository.language.clone();
-        let declared: Vec<String> = language.into_iter().chain(stars).collect();
-        if !declared.is_empty() {
-            rows.push(row("GitHub", span().text(declared.join(" · "))));
+    // Seulement les sites : une adresse absente n'a pas de ligne.
+    let sites = [
+        (t.website, &project.website),
+        (t.documentation, &project.documentation),
+    ];
+    for (name, url) in sites {
+        if let Some(url) = url {
+            rows.push(row(name, external_link(ctx, url, &site_name(url))));
         }
     }
     el("dl").class("facts").children(rows)
+}
+
+/// L'adresse d'un site telle qu'on la lit : sans `https://` ni barre finale.
+fn site_name(url: &str) -> String {
+    let name = url.trim_start_matches("https://");
+    name.trim_end_matches('/').to_owned()
 }
 
 fn gallery(ctx: &Ctx<'_>, images: &[ProjectImage]) -> Element {

@@ -72,12 +72,8 @@ fn project(content: &Content, slug: &str, locale: Locale, url: &str) -> Option<V
         "inLanguage": shown.code(),
         "author": { "@type": "Person", "name": content.profile.name },
     });
-    let links: Vec<&String> = [&project.repository, &project.website]
-        .into_iter()
-        .flatten()
-        .collect();
-    if !links.is_empty() {
-        node["sameAs"] = json!(links);
+    if let Some(website) = &project.website {
+        node["sameAs"] = json!([website]);
     }
     Some(node)
 }

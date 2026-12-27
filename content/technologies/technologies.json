@@ -7,7 +7,7 @@
   {
     "id": "frameworks",
     "title": { "fr": "Frameworks et bibliothèques", "en": "Frameworks and libraries", "es": "Frameworks y bibliotecas" },
-    "items": ["Paquets", "Active", "Vitesse", "Securite", "memoire-orm"]
+    "items": ["Paquets", "Facile", "Active", "Vitesse", "Securite", "memoire-orm"]
   },
   {
     "id": "front-end",
@@ -42,6 +42,6 @@
   {
     "id": "tools",
     "title": { "fr": "Outils", "en": "Tools", "es": "Herramientas" },
-    "items": ["Cargo", "FERRO", "VS Code"]
+    "items": ["VYRON", "Cargo", "FERRO", "VS Code"]
   }
 ]

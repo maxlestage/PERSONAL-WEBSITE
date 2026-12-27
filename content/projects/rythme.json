@@ -8,6 +8,7 @@
   "order": 6,
   "featured": true,
   "logo": "rythme.svg",
+  "website": "https://maxlestage.github.io/Rythme/",
   "related": ["ryvex", "ferro", "vyron"],
   "translations": {
     "fr": {

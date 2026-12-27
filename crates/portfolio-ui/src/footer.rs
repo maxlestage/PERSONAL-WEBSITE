@@ -9,9 +9,6 @@ use crate::header::language_switcher;
 use crate::layout::{Ctx, external_link};
 use crate::navigation::{MAIN, SECONDARY, section_links};
 
-/// Le dépôt de ce site.
-const SOURCE: &str = "https://github.com/maxlestage/PERSONAL-WEBSITE";
-
 /// `SiteFooter` : la devise, l'identité et la langue, le plan du site, tous les projets,
 /// les liens publics et le nom en grand.
 pub fn site_footer(ctx: &Ctx<'_>) -> Element {
@@ -68,8 +65,7 @@ pub fn site_footer(ctx: &Ctx<'_>) -> Element {
             a().class("feed-link")
                 .href(ctx.site.href(&feed::path(ctx.locale)))
                 .text(t.feed),
-        )
-        .child(p().child(external_link(ctx, SOURCE, t.source_code).class("feed-link")));
+        );
     let end = div()
         .class("footer-end")
         .child(

@@ -45,6 +45,15 @@ async fn nobody_gets_lost() {
             assert!(footer.contains(&link.as_str()), "{path} : {link}");
         }
 
+        // Une fiche mène au site du projet, jamais à son dépôt.
+        if let Route::Project(slug) = &route {
+            assert!(!body.contains("github.com"), "{path}");
+            let project = content.projects.iter().find(|p| p.slug == *slug);
+            if let Some(website) = &project.unwrap().website {
+                assert!(body.contains(&format!("href=\"{website}\"")), "{path}");
+            }
+        }
+
         // Chaque page propose la suite, sauf l'accueil, qui a son sommaire.
         let next = body.contains("class=\"container next\"");
         let alone = matches!(

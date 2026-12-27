@@ -9,7 +9,10 @@ use crate::layout::Ctx;
 /// Le profil du CV : titre, résumé, notes et informations pratiques.
 pub fn cv_profile(ctx: &Ctx<'_>) -> Element {
     let cv = &ctx.content.cv;
-    let mut texts = vec![cv.summary.get(ctx.locale).to_owned()];
+    let mut texts = vec![
+        cv.summary.get(ctx.locale).to_owned(),
+        cv.rust.get(ctx.locale).to_owned(),
+    ];
     for note in &cv.notes {
         texts.push(note.get(ctx.locale).to_owned());
     }

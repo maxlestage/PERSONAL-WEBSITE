@@ -52,6 +52,8 @@ pub struct Cv {
     pub summary: Text,
     /// Le parcours en un paragraphe.
     pub background: Text,
+    /// Rust, appris seul puis transmis.
+    pub rust: Text,
     /// Les métiers exercés avant le logiciel.
     pub before_software: Text,
     pub notes: Vec<Text>,
@@ -70,6 +72,7 @@ pub fn parse(file: &str, json: &str) -> Result<Cv> {
     cv.title.check(file, "title")?;
     cv.summary.check(file, "summary")?;
     cv.background.check(file, "background")?;
+    cv.rust.check(file, "rust")?;
     cv.before_software.check(file, "before_software")?;
     for note in &cv.notes {
         note.check(file, "notes")?;
@@ -101,6 +104,7 @@ mod tests {
         "title": { "fr": "a", "en": "b", "es": "c" },
         "summary": { "fr": "a", "en": "b", "es": "c" },
         "background": { "fr": "a", "en": "b", "es": "c" },
+        "rust": { "fr": "a", "en": "b", "es": "c" },
         "before_software": { "fr": "a", "en": "b", "es": "c" },
         "notes": [], "facts": [], "strengths": [], "languages": [], "interests": [],
         "experiences": [{

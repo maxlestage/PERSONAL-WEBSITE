@@ -68,7 +68,13 @@ async fn the_whole_cv_is_published_in_three_languages() {
 
         // L'accueil est le CV rédigé : le profil, chaque poste raconté et chaque compétence.
         let home = page(Section::Home);
-        let mut texts = vec![&cv.title, &cv.summary, &cv.background, &cv.before_software];
+        let mut texts = vec![
+            &cv.title,
+            &cv.summary,
+            &cv.background,
+            &cv.rust,
+            &cv.before_software,
+        ];
         for step in cv.experiences.iter().chain(&cv.education) {
             texts.extend([&step.role, &step.period, step.story.as_ref().unwrap()]);
             texts.extend(&step.location);
@@ -94,7 +100,7 @@ async fn the_whole_cv_is_published_in_three_languages() {
         }
 
         let about = page(Section::About);
-        let mut texts = vec![&cv.title, &cv.summary];
+        let mut texts = vec![&cv.title, &cv.summary, &cv.rust];
         texts.extend(&cv.notes);
         texts.extend(&cv.interests);
         let details = [&cv.facts, &cv.strengths, &cv.languages];
