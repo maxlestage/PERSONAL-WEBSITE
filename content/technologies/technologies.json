@@ -37,7 +37,7 @@
   {
     "id": "devops",
     "title": { "fr": "DevOps et cloud", "en": "DevOps and cloud", "es": "DevOps y cloud" },
-    "items": ["Amazon S3", "Docker", "Git", "GitHub Actions", "Heroku", "Railway", "Render"]
+    "items": ["Amazon S3", "Cloudflare R2", "Docker", "Git", "GitHub Actions", "Heroku", "Railway", "Render"]
   },
   {
     "id": "tools",
