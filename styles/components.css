@@ -138,15 +138,49 @@
   color: var(--code-muted);
 }
 
-/* Les technologies en grand. Elles avancent avec le défilement, jamais seules. */
+/* Les technologies en grand. Elles défilent seules, et le bouton les arrête. */
 .marquee {
+  position: relative;
+  margin-top: clamp(48px, 9vw, 90px);
+  border-block: 1px solid var(--text);
+}
+
+.marquee-tracks {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 4px;
-  margin-top: clamp(48px, 9vw, 90px);
   padding-block: 14px;
   overflow: hidden;
-  border-block: 1px solid var(--text);
+}
+
+/* Le bouton n'apparaît que si le bandeau bouge. */
+.marquee-pause {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: none;
+  place-items: center;
+  width: 48px;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--text);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Deux barres, puis un triangle quand le bandeau est arrêté. */
+.marquee-pause::before {
+  width: 12px;
+  height: 14px;
+  border-inline: 4px solid currentcolor;
+  content: "";
+}
+
+.marquee-pause[aria-pressed="true"]::before {
+  border: 0;
+  background: currentcolor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
 .marquee-track {

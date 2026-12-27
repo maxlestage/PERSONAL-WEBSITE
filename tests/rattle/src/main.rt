@@ -377,6 +377,7 @@ fn home(page: &[u8], from: usize, end: usize) -> u8 {
     rule(has_parts(page, from, end, parts), b"une partie de l'accueil ou son lien manque\n")
         + rule(count(page, from, end, b"class=\"block\"") == 11, b"l'accueil doit avoir 11 parties\n")
         + rule(has(page, from, end, b"class=\"figures\""), b"l'accueil n'a pas ses chiffres\n")
+        + rule(has(page, from, end, b"data-marquee-toggle"), b"le bandeau n'a pas de bouton\n")
         + rule(count(page, from, end, b"class=\"entry\"") >= 13, b"le CV n'est pas complet\n")
         + rule(count(page, from, end, b"class=\"intro\"") == 11, b"une partie n'a pas sa phrase\n")
 }
@@ -410,7 +411,9 @@ fn styles(css: &[u8], from: usize, end: usize) -> u8 {
         + rule(has(css, from, end, b"animation-timeline"), b"rien ne suit le defilement\n")
         + rule(!has(css, from, end, b"@view-transition"), b"une transition entre pages retient les clics dans Firefox\n")
         + rule(has(css, from, end, b"@keyframes rise"), b"les parties ne sont pas animees\n")
-        + rule(!has(css, from, end, b"infinite"), b"une animation tourne en boucle\n")
+        + rule(count(css, from, end, b"infinite") == 1, b"seul le bandeau doit tourner en boucle\n")
+        + rule(has(css, from, end, b"animation-play-state"), b"le bandeau ne peut pas etre arrete\n")
+        + rule(has(css, from, end, b".motion"), b"rien n'arrive a l'ecran\n")
         + rule(!has(css, from, end, b"counter(phase"), b"le parcours est encore numerote\n")
         + rule(!has(css, from, end, b"counter(step"), b"les projets sont encore numerotes\n")
 }

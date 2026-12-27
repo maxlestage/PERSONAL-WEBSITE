@@ -1,7 +1,6 @@
-/* Des animations CSS courtes, seulement si le visiteur les accepte. Aucune ne tourne
-   en boucle : ce qui bouge longtemps suit le défilement de la page. Rien ne devient
-   transparent : un texte reste lisible à chaque instant de son animation. */
-@media (prefers-reduced-motion: no-preference) {
+/* Des animations CSS, seulement si le visiteur les accepte, et jamais à l'impression.
+   Seul le bandeau de l'accueil tourne en boucle, et un bouton l'arrête. */
+@media screen and (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
@@ -59,7 +58,8 @@
   }
 
   /* La partie que l'on vient d'ouvrir depuis le sommaire se signale. */
-  .block:target h2 {
+  .block:target h2,
+  .motion .block:target .intro h2.seen {
     animation: arrive 1.2s var(--ease);
   }
 
@@ -91,25 +91,6 @@
       animation-timeline: scroll(root);
     }
 
-    /* Chaque partie arrive avec le défilement, ses cartes une à une. */
-    .block > h2,
-    .intro h2,
-    .quote,
-    .entry,
-    .records li,
-    .brief li,
-    .figures > div,
-    .home-summary li,
-    .card,
-    .facts > div,
-    .timeline > li,
-    .bullets li,
-    .next li {
-      animation: arise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 25%;
-    }
-
     /* Au bout de la page, l'animation doit finir dès que tout est visible. */
     .footer-grid > * {
       animation: rise linear both;
@@ -130,15 +111,71 @@
       animation-timeline: view();
       animation-range: entry;
     }
+  }
 
-    .marquee-track {
-      animation: slide linear both;
-      animation-timeline: scroll(root);
-    }
+  /* `site.js` pose `motion` avant l'affichage, puis `seen` sur chaque élément qui entre
+     à l'écran : il arrive alors une seule fois, à son rythme et non à celui du doigt.
+     Sans script, tout est en place et le bandeau reste fixe. */
+  .motion :is(
+    .block > h2,
+    .intro h2,
+    .quote,
+    .entry,
+    .records li,
+    .brief li,
+    .figures > div,
+    .home-summary li,
+    .card,
+    .facts > div,
+    .timeline > li,
+    .bullets li,
+    .next li,
+    .gallery figure
+  ):not(.seen) {
+    transform: translateY(72px);
+  }
 
-    .marquee-track.reverse {
-      animation-direction: reverse;
-    }
+  .motion .seen {
+    animation: arise 0.8s var(--ease) calc(var(--i, 0) * 90ms) both;
+  }
+
+  /* Les titres et les images se découvrent en même temps. */
+  .motion :is(.block > h2, .intro h2):not(.seen) {
+    clip-path: inset(-0.1em -0.1em 100% -0.1em);
+  }
+
+  .motion :is(.block > h2, .intro h2).seen {
+    animation-name: arise, uncover;
+    animation-duration: 0.9s;
+  }
+
+  .motion .gallery figure:not(.seen) img {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .motion .gallery figure.seen img {
+    animation: wipe 1s var(--ease) calc(var(--i, 0) * 90ms + 0.1s) both;
+  }
+
+  .motion .marquee-pause {
+    display: grid;
+  }
+
+  .motion .marquee-track {
+    animation: slide 45s linear infinite;
+  }
+
+  .motion .marquee-track.reverse {
+    animation-direction: reverse;
+  }
+
+  .motion .marquee:has([aria-pressed="true"]) .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .card:active,
+  .button:active {
+    scale: 0.98;
   }
 
   @keyframes line-up {
@@ -155,7 +192,27 @@
 
   @keyframes arise {
     from {
-      transform: translateY(64px);
+      transform: translateY(72px);
+    }
+  }
+
+  @keyframes uncover {
+    from {
+      clip-path: inset(-0.1em -0.1em 100% -0.1em);
+    }
+
+    to {
+      clip-path: inset(-0.1em -0.1em -0.3em -0.1em);
+    }
+  }
+
+  @keyframes wipe {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+      clip-path: inset(0);
     }
   }
 
@@ -186,7 +243,7 @@
 
   @keyframes slide {
     to {
-      transform: translateX(-30%);
+      transform: translateX(-50%);
     }
   }
 

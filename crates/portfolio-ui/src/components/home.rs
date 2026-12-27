@@ -55,7 +55,7 @@ pub fn home_content(ctx: &Ctx<'_>) -> Element {
     div()
         .class("home")
         .child(div().class("container").child(figures(ctx)))
-        .child(marquee(&MARQUEE))
+        .child(marquee(ctx, &MARQUEE))
         .child(
             div()
                 .class("container")

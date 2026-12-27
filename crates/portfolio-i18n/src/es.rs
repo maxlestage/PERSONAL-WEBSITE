@@ -49,6 +49,7 @@ pub(crate) static TEXTS: Texts = Texts {
     close_menu: "Cerrar el menú",
     language: "Idioma",
     theme: "Cambiar entre tema claro y oscuro",
+    pause: "Detener la banda",
     back_to_top: "Volver arriba",
     breadcrumb: "Ruta de navegación",
     new_tab: "nueva pestaña",

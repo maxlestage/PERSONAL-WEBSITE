@@ -217,6 +217,48 @@ async fn navigation(browser: &Browser, url: &str) {
     }
 }
 
+/// Le bandeau avance et s'arrête, les nombres comptent, et chaque partie arrive.
+async fn motion(browser: &Browser, url: &str) {
+    browser.visit(&format!("{url}/fr/")).await;
+    let accepted = "matchMedia('(prefers-reduced-motion: no-preference)').matches";
+    if browser.run(&format!("return {accepted};")).await != json!(true) {
+        println!("mouvement refusé par ce navigateur : rien à vérifier");
+        return;
+    }
+    let place = "return new DOMMatrix(getComputedStyle(\
+                 document.querySelector('.marquee-track')).transform).e;";
+    let before = browser.run(place).await;
+    sleep(STEP * 3);
+    assert_ne!(browser.run(place).await, before, "le bandeau est fixe");
+    browser.click("[data-marquee-toggle]").await;
+    browser
+        .wait("document.querySelector('.marquee-pause[aria-pressed=\"true\"]')")
+        .await;
+    sleep(STEP);
+    let stopped = browser.run(place).await;
+    sleep(STEP * 3);
+    assert_eq!(browser.run(place).await, stopped, "le bandeau continue");
+    browser
+        .wait("document.querySelector('.figures dd').textContent === '20'")
+        .await;
+
+    // D'un écran à l'autre jusqu'en bas : rien ne reste décalé ni caché.
+    browser
+        .run_async(
+            "const down = () => { \
+             const y = scrollY; scrollBy({ top: innerHeight / 2, behavior: 'instant' }); \
+             if (scrollY === y) done(true); else setTimeout(down, 60); }; down();",
+        )
+        .await;
+    browser
+        .wait(
+            "document.querySelectorAll('.seen').length > 50 \
+             && [...document.querySelectorAll('main h2, main .entry')].every((e) => \
+             new DOMMatrix(getComputedStyle(e).transform).f === 0)",
+        )
+        .await;
+}
+
 async fn islands(browser: &Browser, url: &str) {
     const ALL: &str = "ryvex paquets ferro hostrix vyron rythme runix brocolis keyforge nuage \
                        facile wisq orchestra arteon luma seriously ferroswift solidify adzero \
@@ -401,6 +443,7 @@ async fn the_site_works_in_a_browser() {
             .wait("document.activeElement.matches('.skip')")
             .await;
     }
+    motion(&browser, &url).await;
     navigation(&browser, &url).await;
     islands(&browser, &url).await;
     if name == "chrome" {

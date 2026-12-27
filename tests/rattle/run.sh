@@ -81,7 +81,11 @@ refuse "le mouvement ne peut pas etre refuse" site.css 's/prefers-reduced-motion
 refuse "rien ne suit le defilement" site.css 's/animation-timeline/x/g'
 refuse "une transition entre pages retient les clics" site.css '1s/^/@view-transition{navigation:auto}/'
 refuse "les parties ne sont pas animees" site.css 's/@keyframes rise/x/g'
-refuse "une animation tourne en boucle" site.css '1s/^/a{animation:x infinite}/'
+refuse "seul le bandeau doit tourner en boucle" site.css '1s/^/a{animation:x infinite}/'
+refuse "seul le bandeau doit tourner en boucle" site.css 's/infinite//g'
+refuse "le bandeau ne peut pas etre arrete" site.css 's/animation-play-state/x/g'
+refuse "rien n'arrive a l'ecran" site.css 's/\.motion/.x/g'
+refuse "le bandeau n'a pas de bouton" $home 's/data-marquee-toggle/x/'
 refuse "le parcours est encore numerote" site.css '1s/^/a{content:counter(phase)}/'
 refuse "les projets sont encore numerotes" site.css '1s/^/a{content:counter(step)}/'
 echo "$trials pages abîmées, toutes refusées."

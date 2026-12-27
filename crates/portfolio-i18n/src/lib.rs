@@ -28,6 +28,7 @@ pub struct Texts {
     pub close_menu: &'static str,
     pub language: &'static str,
     pub theme: &'static str,
+    pub pause: &'static str,
     pub back_to_top: &'static str,
     pub breadcrumb: &'static str,
     pub new_tab: &'static str,

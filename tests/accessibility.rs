@@ -140,6 +140,23 @@ fn focus_and_reduced_motion_are_styled() {
     assert!(css.contains("prefers-reduced-motion"));
 }
 
+/// Le script révèle exactement ce que le style décale : rien ne reste hors de sa place.
+#[test]
+fn everything_shifted_is_revealed() {
+    let css = style("animations.css");
+    let script = std::fs::read_to_string(project_root().join("public/site.js")).unwrap();
+    let between = |text: &str, start: &str, end: &str| -> Vec<String> {
+        let list = text.split_once(start).unwrap().1.split_once(end).unwrap().0;
+        list.split(',')
+            .map(|item| item.trim().trim_matches('"').to_owned())
+            .filter(|item| !item.is_empty())
+            .collect()
+    };
+    let shifted = between(&css, ".motion :is(", "):not(.seen)");
+    assert!(shifted.len() > 10);
+    assert_eq!(shifted, between(&script, "const REVEAL = [", "].join()"));
+}
+
 #[tokio::test]
 async fn every_page_can_be_skipped_to_its_content() {
     let (out, report) = common::export("accessibility", SiteConfig::default()).await;

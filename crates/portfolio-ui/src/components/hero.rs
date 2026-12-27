@@ -86,18 +86,26 @@ fn strip(ctx: &Ctx<'_>) -> Element {
     ul().class("strip").children(columns)
 }
 
-/// Les technologies en grand. Ce bandeau est décoratif : l'accueil en donne aussi la
-/// liste.
-pub fn marquee(names: &[&str]) -> Element {
+/// Les technologies en grand, qui défilent en continu. Ce bandeau est décoratif :
+/// l'accueil en donne aussi la liste. Son bouton l'arrête (`site.js`).
+pub fn marquee(ctx: &Ctx<'_>, names: &[&str]) -> Element {
     let track = |class: &'static str| {
-        let repeated = names.iter().cycle().take(names.len() * 3);
+        // Deux moitiés identiques : la boucle avance d'une moitié et ne se voit pas.
+        let repeated = names.iter().cycle().take(names.len() * 4);
         div()
             .class(class)
             .children(repeated.map(|name| span().text((*name).to_owned())))
     };
-    div()
-        .class("marquee")
+    let tracks = div()
+        .class("marquee-tracks")
         .attr("aria-hidden", "true")
         .child(track("marquee-track"))
-        .child(track("marquee-track reverse"))
+        .child(track("marquee-track reverse"));
+    let pause = button()
+        .class("marquee-pause")
+        .attr("type", "button")
+        .attr("data-marquee-toggle", "")
+        .attr("aria-pressed", "false")
+        .attr("aria-label", ctx.t().pause);
+    div().class("marquee").child(tracks).child(pause)
 }
