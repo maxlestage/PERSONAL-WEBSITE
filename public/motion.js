@@ -124,6 +124,7 @@
       const show = () => arrive(target, index);
       image.addEventListener("load", show, { once: true });
       image.addEventListener("error", show, { once: true });
+      image.loading = "eager";
       return;
     }
     target.style.setProperty("--i", Math.min(index, 7));

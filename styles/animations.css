@@ -343,8 +343,9 @@
   }
 
   /* Les captures se découvrent de gauche à droite en se posant. */
+  /* Un navigateur ne charge pas d'avance une image entièrement cachée. */
   .motion .gallery figure:not(.seen) img {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 99% 0 0);
   }
 
   .motion .gallery figure.seen img {

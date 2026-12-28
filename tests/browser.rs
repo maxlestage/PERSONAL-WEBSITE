@@ -270,7 +270,8 @@ async fn everything_arrives(browser: &Browser) {
              if (!e.checkVisibility() || e.closest('.hero, .marquee, .button')) return true; \
              const { transform, scale, clipPath } = getComputedStyle(e); \
              return (transform === 'none' || new DOMMatrix(transform).isIdentity) \
-             && (scale === 'none' || scale === '1') && !clipPath.includes('100%'); })",
+             && (scale === 'none' || scale === '1') && !/(99|100)%/.test(clipPath) \
+             && (e.tagName !== 'IMG' || e.naturalWidth > 0); })",
         )
         .await;
 }
