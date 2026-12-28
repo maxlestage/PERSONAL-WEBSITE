@@ -46,8 +46,8 @@ refuse() {
 }
 home=fr/index.html list=fr/projets/index.html project=fr/projets/ryvex/index.html career=fr/parcours/index.html
 for name in RUNIX Brocolis KeyForge Nuage Facile RYFLOW wisq ORCHESTRA ARTEON LUMA Seriously FerroSwift Solidify ADZERO mxTorrent; do
-  refuse "un projet n'est pas presente" $list "0,/>$name</s/>$name</>X</"
-  refuse "un projet n'est pas presente" $home "0,/>$name</s/>$name</>X</"
+  refuse "un projet n'est pas presente" $list "0,/>$name<\\/a/s/>$name<\\/a/>X<\\/a/"
+  refuse "un projet n'est pas presente" $home "0,/>$name<\\/a/s/>$name<\\/a/>X<\\/a/"
 done
 refuse "une balise n'est pas refermee" $home '0,/<\/section>/s/<\/section>//'
 refuse "il faut un seul h1" $home 's/<\/main>/<h1>x<\/h1><\/main>/'

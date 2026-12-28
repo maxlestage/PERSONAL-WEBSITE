@@ -271,7 +271,7 @@ fn have_images_alt(page: &[u8], from: usize, end: usize) -> bool {
     true
 }
 
-/// Si chaque mot de la liste est écrit seul dans un élément : `>RYVEX<`.
+/// Si chaque mot de la liste est écrit seul dans un lien : `>RYVEX</a`.
 fn has_labels(page: &[u8], from: usize, end: usize, list: &[u8]) -> bool {
     let mut a = 0;
     while a < list.len() {
@@ -281,7 +281,7 @@ fn has_labels(page: &[u8], from: usize, end: usize, list: &[u8]) -> bool {
         while i < end && !found {
             found = at(page, i) == 62
                 && part_at(page, i + 1, list, a, b)
-                && at(page, i + 1 + (b - a)) == 60;
+                && is_at(page, i + 1 + (b - a), b"</a");
             i += 1;
         }
         if !found {
