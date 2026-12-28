@@ -294,6 +294,263 @@
     });
   };
 
+  // --- L'ouverture : le nom se compile, puis une lame coupe l'écran en deux ---
+
+  const BOOT = { build: 1050, scan: 600, cut: 220, open: 750 };
+  const easeOut = (x) => 1 - (1 - x) ** 4;
+  const easeInOut = (x) => (x < 0.5 ? 8 * x ** 4 : 1 - (2 - 2 * x) ** 4 / 2);
+
+  /** Écrit chaque mot sur toute la largeur, en lettres géantes. */
+  const poster = (words, area, scale, color, family) => {
+    const mask = document.createElement("canvas");
+    mask.width = innerWidth * scale;
+    mask.height = innerHeight * scale;
+    const context = mask.getContext("2d", { willReadFrequently: true });
+    const gap = area.height * 0.03;
+    const row = (area.height - gap * (words.length - 1)) / words.length;
+    context.fillStyle = color;
+    context.font = `800 200px ${family}`;
+    words.forEach((word, i) => {
+      const size = context.measureText(word);
+      const left = size.actualBoundingBoxLeft;
+      const top = size.actualBoundingBoxAscent;
+      const wide = area.width / (left + size.actualBoundingBoxRight);
+      const high = row / (top + size.actualBoundingBoxDescent);
+      context.setTransform(
+        wide * scale,
+        0,
+        0,
+        high * scale,
+        (area.x + left * wide) * scale,
+        (area.y + i * (row + gap) + top * high) * scale,
+      );
+      context.fillText(word, 0, 0);
+    });
+    return mask;
+  };
+
+  /** Les traits : un départ au hasard dans l'écran, une place dans une lettre. */
+  const strokes = (mask, area, scale, step) => {
+    const pixels = mask.getContext("2d").getImageData(0, 0, mask.width, mask.height).data;
+    const found = [];
+    for (let y = area.y + step / 2; y < area.y + area.height; y += step) {
+      for (let x = area.x + step / 2; x < area.x + area.width; x += step) {
+        const at = Math.round(y * scale) * mask.width + Math.round(x * scale);
+        if (pixels[at * 4 + 3] > 127) {
+          found.push({
+            x,
+            y,
+            fromX: Math.random() * innerWidth,
+            fromY: Math.random() * innerHeight,
+            turn: (Math.random() - 0.5) * 12,
+            bend: (Math.random() - 0.5) * 240,
+            wait: ((x - area.x) / area.width) * 0.3 + Math.random() * 0.2,
+            hot: Math.random() < 0.12,
+          });
+        }
+      }
+    }
+    return found;
+  };
+
+  const boot = (opened) => {
+    const canvas = make("canvas", "boot");
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.append(canvas);
+    root.dataset.boot = "";
+    const context = canvas.getContext("2d");
+    const style = getComputedStyle(root);
+    const [paper, ink, accent, muted] = ["--bg", "--text", "--accent", "--muted"].map(
+      (name) => style.getPropertyValue(name).trim(),
+    );
+    const width = innerWidth;
+    const height = innerHeight;
+    const scale = Math.min(devicePixelRatio, 2);
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    const edge = clamp(width * 0.05, 18, 48);
+    const area = {
+      x: edge,
+      y: Math.max(edge, height * 0.06),
+      width: width - 2 * edge,
+      height: height * 0.94 - Math.max(edge, height * 0.06) - 120,
+    };
+    const name = document.querySelector(".brand").textContent.trim().toUpperCase();
+    const { fontFamily } = getComputedStyle(document.body);
+    const mask = poster(name.split(/\s+/), area, scale, ink, fontFamily);
+    const step = Math.max(6, Math.sqrt((area.width * area.height) / 4600));
+    const parts = strokes(mask, area, scale, step);
+    const projects = all(".footer-projects a").map((link) => link.textContent);
+    const middle = area.y + area.height / 2;
+
+    const line = (row, verb, text, color) => {
+      const y = height - edge - row * 20;
+      context.fillStyle = paper;
+      context.fillRect(edge - 6, y - 15, 90 + context.measureText(text).width + 6, 20);
+      context.fillStyle = color;
+      context.fillText(verb, edge, y);
+      context.fillStyle = row === 0 ? ink : muted;
+      context.fillText(text, edge + 84, y);
+    };
+
+    // Le journal, comme celui de Cargo, avec les vrais projets du site.
+    const log = (progress) => {
+      const total = projects.length;
+      const done = Math.min(Math.floor(progress * (total + 1)), total);
+      context.font = `600 13px ${style.getPropertyValue("--mono")}`;
+      const entries = projects
+        .slice(0, Math.min(done + 1, total))
+        .map((project, i) => [
+          "Compiling",
+          `${project.padEnd(12)} ${String(i + 1).padStart(2, "0")}/${total}`,
+        ]);
+      if (done === total) {
+        entries.push(["Finished", name]);
+      }
+      entries
+        .slice(-4)
+        .reverse()
+        .forEach(([verb, text], row) => line(row, verb, text, accent));
+    };
+
+    const swarm = (time) => {
+      const quiet = new Path2D();
+      const hot = new Path2D();
+      for (const part of parts) {
+        const progress = easeInOut(clamp((time / BOOT.build - part.wait) / 0.5, 0, 1));
+        const away = 1 - progress;
+        const arc = Math.sin(progress * Math.PI) * part.bend;
+        const drift = away * time * 0.03;
+        const x = part.fromX + (part.x - part.fromX) * progress + arc + drift;
+        const y = part.fromY + (part.y - part.fromY) * progress - arc * 0.6;
+        const angle = -Math.PI / 4 + away * (part.turn + time * 0.004);
+        const across = Math.cos(angle) * step * 0.48;
+        const down = Math.sin(angle) * step * 0.48;
+        const path = part.hot ? hot : quiet;
+        path.moveTo(x - across, y - down);
+        path.lineTo(x + across, y + down);
+      }
+      context.lineWidth = Math.max(1.5, step * 0.24);
+      context.strokeStyle = ink;
+      context.stroke(quiet);
+      context.strokeStyle = accent;
+      context.stroke(hot);
+    };
+
+    /** Une bande de l'affiche, entre `top` et `bottom`, décalée. */
+    const slice = (top, bottom, x, y) => {
+      context.save();
+      context.translate(0, y);
+      context.beginPath();
+      context.rect(0, top, width, bottom - top);
+      context.clip();
+      context.fillStyle = paper;
+      context.fillRect(0, top, width, bottom - top);
+      context.translate(x, 0);
+      context.drawImage(mask, 0, 0, width, height);
+      log(1);
+      context.restore();
+    };
+
+    const draw = (time) => {
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      context.clearRect(0, 0, width, height);
+      const cut = time - BOOT.build - BOOT.scan;
+      if (cut < 0) {
+        // Les traits s'assemblent, puis un balayage les fond en lettres pleines.
+        const scan = easeInOut(clamp((time - BOOT.build) / BOOT.scan, 0, 1));
+        const x = scan * (width + 8);
+        context.fillStyle = paper;
+        context.fillRect(0, 0, width, height);
+        swarm(time);
+        if (scan > 0) {
+          context.fillStyle = paper;
+          context.fillRect(0, 0, x, height);
+          context.save();
+          context.beginPath();
+          context.rect(0, 0, x, height);
+          context.clip();
+          context.drawImage(mask, 0, 0, width, height);
+          context.restore();
+          context.fillStyle = accent;
+          context.fillRect(x - 6, 0, 6, height);
+        }
+        log(time / (BOOT.build + BOOT.scan * 0.8));
+        return;
+      }
+      // La lame passe, les deux moitiés glissent, puis s'écartent.
+      const blade = easeOut(clamp(cut / BOOT.cut, 0, 1));
+      const apart = easeInOut(clamp((cut - BOOT.cut) / BOOT.open, 0, 1));
+      const shift = blade * width * 0.025;
+      const up = -apart * (middle + 10);
+      const down = apart * (height - middle + 10);
+      slice(0, middle, -shift, up);
+      slice(middle, height, shift, down);
+      context.fillStyle = accent;
+      context.fillRect(0, middle + up - 5, width * blade, 5);
+      context.fillRect(width * (1 - blade), middle + down, width * blade, 5);
+    };
+
+    const opening = BOOT.build + BOOT.scan + BOOT.cut;
+    let start = performance.now();
+    let open = false;
+    const release = () => {
+      if (!open) {
+        open = true;
+        opened();
+      }
+    };
+    const end = () => {
+      release();
+      removeEventListener("resize", turned);
+      canvas.remove();
+    };
+    // Un geste passe directement à la coupe.
+    const skip = () => {
+      start = Math.min(start, performance.now() - BOOT.build - BOOT.scan);
+    };
+    for (const gesture of ["pointerdown", "keydown", "wheel"]) {
+      addEventListener(gesture, skip, { once: true, passive: true });
+    }
+    // La barre d'adresse d'un téléphone change la hauteur : seule la largeur compte.
+    const turned = () => {
+      if (innerWidth !== width) {
+        end();
+      }
+    };
+    addEventListener("resize", turned);
+    const tick = (now) => {
+      const time = Math.max(now - start, 0);
+      if (!canvas.isConnected) {
+        return;
+      }
+      if (time >= opening) {
+        release();
+      }
+      if (time >= opening + BOOT.open) {
+        end();
+        return;
+      }
+      draw(time);
+      requestAnimationFrame(tick);
+    };
+    draw(0);
+    requestAnimationFrame(tick);
+  };
+
+  /** Les entrées de la page attendent que l'écran s'ouvre. */
+  const hold = () => {
+    const waiting = document
+      .getAnimations()
+      .filter(
+        (animation) =>
+          animation.timeline === document.timeline &&
+          animation.effect.getTiming().iterations !== Infinity,
+      );
+    waiting.forEach((animation) => animation.pause());
+    return () => waiting.forEach((animation) => animation.play());
+  };
+
   // --- La mise en route ---
 
   const PAUSE = "portfolio-motion";
@@ -340,6 +597,14 @@
     all(".card").forEach(tilt);
   }
   applyPause();
-  reveal();
   root.dataset.animated = "";
+  if (root.classList.contains("opening")) {
+    const release = hold();
+    boot(() => {
+      release();
+      reveal();
+    });
+  } else {
+    reveal();
+  }
 })();

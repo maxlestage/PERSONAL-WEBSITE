@@ -110,10 +110,6 @@
     --play: running;
   }
 
-  .motion.opening {
-    --open: 0.95s;
-  }
-
   .motion.paused {
     --play: paused;
   }
@@ -133,25 +129,23 @@
     animation: curtain 0.55s var(--ease) both;
   }
 
+  /* L'ouverture : `motion.js` la dessine. D'ici là, la page reste couverte. */
   .motion.opening body::before {
-    background: #121212;
-    animation-duration: 0.7s;
-    animation-delay: 0.85s;
+    background: var(--bg);
+    animation: none;
   }
 
-  .motion.opening body::after {
+  .motion.opening[data-boot] body::before {
+    display: none;
+  }
+
+  .boot {
     position: fixed;
-    z-index: 101;
-    top: 50%;
-    left: var(--edge);
-    padding-bottom: 0.25em;
-    background: linear-gradient(#e4500e, #e4500e) 0 100% no-repeat;
-    color: #f5f3ee;
-    content: "Maxime Nathan Lestage" / "";
-    font: 700 clamp(1.6rem, 7.6vw, 5rem) / 1 var(--sans);
-    letter-spacing: -0.05em;
+    z-index: 100;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
-    animation: sign 1.35s var(--ease) both;
   }
 
   /* Le nom : ses lettres montent une à une, puis une vague les parcourt. */
@@ -422,28 +416,6 @@
   @keyframes curtain {
     to {
       transform: translateY(-101%);
-      visibility: hidden;
-    }
-  }
-
-  @keyframes sign {
-    0% {
-      background-size: 0 0.08em;
-      clip-path: inset(0 0 100%);
-      transform: translateY(60%);
-    }
-
-    45%,
-    62% {
-      background-size: 100% 0.08em;
-      clip-path: inset(-10% 0 0);
-      transform: none;
-    }
-
-    100% {
-      background-size: 100% 0.08em;
-      clip-path: inset(-10% 0 0);
-      transform: translateY(-70vh);
       visibility: hidden;
     }
   }

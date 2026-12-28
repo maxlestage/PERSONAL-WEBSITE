@@ -226,6 +226,12 @@ async fn motion(browser: &Browser, url: &str) {
         println!("mouvement refusé par ce navigateur : rien à vérifier");
         return;
     }
+    // L'ouverture couvre la page, puis s'en va ; recharger la rejoue.
+    browser.post("/refresh", json!({})).await;
+    let opening = "return document.documentElement.matches('.opening[data-boot]');";
+    assert_eq!(browser.run(opening).await, json!(true), "pas d'ouverture");
+    browser.wait("!document.querySelector('.boot')").await;
+
     let place = "return new DOMMatrix(getComputedStyle(\
                  document.querySelector('.marquee-track')).transform).e;";
     let before = browser.run(place).await;

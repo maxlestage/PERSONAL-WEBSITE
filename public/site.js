@@ -56,7 +56,9 @@
   if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
     let known = false;
     try {
-      known = sessionStorage.getItem("portfolio-opened") !== null;
+      // Recharger la page rejoue l'ouverture.
+      const [entry] = performance.getEntriesByType("navigation");
+      known = sessionStorage.getItem("portfolio-opened") !== null && entry?.type !== "reload";
       sessionStorage.setItem("portfolio-opened", "");
     } catch {}
     root.classList.add("motion", known ? "turning" : "opening");
