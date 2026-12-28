@@ -1,7 +1,8 @@
 //! Les scénarios du cahier des charges dans un vrai navigateur, par WebDriver.
 //!
-//! `BROWSER` vaut `chrome` (par défaut), `firefox` ou `safari`, et `WEBDRIVER_URL`
-//! donne l'adresse du pilote. Le bundle WebAssembly doit être construit avant :
+//! `BROWSER` vaut `firefox` (par défaut), `chrome` ou `safari`, et `WEBDRIVER_URL`
+//! donne l'adresse du pilote. `geckodriver` demande
+//! `--allow-system-access`. Le bundle WebAssembly doit être construit avant :
 //! `cargo test --test browser -- --ignored`.
 
 use std::net::{TcpListener, TcpStream};
@@ -357,18 +358,22 @@ async fn offline(browser: &Browser, preview: &mut Preview) {
         .await;
 }
 
-/// Le menu et la largeur d'un petit téléphone, émulé par Chrome.
+/// Le menu et la largeur d'un petit téléphone. Une fenêtre de Firefox ne descend pas
+/// sous 500 pixels : c'est son zoom, gardé d'une page à l'autre, qui la ramène à 320.
 async fn phone(url: &str) {
     let browser = Browser::open(json!({
-        "browserName": "chrome",
-        "goog:chromeOptions": {
-            "args": ["--headless=new", "--no-sandbox"],
-            "mobileEmulation": {
-                "deviceMetrics": { "width": 320, "height": 640, "pixelRatio": 2.0 }
-            }
-        }
+        "browserName": "firefox",
+        "moz:firefoxOptions": { "args": ["-headless"] }
     }))
     .await;
+    browser.visit(&format!("{url}/fr/")).await;
+    let size = json!({ "width": 549, "height": 1098 });
+    browser.post("/window/rect", size).await;
+    let context = |name: &str| json!({ "context": name });
+    browser.post("/moz/context", context("chrome")).await;
+    browser.run("return void FullZoom.setZoom(1.7);").await;
+    browser.post("/moz/context", context("content")).await;
+    browser.wait("innerWidth === 320").await;
     let content = Content::load(&project_root().join("content")).unwrap();
     for route in required_routes(&content) {
         for locale in Locale::ALL {
@@ -378,6 +383,7 @@ async fn phone(url: &str) {
         }
     }
     browser.visit(&format!("{url}/fr/")).await;
+    browser.wait("innerWidth === 320").await;
     browser.click(".menu-button").await;
     browser
         .wait("document.querySelector('#mobile-menu:popover-open')")
@@ -429,7 +435,7 @@ async fn chrome_only(browser: &Browser, url: &str) {
 #[tokio::test]
 #[ignore = "demande un pilote WebDriver et le bundle WebAssembly"]
 async fn the_site_works_in_a_browser() {
-    let name = std::env::var("BROWSER").unwrap_or_else(|_| "chrome".to_owned());
+    let name = std::env::var("BROWSER").unwrap_or_else(|_| "firefox".to_owned());
     let mut preview = Preview::start();
     let url = preview.url.clone();
     let browser = Browser::open(match name.as_str() {
@@ -469,7 +475,7 @@ async fn the_site_works_in_a_browser() {
     offline(&browser, &mut preview).await;
     browser.close().await;
 
-    if name == "chrome" {
+    if name == "firefox" {
         let preview = Preview::start();
         phone(&preview.url).await;
     }

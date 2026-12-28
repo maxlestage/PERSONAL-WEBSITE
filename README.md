@@ -103,17 +103,15 @@ N'indiquer que des informations vérifiables, sans statistique ni performance in
 
 Les scénarios navigateur demandent les îlots et un pilote WebDriver sur le port 4444 :
 
-    chromedriver --port=4444 &
-    BROWSER=chrome cargo test --test browser -- --ignored
+    geckodriver --port 4444 --allow-system-access &
+    cargo test --test browser -- --ignored
 
-`BROWSER` accepte aussi `firefox` et `safari` (macOS). `scripts/lighthouse.sh` mesure
-l'aperçu avec Lighthouse ; Node.js ne sert qu'à cet outil, pas au site.
+La CI teste Firefox seulement, sur ordinateur et à la largeur d'un petit téléphone. À la
+main, `BROWSER` accepte aussi `chrome` et `safari` (macOS), et `scripts/lighthouse.sh`
+mesure l'aperçu avec Lighthouse ; Node.js ne sert qu'à cet outil, pas au site. La CI ne
+couvre pas :
 
-La CI teste Chrome, Firefox et un écran de téléphone émulé par Chrome.
-`.github/workflows/safari.yml` rejoue les scénarios dans Safari sous macOS. Rien de cela
-ne couvre :
-
-- Safari sur un iPhone réel et Chrome sur un appareil Android réel ;
+- Chrome et Safari, sur ordinateur, iPhone ou Android ;
 - les lecteurs d'écran VoiceOver et NVDA ;
 - l'INP, qui se mesure avec de vrais visiteurs.
 
@@ -138,9 +136,6 @@ recherche : ce test se lance à la main et ne bloque pas la CI. Il est compilé 
 ## Publication
 
 `.github/workflows/ci.yml` vérifie chaque push et chaque pull request.
-`.github/workflows/safari.yml` teste Safari à chaque arrivée sur la branche par défaut,
-chaque lundi et à la demande. Il ne bloque pas la publication : GitHub n'a pas toujours de
-machine macOS libre et annule alors le test, qu'il suffit de relancer.
 `.github/workflows/pages.yml` rejoue les vérifications de `ci.yml`, puis publie depuis la
 branche par défaut uniquement (`master` aujourd'hui, `main` si elle la remplace).
 

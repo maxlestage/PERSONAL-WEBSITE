@@ -35,7 +35,7 @@ fn a_new_publication_is_visible_at_once() {
 }
 
 #[test]
-fn a_missing_mac_does_not_block_the_publication() {
+fn the_publication_waits_for_firefox_only() {
     let read = |name: &str| {
         let path = project_root().join(".github/workflows").join(name);
         std::fs::read_to_string(path).unwrap()
@@ -45,10 +45,6 @@ fn a_missing_mac_does_not_block_the_publication() {
     }
     let ci = read("ci.yml");
     assert!(ci.contains("  push:\n  pull_request:\n  workflow_call:\n"));
-    assert!(ci.contains("browser: [chrome, firefox]"));
-    // Safari reste testé, à part.
-    let safari = read("safari.yml");
-    assert!(safari.contains("branches: [master, main]"));
-    assert!(safari.contains("runs-on: macos-latest"));
-    assert!(safari.contains("BROWSER=safari cargo test --test browser"));
+    assert!(ci.contains("geckodriver"));
+    assert!(ci.contains("cargo test --test browser -- --ignored"));
 }
