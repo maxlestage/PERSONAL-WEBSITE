@@ -348,7 +348,6 @@ fn structure(page: &[u8], from: usize, end: usize) -> u8 {
     let names = b"html head body main header footer nav section article div ul ol li dl dt dd p a h1 h2 h3 span button time";
     rule(is_balanced(page, from, end, names), b"une balise n'est pas refermee\n")
         + rule(opened(page, from, end, b"h1") == 1, b"il faut un seul h1\n")
-        + rule(has(page, from, end, b"/motion.js?v="), b"une page n'a pas le script du mouvement\n")
         + rule(opened(page, from, end, b"main") == 1, b"il faut un seul main\n")
         + rule(each_has_one_id(page, from, end, b" id=\""), b"un identifiant est en double\n")
         + rule(each_has_one_id(page, from, end, b" href=\"#"), b"une ancre ne mene nulle part\n")
@@ -400,6 +399,11 @@ fn sites_only(page: &[u8], from: usize, end: usize) -> u8 {
     rule(!has(page, from, end, b"github.com"), b"une page mene encore a GitHub\n")
 }
 
+/// Chaque page s'anime, sauf la racine, qui ne fait qu'orienter vers une langue.
+fn moves(page: &[u8], from: usize, end: usize) -> u8 {
+    rule(has(page, from, end, b"/motion.js?v="), b"une page n'a pas le script du mouvement\n")
+}
+
 /// Les projets et le parcours ne sont plus presentés comme des étapes.
 fn no_steps(text: &[u8], end: usize) -> u8 {
     let steps = b"\xc3\xa9tape \xc3\xa9tapes etapa etapas step steps";
@@ -438,7 +442,7 @@ fn judge(input: &[u8], files: usize, end: usize, text: &mut [u8]) -> u8 {
     if kind == 82 {
         return failures;
     }
-    failures += foot(input, from, end) + sites_only(input, from, end);
+    failures += foot(input, from, end) + sites_only(input, from, end) + moves(input, from, end);
     if kind == 65 {
         failures += home(input, from, end) + projects(input, from, end);
     } else if kind != 77 {

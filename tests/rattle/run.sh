@@ -86,7 +86,7 @@ refuse "une boucle ne peut pas etre arretee" site.css '1s/^/a{animation:x infini
 refuse "une boucle ne peut pas etre arretee" site.css 's/animation-play-state/x/g'
 refuse "rien ne tourne en boucle" site.css 's/infinite//g; s/animation-play-state//g'
 refuse "rien n'arrive a l'ecran" site.css 's/\.motion/.x/g'
-refuse "le bandeau n'a pas de bouton" $home 's/data-motion-toggle/x/'
+refuse "le bandeau n'a pas de bouton" $home 's/data-motion-toggle/x/g'
 refuse "le parcours est encore numerote" site.css '1s/^/a{content:counter(phase)}/'
 refuse "les projets sont encore numerotes" site.css '1s/^/a{content:counter(step)}/'
 echo "$trials pages abîmées, toutes refusées."
