@@ -331,10 +331,10 @@ fn rule(respected: bool, message: &[u8]) -> u8 {
     1
 }
 
-/// Si les vingt projets sont nommés entre `from` et `end`, chacun dans son lien.
+/// Si les vingt et un projets sont nommés entre `from` et `end`, chacun dans son lien.
 fn has_projects(page: &[u8], from: usize, end: usize) -> bool {
     let first = b"RYVEX PAQUETS FERRO HOSTRIX VYRON RYTHME RUNIX Brocolis KeyForge Nuage";
-    let last = b"Facile wisq ORCHESTRA ARTEON LUMA Seriously FerroSwift Solidify ADZERO mxTorrent";
+    let last = b"Facile RYFLOW wisq ORCHESTRA ARTEON LUMA Seriously FerroSwift Solidify ADZERO mxTorrent";
     has_labels(page, from, end, first) && has_labels(page, from, end, last)
 }
 
@@ -348,6 +348,7 @@ fn structure(page: &[u8], from: usize, end: usize) -> u8 {
     let names = b"html head body main header footer nav section article div ul ol li dl dt dd p a h1 h2 h3 span button time";
     rule(is_balanced(page, from, end, names), b"une balise n'est pas refermee\n")
         + rule(opened(page, from, end, b"h1") == 1, b"il faut un seul h1\n")
+        + rule(has(page, from, end, b"/motion.js?v="), b"une page n'a pas le script du mouvement\n")
         + rule(opened(page, from, end, b"main") == 1, b"il faut un seul main\n")
         + rule(each_has_one_id(page, from, end, b" id=\""), b"un identifiant est en double\n")
         + rule(each_has_one_id(page, from, end, b" href=\"#"), b"une ancre ne mene nulle part\n")
@@ -359,7 +360,7 @@ fn links(input: &[u8], files: usize, end: usize) -> u8 {
         + rule(are_links_good(input, files, end, b" src=\""), b"une ressource manque\n")
 }
 
-/// Le nom, le plan complet, les vingt projets et les trois langues dans le pied de page.
+/// Le nom, le plan complet, les vingt et un projets et les trois langues dans le pied de page.
 fn foot(page: &[u8], from: usize, end: usize) -> u8 {
     let start = find(page, from, end, b"<footer");
     let stop = find(page, start, end, b"</footer");
@@ -369,7 +370,7 @@ fn foot(page: &[u8], from: usize, end: usize) -> u8 {
             has_projects(page, start, stop) && has_labels(page, start, stop, b"FR EN ES"),
             b"le pied de page n'a pas tous les projets et les langues\n",
         )
-        + rule(count(page, start, stop, b"<a ") >= 38, b"le pied de page n'a pas tous ses liens\n")
+        + rule(count(page, start, stop, b"<a ") >= 39, b"le pied de page n'a pas tous ses liens\n")
 }
 
 fn home(page: &[u8], from: usize, end: usize) -> u8 {
@@ -377,7 +378,7 @@ fn home(page: &[u8], from: usize, end: usize) -> u8 {
     rule(has_parts(page, from, end, parts), b"une partie de l'accueil ou son lien manque\n")
         + rule(count(page, from, end, b"class=\"block\"") == 11, b"l'accueil doit avoir 11 parties\n")
         + rule(has(page, from, end, b"class=\"figures\""), b"l'accueil n'a pas ses chiffres\n")
-        + rule(has(page, from, end, b"data-marquee-toggle"), b"le bandeau n'a pas de bouton\n")
+        + rule(has(page, from, end, b"data-motion-toggle"), b"le bandeau n'a pas de bouton\n")
         + rule(count(page, from, end, b"class=\"entry\"") >= 13, b"le CV n'est pas complet\n")
         + rule(count(page, from, end, b"class=\"intro\"") == 11, b"une partie n'a pas sa phrase\n")
 }
@@ -411,8 +412,11 @@ fn styles(css: &[u8], from: usize, end: usize) -> u8 {
         + rule(has(css, from, end, b"animation-timeline"), b"rien ne suit le defilement\n")
         + rule(!has(css, from, end, b"@view-transition"), b"une transition entre pages retient les clics dans Firefox\n")
         + rule(has(css, from, end, b"@keyframes rise"), b"les parties ne sont pas animees\n")
-        + rule(count(css, from, end, b"infinite") == 1, b"seul le bandeau doit tourner en boucle\n")
-        + rule(has(css, from, end, b"animation-play-state"), b"le bandeau ne peut pas etre arrete\n")
+        + rule(
+            count(css, from, end, b"infinite") == count(css, from, end, b"animation-play-state"),
+            b"une boucle ne peut pas etre arretee\n",
+        )
+        + rule(has(css, from, end, b"infinite"), b"rien ne tourne en boucle\n")
         + rule(has(css, from, end, b".motion"), b"rien n'arrive a l'ecran\n")
         + rule(!has(css, from, end, b"counter(phase"), b"le parcours est encore numerote\n")
         + rule(!has(css, from, end, b"counter(step"), b"les projets sont encore numerotes\n")

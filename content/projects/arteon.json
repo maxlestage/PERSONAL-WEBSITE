@@ -5,7 +5,7 @@
   "category": "application",
   "status": "active",
   "technologies": ["Rust", "WebAssembly", "WebGL"],
-  "order": 14,
+  "order": 15,
   "featured": false,
   "logo": "arteon.svg",
   "repository": "https://github.com/maxlestage/ARTEON",

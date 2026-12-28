@@ -89,7 +89,8 @@ pub fn page(ctx: &Ctx<'_>) -> Option<Page> {
          <link rel=\"apple-touch-icon\" href=\"{}\"/>\
          <link rel=\"manifest\" href=\"{}\"/>\
          <link rel=\"alternate\" type=\"application/rss+xml\" title=\"{}\" href=\"{}\"/>\
-         <script src=\"{}?v={version}\" data-base=\"{}\"></script>",
+         <script src=\"{}?v={version}\" data-base=\"{}\"></script>\
+         <script src=\"{}?v={version}\" defer=\"\"></script>",
         href("/favicon.svg"),
         href("/assets/icons/apple-touch-icon.png"),
         href("/site.webmanifest"),
@@ -97,6 +98,7 @@ pub fn page(ctx: &Ctx<'_>) -> Option<Page> {
         href(&feed::path(ctx.locale)),
         href("/site.js"),
         href("/"),
+        href("/motion.js"),
     );
     let body = div()
         .class("site")

@@ -30,7 +30,8 @@ pub fn hero_section(ctx: &Ctx<'_>) -> Element {
     let meta = p()
         .class("eyebrow")
         .child(span().text(t.curriculum))
-        .children(place.map(|place| span().text(place.to_owned())));
+        .children(place.map(|place| span().text(place.to_owned())))
+        .child(motion_toggle(ctx));
     let job = cv.title.get(ctx.locale).to_owned();
     let intro = div()
         .class("hero-cols")
@@ -54,6 +55,16 @@ pub fn hero_section(ctx: &Ctx<'_>) -> Element {
             .child(actions)
             .child(strip(ctx)),
     )
+}
+
+/// Le bouton qui arrête et relance tout ce qui tourne en boucle (`motion.js`).
+fn motion_toggle(ctx: &Ctx<'_>) -> Element {
+    button()
+        .class("motion-toggle")
+        .attr("type", "button")
+        .attr("data-motion-toggle", "")
+        .attr("aria-pressed", "false")
+        .attr("aria-label", ctx.t().pause)
 }
 
 /// La bande sombre : le parcours, la formation et les technologies en trois colonnes.
@@ -87,7 +98,7 @@ fn strip(ctx: &Ctx<'_>) -> Element {
 }
 
 /// Les technologies en grand, qui défilent en continu. Ce bandeau est décoratif :
-/// l'accueil en donne aussi la liste. Son bouton l'arrête (`site.js`).
+/// l'accueil en donne aussi la liste.
 pub fn marquee(ctx: &Ctx<'_>, names: &[&str]) -> Element {
     let track = |class: &'static str| {
         // Deux moitiés identiques : la boucle avance d'une moitié et ne se voit pas.
@@ -101,11 +112,8 @@ pub fn marquee(ctx: &Ctx<'_>, names: &[&str]) -> Element {
         .attr("aria-hidden", "true")
         .child(track("marquee-track"))
         .child(track("marquee-track reverse"));
-    let pause = button()
-        .class("marquee-pause")
-        .attr("type", "button")
-        .attr("data-marquee-toggle", "")
-        .attr("aria-pressed", "false")
-        .attr("aria-label", ctx.t().pause);
-    div().class("marquee").child(tracks).child(pause)
+    div()
+        .class("marquee")
+        .child(tracks)
+        .child(motion_toggle(ctx))
 }

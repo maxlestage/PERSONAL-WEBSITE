@@ -5,7 +5,7 @@
   "category": "compiler",
   "status": "active",
   "technologies": ["Rust", "TypeScript", "WebAssembly"],
-  "order": 18,
+  "order": 19,
   "featured": false,
   "logo": "solidify.svg",
   "repository": "https://github.com/maxlestage/Solidify",

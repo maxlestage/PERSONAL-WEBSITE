@@ -1,9 +1,24 @@
 /* Les composants : aplats, filets fins, angles droits et étiquettes monospace. */
 .hero {
+  position: relative;
+  isolation: isolate;
   padding-top: clamp(28px, 7vw, 80px);
 }
 
+/* Les traits qui tournent derrière le nom. `motion.js` lit ses deux couleurs ici. */
+.hero-field {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--line);
+  outline: 0 solid var(--accent);
+  pointer-events: none;
+}
+
 .hero .eyebrow {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -153,31 +168,44 @@
   overflow: hidden;
 }
 
-/* Le bouton n'apparaît que si le bandeau bouge. */
-.marquee-pause {
-  position: absolute;
-  inset-block: 0;
-  right: 0;
+/* Le bouton n'apparaît que si le site bouge. */
+.motion-toggle {
   display: none;
   place-items: center;
-  width: 48px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border: 0;
-  border-left: 1px solid var(--text);
+  border: 1px solid var(--control-border);
   background: var(--bg);
   color: var(--text);
   cursor: pointer;
 }
 
+.hero .motion-toggle {
+  position: absolute;
+  top: calc(50% - 20px);
+  right: 0;
+}
+
+.marquee .motion-toggle {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 48px;
+  height: auto;
+  border: 0;
+  border-left: 1px solid var(--text);
+}
+
 /* Deux barres, puis un triangle quand le bandeau est arrêté. */
-.marquee-pause::before {
+.motion-toggle::before {
   width: 12px;
   height: 14px;
   border-inline: 4px solid currentcolor;
   content: "";
 }
 
-.marquee-pause[aria-pressed="true"]::before {
+.motion-toggle[aria-pressed="true"]::before {
   border: 0;
   background: currentcolor;
   clip-path: polygon(0 0, 100% 50%, 0 100%);

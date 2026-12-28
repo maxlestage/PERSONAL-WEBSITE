@@ -10,7 +10,7 @@
   "logo": "facile.svg",
   "repository": "https://github.com/maxlestage/Facile",
   "website": "https://maxlestage.github.io/Facile/",
-  "related": ["rythme", "nuage", "paquets"],
+  "related": ["rythme", "ryflow", "nuage", "paquets"],
   "images": [
     {"file": {"fr": "facile-large-fr.webp", "en": "facile-large-en.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de Facile sur ordinateur", "en": "The Facile website on a computer", "es": "El sitio de Facile en un ordenador"}},
     {"file": {"fr": "facile-mobile-fr.webp", "en": "facile-mobile-en.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de Facile sur téléphone", "en": "The Facile website on a phone", "es": "El sitio de Facile en un teléfono"}}

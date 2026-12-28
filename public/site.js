@@ -35,81 +35,40 @@
     }
   } catch {}
 
-  const toggleTheme = () => {
+  const toggleTheme = ({ currentTarget }) => {
     const theme = root.dataset.theme === "dark" ? "light" : "dark";
-    applyTheme(theme);
+    if (root.classList.contains("motion") && document.startViewTransition) {
+      // Le nouveau thème s'étend en cercle depuis le bouton.
+      const box = currentTarget.getBoundingClientRect();
+      root.style.setProperty("--x", `${box.left + box.width / 2}px`);
+      root.style.setProperty("--y", `${box.top + box.height / 2}px`);
+      document.startViewTransition(() => applyTheme(theme));
+    } else {
+      applyTheme(theme);
+    }
     try {
       localStorage.setItem(THEME, theme);
     } catch {}
   };
 
-  // Le mouvement : seulement s'il est accepté. `motion` est posé avant l'affichage, pour
-  // que rien ne saute. La liste est la même que dans `animations.css`.
-  const REVEAL = [
-    ".block > h2",
-    ".intro h2",
-    ".quote",
-    ".entry",
-    ".records li",
-    ".brief li",
-    ".figures > div",
-    ".home-summary li",
-    ".card",
-    ".facts > div",
-    ".timeline > li",
-    ".bullets li",
-    ".next li",
-    ".gallery figure",
-  ].join();
-  const moving = matchMedia("(prefers-reduced-motion: no-preference)").matches;
-  root.classList.toggle("motion", moving);
-
-  // Un nombre de l'accueil compte jusqu'à sa valeur.
-  const countUp = (element) => {
-    const total = Number(element.textContent);
-    const start = performance.now();
-    const tick = (now) => {
-      const progress = Math.min(Math.max(now - start, 0) / 1400, 1);
-      element.textContent = Math.round(total * (1 - (1 - progress) ** 3));
-      if (progress < 1) {
-        requestAnimationFrame(tick);
+  // Le mouvement, s'il est accepté : `motion.js` l'anime. Le rideau s'ouvre en grand à la
+  // première page de la visite, puis glisse vite d'une page à l'autre.
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    let known = false;
+    try {
+      known = sessionStorage.getItem("portfolio-opened") !== null;
+      sessionStorage.setItem("portfolio-opened", "");
+    } catch {}
+    root.classList.add("motion", known ? "turning" : "opening");
+    // Sans `motion.js`, rien ne doit attendre d'être révélé.
+    addEventListener("load", () => {
+      if (!("animated" in root.dataset)) {
+        root.classList.remove("motion", "turning", "opening");
       }
-    };
-    element.textContent = 0;
-    requestAnimationFrame(tick);
-  };
-
-  // Chaque élément arrive une fois, quand il entre à l'écran ; ceux qui entrent ensemble
-  // se suivent.
-  const reveal = () => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entering = entries.filter((entry) => entry.isIntersecting);
-        entering.forEach(({ target }, i) => {
-          observer.unobserve(target);
-          target.style.setProperty("--i", Math.min(i, 6));
-          target.classList.add("seen");
-          target.querySelectorAll(".figures dd").forEach(countUp);
-        });
-      },
-      { rootMargin: "0px 0px -6% 0px" },
-    );
-    for (const element of document.querySelectorAll(REVEAL)) {
-      observer.observe(element);
-    }
-  };
+    });
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
-    if (moving) {
-      reveal();
-    }
-
-    const pause = document.querySelector("[data-marquee-toggle]");
-    pause?.addEventListener("click", () => {
-      const paused = pause.getAttribute("aria-pressed") === "true";
-      pause.setAttribute("aria-pressed", String(!paused));
-    });
-
     for (const button of document.querySelectorAll("[data-theme-toggle]")) {
       button.addEventListener("click", toggleTheme);
     }

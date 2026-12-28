@@ -45,12 +45,13 @@ refuse() {
   trials=$((trials + 1))
 }
 home=fr/index.html list=fr/projets/index.html project=fr/projets/ryvex/index.html career=fr/parcours/index.html
-for name in RUNIX Brocolis KeyForge Nuage Facile wisq ORCHESTRA ARTEON LUMA Seriously FerroSwift Solidify ADZERO mxTorrent; do
+for name in RUNIX Brocolis KeyForge Nuage Facile RYFLOW wisq ORCHESTRA ARTEON LUMA Seriously FerroSwift Solidify ADZERO mxTorrent; do
   refuse "un projet n'est pas presente" $list "0,/>$name</s/>$name</>X</"
   refuse "un projet n'est pas presente" $home "0,/>$name</s/>$name</>X</"
 done
 refuse "une balise n'est pas refermee" $home '0,/<\/section>/s/<\/section>//'
 refuse "il faut un seul h1" $home 's/<\/main>/<h1>x<\/h1><\/main>/'
+refuse "une page n'a pas le script du mouvement" $project 's/\/motion\.js/\/x.js/'
 refuse "il faut un seul main" $home 's/<\/main>/<main><\/main><\/main>/'
 refuse "un identifiant est en double" $home 's/<\/main>/<p id="projets"><\/p><\/main>/'
 refuse "une ancre ne mene nulle part" $home 's/href="#journal"/href="#absent"/'
@@ -81,11 +82,11 @@ refuse "le mouvement ne peut pas etre refuse" site.css 's/prefers-reduced-motion
 refuse "rien ne suit le defilement" site.css 's/animation-timeline/x/g'
 refuse "une transition entre pages retient les clics" site.css '1s/^/@view-transition{navigation:auto}/'
 refuse "les parties ne sont pas animees" site.css 's/@keyframes rise/x/g'
-refuse "seul le bandeau doit tourner en boucle" site.css '1s/^/a{animation:x infinite}/'
-refuse "seul le bandeau doit tourner en boucle" site.css 's/infinite//g'
-refuse "le bandeau ne peut pas etre arrete" site.css 's/animation-play-state/x/g'
+refuse "une boucle ne peut pas etre arretee" site.css '1s/^/a{animation:x infinite}/'
+refuse "une boucle ne peut pas etre arretee" site.css 's/animation-play-state/x/g'
+refuse "rien ne tourne en boucle" site.css 's/infinite//g; s/animation-play-state//g'
 refuse "rien n'arrive a l'ecran" site.css 's/\.motion/.x/g'
-refuse "le bandeau n'a pas de bouton" $home 's/data-marquee-toggle/x/'
+refuse "le bandeau n'a pas de bouton" $home 's/data-motion-toggle/x/'
 refuse "le parcours est encore numerote" site.css '1s/^/a{content:counter(phase)}/'
 refuse "les projets sont encore numerotes" site.css '1s/^/a{content:counter(step)}/'
 echo "$trials pages abîmées, toutes refusées."

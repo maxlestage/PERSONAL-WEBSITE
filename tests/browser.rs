@@ -230,19 +230,32 @@ async fn motion(browser: &Browser, url: &str) {
     let before = browser.run(place).await;
     sleep(STEP * 3);
     assert_ne!(browser.run(place).await, before, "le bandeau est fixe");
-    browser.click("[data-marquee-toggle]").await;
+    browser.click(".marquee [data-motion-toggle]").await;
     browser
-        .wait("document.querySelector('.marquee-pause[aria-pressed=\"true\"]')")
+        .wait("document.querySelector('.marquee [data-motion-toggle][aria-pressed=\"true\"]')")
         .await;
     sleep(STEP);
     let stopped = browser.run(place).await;
     sleep(STEP * 3);
     assert_eq!(browser.run(place).await, stopped, "le bandeau continue");
     browser
-        .wait("document.querySelector('.figures dd').textContent === '20'")
+        .wait("document.querySelector('.figures dd').textContent === '21'")
         .await;
 
-    // D'un écran à l'autre jusqu'en bas : rien ne reste décalé ni caché.
+    for page in [
+        "/fr/",
+        "/fr/projets/",
+        "/fr/projets/ryflow/",
+        "/fr/parcours/",
+    ] {
+        browser.visit(&format!("{url}{page}")).await;
+        everything_arrives(browser).await;
+    }
+}
+
+/// D'un écran à l'autre jusqu'en bas : rien ne reste décalé, réduit ni caché. La vague du
+/// nom, elle, ne s'arrête pas.
+async fn everything_arrives(browser: &Browser) {
     browser
         .run_async(
             "const down = () => { \
@@ -252,16 +265,19 @@ async fn motion(browser: &Browser, url: &str) {
         .await;
     browser
         .wait(
-            "document.querySelectorAll('.seen').length > 50 \
-             && [...document.querySelectorAll('main h2, main .entry')].every((e) => \
-             new DOMMatrix(getComputedStyle(e).transform).f === 0)",
+            "document.querySelectorAll('.seen').length > 5 \
+             && [...document.querySelectorAll('main *, footer *')].every((e) => { \
+             if (!e.checkVisibility() || e.closest('.hero, .marquee, .button')) return true; \
+             const { transform, scale, clipPath } = getComputedStyle(e); \
+             return (transform === 'none' || new DOMMatrix(transform).isIdentity) \
+             && (scale === 'none' || scale === '1') && !clipPath.includes('100%'); })",
         )
         .await;
 }
 
 async fn islands(browser: &Browser, url: &str) {
     const ALL: &str = "ryvex paquets ferro hostrix vyron rythme runix brocolis keyforge nuage \
-                       facile wisq orchestra arteon luma seriously ferroswift solidify adzero \
+                       facile ryflow wisq orchestra arteon luma seriously ferroswift solidify adzero \
                        mxtorrent";
     browser.visit(&format!("{url}/fr/projets/")).await;
     // Le compteur n'est réécrit qu'une fois l'index JSON chargé : le tri le révèle.
@@ -278,13 +294,13 @@ async fn islands(browser: &Browser, url: &str) {
     shown(
         browser,
         "adzero arteon brocolis facile ferro ferroswift hostrix keyforge luma mxtorrent nuage \
-         orchestra paquets runix rythme ryvex seriously solidify vyron wisq",
+         orchestra paquets runix ryflow rythme ryvex seriously solidify vyron wisq",
     )
     .await;
     filter(browser, "sort", "featured").await;
     shown(browser, ALL).await;
     filter(browser, "query", "ry").await;
-    shown(browser, "ryvex rythme").await;
+    shown(browser, "ryvex rythme ryflow").await;
     filter(browser, "category", "language").await;
     shown(browser, "rythme").await;
     filter(browser, "query", "").await;

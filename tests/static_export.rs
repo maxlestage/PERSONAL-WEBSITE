@@ -18,6 +18,7 @@ async fn the_export_is_complete_and_a_broken_link_is_found() {
         "404.html",
         "site.css",
         "site.js",
+        "motion.js",
         "sw.js",
         "projects.json",
         "site.webmanifest",
@@ -39,7 +40,7 @@ async fn the_export_is_complete_and_a_broken_link_is_found() {
 
     let read = |name: &str| std::fs::read_to_string(out.join(name)).unwrap();
     let catalog: Value = serde_json::from_str(&read("projects.json")).unwrap();
-    assert_eq!(catalog.as_array().unwrap().len(), 20);
+    assert_eq!(catalog.as_array().unwrap().len(), 21);
     let manifest: Value = serde_json::from_str(&read("site.webmanifest")).unwrap();
     assert_eq!(manifest["start_url"], "/PERSONAL-WEBSITE/");
     let worker = read("sw.js");

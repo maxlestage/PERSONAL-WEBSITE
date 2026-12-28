@@ -5,7 +5,7 @@
   "category": "application",
   "status": "active",
   "technologies": ["Rust", "WebAssembly", "WebRTC"],
-  "order": 20,
+  "order": 21,
   "featured": false,
   "logo": "mxtorrent.svg",
   "repository": "https://github.com/maxlestage/mxTorrent",

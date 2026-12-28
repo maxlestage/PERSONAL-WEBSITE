@@ -1,5 +1,5 @@
 /* Des animations CSS, seulement si le visiteur les accepte, et jamais à l'impression.
-   Seul le bandeau de l'accueil tourne en boucle, et un bouton l'arrête. */
+   Ce qui tourne en boucle suit `--play` : un bouton l'arrête. */
 @media screen and (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -59,20 +59,9 @@
 
   /* La partie que l'on vient d'ouvrir depuis le sommaire se signale. */
   .block:target h2,
+  .motion .block:target > h2.seen,
   .motion .block:target .intro h2.seen {
     animation: arrive 1.2s var(--ease);
-  }
-
-  .line-in {
-    animation: line-up 0.9s var(--ease) both;
-  }
-
-  .line:last-child .line-in {
-    animation-delay: 0.12s;
-  }
-
-  .line:last-child .line-in::after {
-    animation: draw 0.9s var(--ease) 0.7s both;
   }
 
   .mobile-nav:popover-open {
@@ -113,12 +102,119 @@
     }
   }
 
-  /* `site.js` pose `motion` avant l'affichage, puis `seen` sur chaque élément qui entre
-     à l'écran : il arrive alors une seule fois, à son rythme et non à celui du doigt.
-     Sans script, tout est en place et le bandeau reste fixe. */
+  /* `site.js` pose `motion` avant l'affichage, puis `motion.js` pose `seen` sur chaque
+     élément qui entre à l'écran : il arrive alors une seule fois, à son rythme et non à
+     celui du doigt. Sans script, tout est en place et le bandeau reste fixe. */
+  .motion {
+    --open: 0.1s;
+    --play: running;
+  }
+
+  .motion.opening {
+    --open: 0.95s;
+  }
+
+  .motion.paused {
+    --play: paused;
+  }
+
+  .motion .motion-toggle {
+    display: grid;
+  }
+
+  /* Le rideau. Il ne retient jamais un clic. */
+  .motion body::before {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: var(--accent);
+    content: "";
+    pointer-events: none;
+    animation: curtain 0.55s var(--ease) both;
+  }
+
+  .motion.opening body::before {
+    background: #121212;
+    animation-duration: 0.7s;
+    animation-delay: 0.85s;
+  }
+
+  .motion.opening body::after {
+    position: fixed;
+    z-index: 101;
+    top: 50%;
+    left: var(--edge);
+    padding-bottom: 0.25em;
+    background: linear-gradient(#e4500e, #e4500e) 0 100% no-repeat;
+    color: #f5f3ee;
+    content: "Maxime Nathan Lestage" / "";
+    font: 700 clamp(1.6rem, 7.6vw, 5rem) / 1 var(--sans);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    animation: sign 1.35s var(--ease) both;
+  }
+
+  /* Le nom : ses lettres montent une à une, puis une vague les parcourt. */
+  .motion:not([data-animated]) .line-in {
+    visibility: hidden;
+  }
+
+  .letter {
+    display: inline-block;
+    transform-origin: bottom;
+  }
+
+  .motion .hero .letter {
+    animation:
+      letter-up 0.8s var(--ease) calc(var(--open) + var(--l) * 32ms) both,
+      wave 7s ease-in-out calc(var(--open) + 2.2s + var(--l) * 70ms) infinite;
+    animation-play-state: running, var(--play);
+  }
+
+  .motion .hero .line:last-child .line-in::after {
+    animation: draw 0.9s var(--ease) calc(var(--open) + 0.8s) both;
+  }
+
+  .motion .hero .eyebrow::before {
+    animation: beat 1.8s ease-in-out infinite;
+    animation-play-state: var(--play);
+  }
+
+  .motion .hero-cols {
+    animation-delay: calc(var(--open) + 0.25s);
+  }
+
+  .motion .hero .actions {
+    animation-delay: calc(var(--open) + 0.35s);
+  }
+
+  .motion .strip > li {
+    animation: unfold 0.8s var(--ease) calc(var(--open) + 0.45s) both;
+  }
+
+  .motion .strip > li:nth-child(2) {
+    animation-delay: calc(var(--open) + 0.6s);
+  }
+
+  .motion .strip > li:nth-child(3) {
+    animation-delay: calc(var(--open) + 0.75s);
+  }
+
+  /* La flèche du bouton principal invite à continuer. */
+  .motion .hero .primary span {
+    display: inline-block;
+    white-space: pre;
+    animation: nudge 1.8s ease-in-out infinite;
+    animation-play-state: var(--play);
+  }
+
+  /* Ce qui attend d'entrer à l'écran, puis arrive. */
   .motion :is(
     .block > h2,
+    .intro .eyebrow,
     .intro h2,
+    .intro .lead,
+    .story p,
     .quote,
     .entry,
     .records li,
@@ -130,57 +226,316 @@
     .timeline > li,
     .bullets li,
     .next li,
-    .gallery figure
+    .gallery figure,
+    .footer-cta,
+    .footer-giant
   ):not(.seen) {
-    transform: translateY(72px);
+    transform: translateY(80px);
   }
 
   .motion .seen {
     animation: arise 0.8s var(--ease) calc(var(--i, 0) * 90ms) both;
   }
 
-  /* Les titres et les images se découvrent en même temps. */
+  .motion :is(.card, .figures > div):not(.seen) {
+    transform: translateY(110px) rotate(-4deg) scale(0.9);
+  }
+
+  .motion :is(.card, .figures > div).seen {
+    animation-name: land;
+    animation-duration: 0.95s;
+  }
+
+  .motion .quote.seen {
+    animation-name: arise, uncover;
+    animation-duration: 1.1s;
+  }
+
+  /* Les titres montent mot à mot, chacun depuis son cache. */
+  .word {
+    display: inline-block;
+    clip-path: inset(-0.12em -0.12em -0.22em);
+  }
+
+  .word-in {
+    display: inline-block;
+  }
+
+  .motion :is(.block > h2, .intro h2, .footer-cta):not(.seen) .word-in {
+    transform: translateY(125%) rotate(6deg);
+  }
+
+  .motion :is(.block > h2, .intro h2, .footer-cta).seen .word-in,
+  .motion .page-head h1 .word-in {
+    animation: word-up 0.8s var(--ease) calc(var(--w) * 70ms + 0.1s) both;
+  }
+
+  .motion .page-head h1 .word-in {
+    animation-delay: calc(var(--open) + var(--w) * 90ms);
+  }
+
+  .motion .footer-giant:not(.seen) .letter {
+    transform: translateY(110%);
+  }
+
+  .motion .footer-giant.seen .letter {
+    animation: letter-up 0.8s var(--ease) calc(var(--l) * 30ms) both;
+  }
+
+  /* Les étiquettes et les logos sautent en place. */
+  .motion :is(.card, .timeline > li, .facts > div):not(.seen) .badge,
+  .motion .card:not(.seen) .project-logo {
+    scale: 0.4;
+  }
+
+  .motion .page-head .badge {
+    animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--open) + 0.5s) both;
+  }
+
+  .motion .seen .badge {
+    animation: pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--i, 0) * 90ms + var(--b, 0) * 45ms + 0.25s) both;
+  }
+
+  .motion .card.seen .project-logo {
+    animation: spin-in 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i, 0) * 90ms + 0.2s) both;
+  }
+
+  .motion .seen .status::before {
+    animation: beat 0.9s ease-in-out calc(var(--i, 0) * 90ms + 0.6s) 4;
+  }
+
+  /* La « passe » orange traverse le nom de l'en-tête à chaque page. */
+  .motion .site-header .brand::after {
+    animation: pass 1.6s var(--ease) calc(var(--open) + 0.2s) both;
+  }
+
+  .motion .story p:not(.seen) {
+    transform: translateY(24px);
+  }
+
+  /* Un titre ne bouge que par ses mots : il ne recouvre jamais la suite. */
   .motion :is(.block > h2, .intro h2):not(.seen) {
-    clip-path: inset(-0.1em -0.1em 100% -0.1em);
+    transform: none;
   }
 
   .motion :is(.block > h2, .intro h2).seen {
-    animation-name: arise, uncover;
-    animation-duration: 0.9s;
+    animation-name: none;
   }
 
+  /* Les listes glissent depuis la gauche, ligne après ligne. */
+  .motion :is(.bullets li, .home-summary li, .facts > div, .records li, .next li):not(.seen) {
+    transform: translateX(-64px);
+  }
+
+  .motion :is(.bullets li, .home-summary li, .facts > div, .records li, .next li).seen {
+    animation-name: aside;
+  }
+
+  .card {
+    transition:
+      rotate 0.25s ease-out,
+      scale 0.25s ease-out,
+      background-color 0.2s ease;
+  }
+
+  .motion .grid {
+    perspective: 900px;
+  }
+
+  /* Les captures se découvrent de gauche à droite en se posant. */
   .motion .gallery figure:not(.seen) img {
     clip-path: inset(0 100% 0 0);
   }
 
   .motion .gallery figure.seen img {
-    animation: wipe 1s var(--ease) calc(var(--i, 0) * 90ms + 0.1s) both;
+    animation: wipe 1.1s var(--ease) calc(var(--i, 0) * 140ms + 0.1s) both;
   }
 
-  .motion .marquee-pause {
-    display: grid;
-  }
-
+  /* Le bandeau : il avance seul, accélère et penche avec l'élan du défilement. */
   .motion .marquee-track {
+    transform-origin: center;
     animation: slide 45s linear infinite;
+    animation-play-state: var(--play);
   }
 
   .motion .marquee-track.reverse {
     animation-direction: reverse;
   }
 
-  .motion .marquee:has([aria-pressed="true"]) .marquee-track {
-    animation-play-state: paused;
+  .motion .marquee-track span {
+    transform: skewX(var(--lean, 0deg));
+  }
+
+  /* Le menu du téléphone se remplit ligne par ligne. */
+  .motion .mobile-nav:popover-open > ul li {
+    animation: aside 0.5s var(--ease) both;
+  }
+
+  .motion .mobile-nav:popover-open > ul li:nth-child(2) {
+    animation-delay: 90ms;
+  }
+
+  .motion .mobile-nav:popover-open > ul li:nth-child(3) {
+    animation-delay: 135ms;
+  }
+
+  .motion .mobile-nav:popover-open > ul li:nth-child(4) {
+    animation-delay: 180ms;
+  }
+
+  .motion .mobile-nav:popover-open > ul li:nth-child(5) {
+    animation-delay: 225ms;
+  }
+
+  .motion .mobile-nav:popover-open > ul li:nth-child(6) {
+    animation-delay: 270ms;
+  }
+
+  .motion .mobile-nav:popover-open > ul li:nth-child(7) {
+    animation-delay: 315ms;
+  }
+
+  .motion .mobile-nav:popover-open > ul li:nth-child(8) {
+    animation-delay: 360ms;
+  }
+
+  /* Le nouveau thème s'étend en cercle depuis son bouton. */
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    animation: circle 0.7s var(--ease);
   }
 
   .card:active,
   .button:active {
-    scale: 0.98;
+    scale: 0.96;
   }
 
-  @keyframes line-up {
+  @keyframes curtain {
+    to {
+      transform: translateY(-101%);
+      visibility: hidden;
+    }
+  }
+
+  @keyframes sign {
+    0% {
+      background-size: 0 0.08em;
+      clip-path: inset(0 0 100%);
+      transform: translateY(60%);
+    }
+
+    45%,
+    62% {
+      background-size: 100% 0.08em;
+      clip-path: inset(-10% 0 0);
+      transform: none;
+    }
+
+    100% {
+      background-size: 100% 0.08em;
+      clip-path: inset(-10% 0 0);
+      transform: translateY(-70vh);
+      visibility: hidden;
+    }
+  }
+
+  @keyframes letter-up {
     from {
-      transform: translateY(105%);
+      transform: translateY(120%) rotate(14deg);
+    }
+  }
+
+  @keyframes word-up {
+    from {
+      transform: translateY(125%) rotate(6deg);
+    }
+  }
+
+  @keyframes wave {
+    0%,
+    14%,
+    100% {
+      color: inherit;
+      scale: 1;
+    }
+
+    6% {
+      color: var(--accent);
+      scale: 1 0.84;
+    }
+  }
+
+  @keyframes pass {
+    from {
+      transform: translateX(-105%);
+      clip-path: inset(0 0 0 100%);
+    }
+
+    45% {
+      transform: translateX(335%);
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes aside {
+    from {
+      transform: translateX(-64px);
+    }
+  }
+
+  @keyframes beat {
+    50% {
+      scale: 0.45;
+    }
+  }
+
+  @keyframes nudge {
+    50% {
+      translate: 5px;
+    }
+  }
+
+  @keyframes unfold {
+    from {
+      clip-path: inset(0 0 100%);
+      transform: translateY(40px);
+    }
+  }
+
+  @keyframes land {
+    from {
+      transform: translateY(110px) rotate(-4deg) scale(0.9);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      scale: 0.4;
+    }
+  }
+
+  @keyframes spin-in {
+    from {
+      scale: 0.4;
+      rotate: -120deg;
+    }
+  }
+
+  @keyframes circle {
+    from {
+      clip-path: circle(0 at var(--x) var(--y));
+    }
+
+    to {
+      clip-path: circle(150vmax at var(--x) var(--y));
     }
   }
 
@@ -192,7 +547,7 @@
 
   @keyframes arise {
     from {
-      transform: translateY(72px);
+      transform: translateY(80px);
     }
   }
 

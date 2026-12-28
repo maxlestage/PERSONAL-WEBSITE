@@ -8,6 +8,15 @@
   .menu-close {
     margin-left: auto;
   }
+
+  /* L'intitulé et la ville tiennent à côté du bouton. */
+  .hero .eyebrow {
+    letter-spacing: 0.03em;
+  }
+
+  .hero .eyebrow span + span::before {
+    margin-right: 6px;
+  }
 }
 
 @media (min-width: 30rem) and (max-width: 47.99rem) {
@@ -164,6 +173,7 @@
   .strip,
   .figures,
   .hero .actions,
+  .hero-field,
   .more,
   .home-summary,
   .next,

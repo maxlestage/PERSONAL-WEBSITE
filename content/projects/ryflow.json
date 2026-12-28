@@ -1,0 +1,56 @@
+{
+  "slug": "ryflow",
+  "name": "RYFLOW",
+  "tagline": "Build Beyond Limits.",
+  "category": "framework",
+  "status": "development",
+  "technologies": ["RYTHME", "Facile", "Rust"],
+  "order": 12,
+  "featured": false,
+  "logo": "ryflow.svg",
+  "repository": "https://github.com/maxlestage/RYFLOW",
+  "website": "https://maxlestage.github.io/RYFLOW/",
+  "related": ["rythme", "facile", "ferroswift"],
+  "images": [
+    {"file": {"fr": "ryflow-large-fr.webp", "en": "ryflow-large-en.webp", "es": "ryflow-large-es.webp"}, "width": 1280, "height": 800, "alt": {"fr": "Le site de RYFLOW sur ordinateur", "en": "The RYFLOW website on a computer", "es": "El sitio de RYFLOW en un ordenador"}},
+    {"file": {"fr": "ryflow-mobile-fr.webp", "en": "ryflow-mobile-en.webp", "es": "ryflow-mobile-es.webp"}, "width": 640, "height": 1385, "alt": {"fr": "Le site de RYFLOW sur téléphone", "en": "The RYFLOW website on a phone", "es": "El sitio de RYFLOW en un teléfono"}}
+  ],
+  "translations": {
+    "fr": {
+      "description": "Atelier de création d'applications en RYTHME, pour le Web, puis iOS et Android.",
+      "tags": ["Framework UI", "Liquid Glass", "Éditeur visuel"],
+      "story": [
+        "RYFLOW part d'un projet vide et va jusqu'à l'application. L'interface s'écrit en RYTHME, Facile sert l'application et le cœur est en Rust : aucun langage de plus à apprendre.",
+        "Une application tient en trois fonctions : son premier état, ce que fait chaque action et l'écran qui en découle. L'éditeur visuel reposera sur la même description, pour que le dessin et le code restent un seul projet."
+      ],
+      "problem": "Créer une application pour plusieurs plateformes sans réécrire son interface pour chacune.",
+      "goals": ["Décrire un écran une seule fois et laisser chaque plateforme être elle-même.", "Passer du code au dessin, et du dessin au code, sans rien perdre.", "Garder une interface lisible et accessible, même avec des effets de verre."],
+      "architecture": ["Un cœur en Rust et une commande ryflow.", "Une représentation unique de l'interface, vérifiée avant tout rendu.", "Un rendu Web en HTML sémantique et en CSS."],
+      "features": ["Composants d'interface et Liquid Glass", "Rechargement à chaque changement", "Vérification, conseils et tests intégrés", "Applications installables, utilisables hors connexion"]
+    },
+    "en": {
+      "description": "Workshop for building apps in RYTHME, for the Web, then iOS and Android.",
+      "tags": ["UI framework", "Liquid Glass", "Visual editor"],
+      "story": [
+        "RYFLOW starts from an empty project and goes all the way to the app. The interface is written in RYTHME, Facile serves the app and the core is in Rust: no extra language to learn.",
+        "An app fits in three functions: its first state, what each action does and the screen that follows. The visual editor will build on the same description, so that the drawing and the code remain a single project."
+      ],
+      "problem": "Building an app for several platforms without rewriting its interface for each one.",
+      "goals": ["Describe a screen once and let each platform be itself.", "Move from code to drawing, and back, without losing anything.", "Keep the interface readable and accessible, even with glass effects."],
+      "architecture": ["A Rust core and a ryflow command.", "A single representation of the interface, checked before any rendering.", "Web rendering in semantic HTML and CSS."],
+      "features": ["Interface components and Liquid Glass", "Reload on every change", "Built-in checks, advice and tests", "Installable apps that work offline"]
+    },
+    "es": {
+      "description": "Taller para crear aplicaciones en RYTHME, para la Web y después para iOS y Android.",
+      "tags": ["Framework UI", "Liquid Glass", "Editor visual"],
+      "story": [
+        "RYFLOW parte de un proyecto vacío y llega hasta la aplicación. La interfaz se escribe en RYTHME, Facile sirve la aplicación y el núcleo está en Rust: ningún lenguaje más que aprender.",
+        "Una aplicación cabe en tres funciones: su primer estado, lo que hace cada acción y la pantalla que resulta. El editor visual se apoyará en la misma descripción, para que el dibujo y el código sigan siendo un solo proyecto."
+      ],
+      "problem": "Crear una aplicación para varias plataformas sin reescribir su interfaz para cada una.",
+      "goals": ["Describir una pantalla una sola vez y dejar que cada plataforma sea ella misma.", "Pasar del código al dibujo, y del dibujo al código, sin perder nada.", "Mantener una interfaz legible y accesible, incluso con efectos de cristal."],
+      "architecture": ["Un núcleo en Rust y un comando ryflow.", "Una representación única de la interfaz, verificada antes de cualquier renderizado.", "Un renderizado Web en HTML semántico y CSS."],
+      "features": ["Componentes de interfaz y Liquid Glass", "Recarga en cada cambio", "Verificación, consejos y pruebas integrados", "Aplicaciones instalables que funcionan sin conexión"]
+    }
+  }
+}

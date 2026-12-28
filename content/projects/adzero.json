@@ -5,7 +5,7 @@
   "category": "security",
   "status": "development",
   "technologies": ["Rust", "DNS", "Kotlin", "Swift"],
-  "order": 19,
+  "order": 20,
   "featured": false,
   "logo": "adzero.svg",
   "repository": "https://github.com/maxlestage/ADZERO",

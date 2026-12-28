@@ -144,7 +144,7 @@ fn focus_and_reduced_motion_are_styled() {
 #[test]
 fn everything_shifted_is_revealed() {
     let css = style("animations.css");
-    let script = std::fs::read_to_string(project_root().join("public/site.js")).unwrap();
+    let script = std::fs::read_to_string(project_root().join("public/motion.js")).unwrap();
     let between = |text: &str, start: &str, end: &str| -> Vec<String> {
         let list = text.split_once(start).unwrap().1.split_once(end).unwrap().0;
         list.split(',')

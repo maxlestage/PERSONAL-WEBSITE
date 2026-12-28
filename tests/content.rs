@@ -26,6 +26,7 @@ fn the_selection_follows_the_specification() {
             "KeyForge",
             "Nuage",
             "Facile",
+            "RYFLOW",
             "wisq",
             "ORCHESTRA",
             "ARTEON",

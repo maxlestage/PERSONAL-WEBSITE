@@ -214,6 +214,7 @@ fn service_worker(out: &Path, source: &str, sources: &Sources) -> Result<String>
         href("/"),
         versioned("/site.css"),
         versioned("/site.js"),
+        versioned("/motion.js"),
         versioned(CATALOG_INDEX),
         href("/favicon.svg"),
         href("/site.webmanifest"),

@@ -5,7 +5,7 @@
   "category": "application",
   "status": "development",
   "technologies": ["Swift", "Rust", "SwiftUI"],
-  "order": 12,
+  "order": 13,
   "featured": false,
   "logo": "wisq.svg",
   "repository": "https://github.com/maxlestage/wisq",

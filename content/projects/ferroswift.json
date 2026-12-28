@@ -5,7 +5,7 @@
   "category": "compiler",
   "status": "active",
   "technologies": ["Rust", "Swift", "SwiftUI"],
-  "order": 17,
+  "order": 18,
   "featured": false,
   "logo": "ferroswift.svg",
   "repository": "https://github.com/maxlestage/FerroSwift",
